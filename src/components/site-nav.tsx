@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { useCartStore } from "@/store/cart";
 
 export function SiteNav() {
+  const { toggleCart, totalItems } = useCartStore();
   return (
     <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/70 border-b border-border/40">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 py-5">
@@ -13,7 +15,7 @@ export function SiteNav() {
         </nav>
         <div className="flex items-center gap-6 text-xs uppercase tracking-[0.2em]">
           <a href="#" className="hidden md:inline hover:text-accent">Compte</a>
-          <a href="#" className="hover:text-accent">Panier (0)</a>
+          <button onClick={toggleCart} className="hover:text-accent font-semibold transition-colors">Panier ({totalItems()})</button>
         </div>
       </div>
     </header>

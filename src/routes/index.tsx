@@ -1,20 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import heroImg from "@/assets/hero-moccasin.jpg";
+import heroImg from "@/assets/hero-moccasin2.png";
 import craftImg from "@/assets/craft.jpg";
-import { products } from "@/lib/collection";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
-
-const collection = products.map((p) => ({
-  slug: p.slug,
-  name: p.name,
-  desc: p.desc,
-  price: p.price,
-  img: p.variants[0].img,
-}));
 
 function Index() {
   return (
@@ -31,7 +22,13 @@ function Index() {
   );
 }
 
+import { useCurrency } from "@/components/CurrencyProvider";
+import { useCartStore } from "@/store/cart";
+
 function Nav() {
+  const { currency, toggleCurrency } = useCurrency();
+  const { toggleCart, totalItems } = useCartStore();
+
   return (
     <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/70 border-b border-border/40">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 py-5">
@@ -43,8 +40,11 @@ function Nav() {
           <a href="#journal" className="hover:text-accent transition-colors">Journal</a>
         </nav>
         <div className="flex items-center gap-6 text-xs uppercase tracking-[0.2em]">
+          <button onClick={toggleCurrency} className="hover:text-accent font-semibold transition-colors">
+            {currency === "FCFA" ? "EUR" : "FCFA"}
+          </button>
           <a href="#" className="hidden md:inline hover:text-accent">Compte</a>
-          <a href="#" className="hover:text-accent">Panier (0)</a>
+          <button onClick={toggleCart} className="hover:text-accent font-semibold transition-colors">Panier ({totalItems()})</button>
         </div>
       </div>
     </header>
@@ -99,35 +99,53 @@ function Marquee() {
   );
 }
 
+import { useQuery } from "@tanstack/react-query";
+import { fetchProducts } from "@/lib/collection";
+
 function Collection() {
+  const { data: products, isLoading, isError } = useQuery({
+    queryKey: ["products"],
+    queryFn: fetchProducts,
+  });
+  const { formatPrice } = useCurrency();
+
   return (
     <section id="collection" className="w-full py-32 md:py-40 px-6 md:px-10">
       <div className="mx-auto max-w-[1400px]">
         <div className="flex items-end justify-between mb-20 flex-wrap gap-6">
           <div>
             <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">La Collection</p>
-            <h2 className="font-serif text-5xl md:text-7xl max-w-3xl leading-[1]">Quatre silhouettes, une obsession.</h2>
+            <h2 className="font-serif text-5xl md:text-7xl max-w-3xl leading-[1]">L'artisanat redéfini.</h2>
           </div>
           <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">Voir tout →</Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20">
-          {collection.map((p, i) => (
-            <Link key={p.name} to="/collection/$slug" params={{ slug: p.slug }} className={`group block ${i % 2 === 1 ? "md:mt-24" : ""}`}>
-              <div className="relative overflow-hidden bg-secondary aspect-[4/5] mb-6">
-                <img src={p.img} alt={p.name} width={1000} height={1200} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
-                <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-background/80 backdrop-blur px-3 py-1.5">Nº 0{i+1}</span>
-              </div>
-              <div className="flex items-baseline justify-between">
-                <div>
-                  <h3 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">{p.desc}</p>
+        {isLoading && <p>Chargement de la collection...</p>}
+        {isError && <p>Erreur lors du chargement de la collection.</p>}
+
+        {products && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20">
+            {products.slice(0, 4).map((p, i) => (
+              <Link key={p.id} to="/collection/$slug" params={{ slug: p.slug }} className={`group block ${i % 2 === 1 ? "md:mt-24" : ""}`}>
+                <div className="relative overflow-hidden bg-secondary aspect-[4/5] mb-6">
+                  {p.mainImage ? (
+                    <img src={p.mainImage} alt={p.name} width={1000} height={1200} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                  ) : (
+                    <div className="h-full w-full bg-muted flex items-center justify-center">Sans image</div>
+                  )}
+                  <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-background/80 backdrop-blur px-3 py-1.5">Nº 0{i+1}</span>
                 </div>
-                <p className="font-serif text-2xl">{p.price}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+                <div className="flex items-baseline justify-between">
+                  <div>
+                    <h3 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h3>
+                    <p className="text-sm text-muted-foreground mt-1">{p.tagline}</p>
+                  </div>
+                  <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

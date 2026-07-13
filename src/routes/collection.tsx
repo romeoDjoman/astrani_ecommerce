@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
-import { products } from "@/lib/collection";
+import { fetchProducts } from "@/lib/collection";
+import { useQuery } from "@tanstack/react-query";
+import { useCurrency } from "@/components/CurrencyProvider";
 
 export const Route = createFileRoute("/collection")({
   head: () => ({
@@ -15,6 +17,12 @@ export const Route = createFileRoute("/collection")({
 });
 
 function CollectionPage() {
+  const { data: products, isLoading, isError } = useQuery({
+    queryKey: ["products"],
+    queryFn: fetchProducts,
+  });
+  const { formatPrice } = useCurrency();
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav />
@@ -33,7 +41,9 @@ function CollectionPage() {
 
       <section className="pb-32 px-6 md:px-10">
         <div className="mx-auto max-w-[1400px] grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20">
-          {products.map((p, i) => (
+          {isLoading && <p>Chargement de la collection...</p>}
+          {isError && <p>Erreur lors du chargement de la collection.</p>}
+          {products && products.map((p, i) => (
             <Link
               key={p.slug}
               to="/collection/$slug"
@@ -41,14 +51,18 @@ function CollectionPage() {
               className={`group block ${i % 2 === 1 ? "md:mt-24" : ""}`}
             >
               <div className="relative overflow-hidden bg-secondary aspect-[4/5] mb-6">
-                <img
-                  src={p.variants[0].img}
-                  alt={p.name}
-                  width={1000}
-                  height={1200}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
-                />
+                {p.mainImage ? (
+                  <img
+                    src={p.mainImage}
+                    alt={p.name}
+                    width={1000}
+                    height={1200}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-muted flex items-center justify-center">Sans image</div>
+                )}
                 <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-background/80 backdrop-blur px-3 py-1.5">
                   Nº 0{i + 1}
                 </span>
@@ -58,20 +72,12 @@ function CollectionPage() {
                   <h2 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h2>
                   <p className="text-sm text-muted-foreground mt-1">{p.desc}</p>
                   <div className="mt-3 flex items-center gap-2">
-                    {p.variants.map((v) => (
-                      <span
-                        key={v.id}
-                        className="h-4 w-4 rounded-full border border-border/60"
-                        style={{ backgroundColor: v.swatch }}
-                        title={v.name}
-                      />
-                    ))}
                     <span className="ml-2 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-                      {p.variants.length} cuirs
+                      {p.couleurs?.length ?? 0} couleurs
                     </span>
                   </div>
                 </div>
-                <p className="font-serif text-2xl">{p.price}</p>
+                <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
               </div>
             </Link>
           ))}
