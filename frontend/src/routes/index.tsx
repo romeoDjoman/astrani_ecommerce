@@ -135,12 +135,19 @@ function Collection() {
                   )}
                   <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-background/80 backdrop-blur px-3 py-1.5">Nº 0{i+1}</span>
                 </div>
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <h3 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h3>
-                    <p className="text-sm text-muted-foreground mt-1">{p.tagline}</p>
+                <div className="flex flex-col">
+                  <div className="flex items-baseline justify-between">
+                    <div>
+                      <h3 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h3>
+                      <p className="text-sm text-muted-foreground mt-1">{p.tagline}</p>
+                    </div>
                   </div>
-                  <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
+                  <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
+                    <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
+                    <span className="border border-border px-4 py-2 text-[10px] uppercase tracking-[0.2em] group-hover:bg-foreground group-hover:text-background transition-colors">
+                      Voir le produit
+                    </span>
+                  </div>
                 </div>
               </Link>
             ))}

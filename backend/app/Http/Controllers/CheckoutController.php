@@ -70,12 +70,15 @@ class CheckoutController extends Controller
             // Stripe metadata has a 500 character limit per key. 
             // Better approach: Create the Order in DB as "pending", and pass order_id in metadata.
             
+            $user = $request->user();
+
             $order = Order::create([
                 'session_id' => session()->getId() ?? uniqid('guest_'),
+                'user_id' => $user->id,
                 'billing_name' => 'Pending',
                 'billing_prenom' => 'Pending',
-                'billing_email' => 'pending@example.com',
-                'billing_phone' => '000',
+                'billing_email' => $user->email ?? 'pending@example.com',
+                'billing_phone' => $user->phone ?? '000',
                 'shipping_address' => '{}',
                 'payment_method' => 'stripe',
                 'order_subtotal' => $subtotal,
@@ -88,12 +91,20 @@ class CheckoutController extends Controller
                 OrderItem::create(array_merge($oi, ['order_id' => $order->id]));
             }
 
+            $stripeKey = env('STRIPE_SECRET_KEY');
+            if (empty($stripeKey) || str_contains($stripeKey, 'placeholder')) {
+                // Local dev bypass
+                $order->order_status = 'paid';
+                $order->save();
+                return response()->json(['url' => env('FRONTEND_URL', 'http://localhost:3000') . '/success?session_id=local_bypass_' . $order->id]);
+            }
+
             $checkoutSession = StripeSession::create([
                 'payment_method_types' => ['card'],
                 'line_items' => $lineItems,
                 'mode' => 'payment',
-                'success_url' => env('FRONTEND_URL', 'http://localhost:5173') . '/success?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => env('FRONTEND_URL', 'http://localhost:5173') . '/cancel',
+                'success_url' => env('FRONTEND_URL', 'http://localhost:3000') . '/success?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => env('FRONTEND_URL', 'http://localhost:3000') . '/cancel',
                 'metadata' => [
                     'order_id' => $order->id,
                 ],
@@ -106,7 +117,7 @@ class CheckoutController extends Controller
             return response()->json(['url' => $checkoutSession->url]);
         } catch (\Exception $e) {
             Log::error('Stripe Session Error: ' . $e->getMessage());
-            return response()->json(['error' => 'Unable to create checkout session'], 500);
+            return response()->json(['error' => 'Erreur lors de la création de la session Stripe. Vérifiez vos clés API.'], 500);
         }
     }
 

@@ -1,20 +1,32 @@
 import { useCartStore } from '../store/cart';
 import { X, Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
 import { useCurrency } from './CurrencyProvider';
+import { useAuthStore } from '../store/auth';
+import { useNavigate } from '@tanstack/react-router';
 
 export function CartDrawer() {
   const { items, isOpen, setIsOpen, removeItem, updateQuantity, totalPrice } = useCartStore();
+  const { user, token } = useAuthStore();
   const { formatPrice } = useCurrency();
+  const navigate = useNavigate();
 
   if (!isOpen) return null;
 
   const handleCheckout = async () => {
+    if (!user || !token) {
+      setIsOpen(false);
+      navigate({ to: '/login', search: { redirect: 'checkout' } });
+      return;
+    }
+
     try {
-      const response = await fetch('http://localhost/api/checkout', {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+      const response = await fetch(`${apiUrl}/checkout`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          'Accept': 'application/json',
+          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({ items }),
       });

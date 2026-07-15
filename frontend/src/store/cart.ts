@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 
 export interface CartItem {
   id: string; // Unique ID for cart item (product_id + size + color)
-  product_id: number;
+  product_id: string;
   name: string;
   price: number;
   image?: string;

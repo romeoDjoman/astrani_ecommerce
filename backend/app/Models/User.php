@@ -11,12 +11,14 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Filament\Models\Contracts\HasName;
 
+use Laravel\Sanctum\HasApiTokens;
+
 #[Fillable(['firstname', 'lastname', 'email', 'password', 'phone', 'address', 'city', 'country'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements HasName
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     const UPDATED_AT = null;
 

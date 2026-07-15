@@ -60,12 +60,15 @@ function ProductPage() {
   const { addItem } = useCartStore();
 
   const handleAddToCart = () => {
-    if (!size) return;
+    if (!size) {
+      alert("Veuillez sélectionner une pointure avant d'ajouter au panier.");
+      return;
+    }
     addItem({
       product_id: product.id,
       name: product.name,
-      price: product.price, // Raw base price
-      image: product.mainImage,
+      price: Number(product.price), // Raw base price
+      image: product.mainImage || undefined,
       size,
       color: selectedColor || undefined,
       quantity: 1
@@ -201,10 +204,9 @@ function ProductPage() {
               <div className="mt-12 flex flex-col gap-3">
                 <button
                   onClick={handleAddToCart}
-                  disabled={!size}
-                  className="w-full py-4 bg-primary text-primary-foreground text-xs uppercase tracking-[0.3em] transition-opacity disabled:opacity-40 hover:bg-primary/90"
+                  className="w-full py-4 bg-primary text-primary-foreground text-xs uppercase tracking-[0.3em] transition-opacity hover:bg-primary/90"
                 >
-                  {size ? `Ajouter au panier — ${formatPrice(product.price)}` : "Choisir une pointure"}
+                  {size ? `Ajouter au panier — ${formatPrice(product.price)}` : "Ajouter au panier (choisir pointure)"}
                 </button>
               </div>
 

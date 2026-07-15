@@ -4,7 +4,7 @@ import { fetchProducts } from "@/lib/collection";
 import { useQuery } from "@tanstack/react-query";
 import { useCurrency } from "@/components/CurrencyProvider";
 
-export const Route = createFileRoute("/collection")({
+export const Route = createFileRoute("/collection/")({
   head: () => ({
     meta: [
       { title: "La Collection — Maison Vallée" },
@@ -67,17 +67,24 @@ function CollectionPage() {
                   Nº 0{i + 1}
                 </span>
               </div>
-              <div className="flex items-baseline justify-between">
-                <div>
-                  <h2 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h2>
-                  <p className="text-sm text-muted-foreground mt-1">{p.desc}</p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <span className="ml-2 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-                      {p.couleurs?.length ?? 0} couleurs
-                    </span>
+              <div className="flex flex-col">
+                <div className="flex items-baseline justify-between">
+                  <div>
+                    <h2 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h2>
+                    <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{p.desc}</p>
+                    <div className="mt-3 flex items-center gap-2">
+                      <span className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                        {p.couleurs?.length ?? 0} couleurs
+                      </span>
+                    </div>
                   </div>
                 </div>
-                <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
+                <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
+                  <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
+                  <span className="border border-border px-4 py-2 text-[10px] uppercase tracking-[0.2em] group-hover:bg-foreground group-hover:text-background transition-colors">
+                    Voir le produit
+                  </span>
+                </div>
               </div>
             </Link>
           ))}
