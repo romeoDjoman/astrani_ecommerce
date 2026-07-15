@@ -71,12 +71,12 @@ function Marquee() {
 }
 
 import { useQuery } from "@tanstack/react-query";
-import { fetchProducts } from "@/lib/collection";
+import { getProducts } from "@/lib/collection";
 
 function Collection() {
   const { data: products, isLoading, isError } = useQuery({
     queryKey: ["products"],
-    queryFn: fetchProducts,
+    queryFn: getProducts,
   });
   const { formatPrice } = useCurrency();
 
