@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Page d'accueil -->
+  <url>
+    <loc>https://www.group-astrani.com/</loc>
+    <lastmod>2023-10-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Page Boutique -->
+  <url>
+    <loc>https://www.group-astrani.com/shop.php</loc>
+    <lastmod>2023-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Page Produit (ex: Abaya) -->
+  <url>
+    <loc>https://www.group-astrani.com/product.php?product=123</loc>
+    <lastmod>2023-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Pages Favoris -->
+  <url>
+    <loc>https://www.group-astrani.com/my_favorites.php</loc>
+    <lastmod>2023-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Pages Shopping-cart -->
+  <url>
+    <loc>https://www.group-astrani.com/shopping-cart.php</loc>
+    <lastmod>2023-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Pages Check Out -->
+  <url>
+    <loc>https://www.group-astrani.com/check-out.php</loc>
+    <lastmod>2023-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!--Catégories de pages dynamiquement  -->
+ <?php # CODE SERP?>
+
+ <?php# SOUS CATEGORIES?>
+
+</urlset>

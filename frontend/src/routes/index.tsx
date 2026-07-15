@@ -9,47 +9,18 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Nav />
+    <div className="bg-background text-foreground">
       <Hero />
       <Marquee />
       <Collection />
       <Craft />
       <Heritage />
       <Journal />
-      <Footer />
     </div>
   );
 }
 
 import { useCurrency } from "@/components/CurrencyProvider";
-import { useCartStore } from "@/store/cart";
-
-function Nav() {
-  const { currency, toggleCurrency } = useCurrency();
-  const { toggleCart, totalItems } = useCartStore();
-
-  return (
-    <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/70 border-b border-border/40">
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 py-5">
-        <a href="#" className="font-serif text-2xl tracking-widest">MAISON VALLÉE</a>
-        <nav className="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em]">
-          <Link to="/collection" className="hover:text-accent transition-colors">Collection</Link>
-          <a href="#savoir-faire" className="hover:text-accent transition-colors">Savoir-faire</a>
-          <a href="#heritage" className="hover:text-accent transition-colors">Héritage</a>
-          <a href="#journal" className="hover:text-accent transition-colors">Journal</a>
-        </nav>
-        <div className="flex items-center gap-6 text-xs uppercase tracking-[0.2em]">
-          <button onClick={toggleCurrency} className="hover:text-accent font-semibold transition-colors">
-            {currency === "FCFA" ? "EUR" : "FCFA"}
-          </button>
-          <a href="#" className="hidden md:inline hover:text-accent">Compte</a>
-          <button onClick={toggleCart} className="hover:text-accent font-semibold transition-colors">Panier ({totalItems()})</button>
-        </div>
-      </div>
-    </header>
-  );
-}
 
 function Hero() {
   return (
@@ -162,29 +133,41 @@ function Craft() {
   return (
     <section id="savoir-faire" className="w-full bg-primary text-primary-foreground py-32 md:py-40 px-6 md:px-10">
       <div className="mx-auto max-w-[1400px] grid md:grid-cols-2 gap-16 md:gap-24 items-center">
-        <div className="order-2 md:order-1">
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">Savoir-faire</p>
+        
+        <div className="order-2 md:order-1 flex flex-col justify-center">
+          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">La Maison</p>
           <h2 className="font-serif text-5xl md:text-6xl leading-[1.05] mb-8">
-            72 gestes.<br/>
-            <em>Une seule</em> paire.
+            L'excellence de <br/>
+            <em>l'héritage.</em>
           </h2>
+          
           <p className="text-base leading-relaxed opacity-80 mb-10 max-w-lg">
-            Dans notre atelier des Marches, un maître bottier consacre trois jours entiers à chaque paire.
-            La coupe est faite à la main dans des peaux sélectionnées une à une, la couture sellier
-            exécutée au fil de lin ciré, le montage sur forme en hêtre affiné pendant douze heures.
+            ASTRANI valorise l'artisanat et le savoir-faire africain, à travers des créations 
+            authentiques qui marient l'élégance intemporelle à notre héritage culturel.
           </p>
-          <div className="grid grid-cols-3 gap-6 pt-8 border-t border-primary-foreground/20">
-            {[["72", "gestes main"], ["3", "jours d'atelier"], ["1", "artisan · 1 paire"]].map(([n, l]) => (
-              <div key={l}>
-                <div className="font-serif text-4xl md:text-5xl text-accent">{n}</div>
-                <div className="text-[11px] uppercase tracking-[0.2em] opacity-70 mt-2">{l}</div>
-              </div>
-            ))}
+          
+          <div>
+            <Link 
+              to="/savoir-faire" 
+              className="inline-flex items-center gap-4 border-b border-primary-foreground/60 pb-2 text-xs uppercase tracking-[0.25em] hover:text-accent hover:border-accent transition-colors group"
+            >
+              Découvrir notre Savoir-Faire
+              <span className="transition-transform group-hover:translate-x-2">→</span>
+            </Link>
           </div>
         </div>
+
         <div className="order-1 md:order-2">
-          <img src={craftImg} alt="Artisan bottier au travail" width={1400} height={1600} loading="lazy" className="w-full h-[70vh] object-cover" />
+          <img 
+            src={craftImg} 
+            alt="L'artisanat ASTRANI" 
+            width={1400} 
+            height={1600} 
+            loading="lazy" 
+            className="w-full h-[70vh] object-cover" 
+          />
         </div>
+
       </div>
     </section>
   );
@@ -234,37 +217,3 @@ function Journal() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="w-full bg-primary text-primary-foreground px-6 md:px-10 pt-24 pb-10">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="grid md:grid-cols-4 gap-12 pb-16 border-b border-primary-foreground/15">
-          <div className="md:col-span-2">
-            <div className="font-serif text-3xl tracking-widest mb-6">MAISON VALLÉE</div>
-            <p className="text-sm opacity-70 max-w-sm leading-relaxed">
-              Mocassins faits main dans nos ateliers italiens depuis 1897. 
-              Livraison offerte dès €500, retours étendus jusqu'à 60 jours.
-            </p>
-            <form className="mt-8 flex border-b border-primary-foreground/30 max-w-md">
-              <input type="email" placeholder="Votre adresse e-mail" className="flex-1 bg-transparent py-3 text-sm placeholder:text-primary-foreground/50 focus:outline-none" />
-              <button className="text-xs uppercase tracking-[0.25em] px-4 hover:text-accent">S'inscrire →</button>
-            </form>
-          </div>
-          {[
-            { h: "Maison", l: ["Notre histoire", "Ateliers", "Journal", "Contact"] },
-            { h: "Service", l: ["Livraison", "Retours", "Entretien", "Sur mesure"] },
-          ].map((c) => (
-            <div key={c.h}>
-              <p className="text-xs uppercase tracking-[0.3em] mb-6 opacity-70">{c.h}</p>
-              <ul className="space-y-3 text-sm">{c.l.map(x => <li key={x}><a href="#" className="hover:text-accent">{x}</a></li>)}</ul>
-            </div>
-          ))}
-        </div>
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 text-[11px] uppercase tracking-[0.25em] opacity-60">
-          <p>© MMXXVI Maison Vallée · Firenze, Italia</p>
-          <p>Mentions légales · Confidentialité · CGV</p>
-        </div>
-      </div>
-    </footer>
-  );
-}
