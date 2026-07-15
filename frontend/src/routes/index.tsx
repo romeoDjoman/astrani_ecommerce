@@ -34,14 +34,13 @@ function Hero() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/10 to-background/80" />
       <div className="relative z-10 mx-auto flex min-h-screen max-w-[1400px] flex-col justify-end px-6 md:px-10 pb-24 pt-40">
-        <p className="text-xs uppercase tracking-[0.35em] text-foreground/70 mb-6">Collection Automne · MMXXVI</p>
+        <p className="text-xs uppercase tracking-[0.35em] text-foreground/70 mb-6">L'Héritage Astrani</p>
         <h1 className="font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.95] max-w-5xl">
-          L'art discret<br/>du <em className="text-accent">mocassin</em>.
+          L'incarnation du<br/><em className="text-accent">Black Excellence</em>.
         </h1>
         <div className="mt-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
           <p className="max-w-md text-base text-foreground/80 leading-relaxed">
-            Cuirs pleine fleur tannés végétal, coutures sellier main, semelles cousues Blake.
-            Chaque paire est façonnée par un seul artisan, de la coupe à la finition.
+            Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain, façonnées pour sublimer votre parcours.
           </p>
           <Link to="/collection" className="group inline-flex items-center gap-4 border-b border-foreground/60 pb-2 text-xs uppercase tracking-[0.25em]">
             Découvrir la collection
@@ -54,7 +53,7 @@ function Hero() {
 }
 
 function Marquee() {
-  const items = ["Cuir de veau florentin", "Tannage végétal", "Cousu main", "Made in Italy", "Édition limitée"];
+  const items = ["Artisanat Africain", "Black Excellence", "Design Innovant", "Qualité Supérieure", "Élégance Intemporelle"];
   return (
     <section className="border-y border-border/40 bg-secondary/40 py-6 overflow-hidden">
       <div className="flex gap-16 whitespace-nowrap animate-[marquee_40s_linear_infinite] text-xs uppercase tracking-[0.3em] text-muted-foreground">
@@ -177,12 +176,12 @@ function Heritage() {
   return (
     <section id="heritage" className="w-full py-32 md:py-40 px-6 md:px-10 bg-bone">
       <div className="mx-auto max-w-4xl text-center">
-        <p className="text-xs uppercase tracking-[0.35em] text-accent mb-8">Depuis 1897</p>
+        <p className="text-xs uppercase tracking-[0.35em] text-accent mb-8">La Promesse ASTRANI</p>
         <blockquote className="font-serif text-3xl md:text-5xl leading-[1.15] italic">
-          « Un mocassin n'est pas une chaussure, c'est une seconde peau — 
-          il faut qu'il oublie le pied qui le porte. »
+          « Nous offrons plus que des produits raffinés : une histoire, une émotion 
+          et l’occasion d’incarner l'excellence. »
         </blockquote>
-        <p className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">— Emilio Vallée, fondateur</p>
+        <p className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">— Paul & André, fondateurs</p>
       </div>
     </section>
   );
@@ -190,9 +189,9 @@ function Heritage() {
 
 function Journal() {
   const posts = [
-    { tag: "Matières", title: "Le tannage végétal, sept mois de patience", read: "5 min" },
-    { tag: "Atelier", title: "Rencontre avec Giuseppe, maître bottier depuis 1974", read: "8 min" },
-    { tag: "Style", title: "Trois façons de porter le mocassin en hiver", read: "4 min" },
+    { tag: "Inspiration", title: "L'ascension du Black Excellence dans le luxe", read: "5 min" },
+    { tag: "Savoir-faire", title: "Rencontre avec nos artisans passionnés", read: "8 min" },
+    { tag: "Style", title: "Affirmer son identité à travers l'élégance", read: "4 min" },
   ];
   return (
     <section id="journal" className="w-full py-32 md:py-40 px-6 md:px-10">
