@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuccessRouteImport } from './routes/success'
+import { Route as SavoirFaireRouteImport } from './routes/savoir-faire'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as CancelRouteImport } from './routes/cancel'
@@ -20,6 +21,11 @@ import { Route as CollectionSlugRouteImport } from './routes/collection.$slug'
 const SuccessRoute = SuccessRouteImport.update({
   id: '/success',
   path: '/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavoirFaireRoute = SavoirFaireRouteImport.update({
+  id: '/savoir-faire',
+  path: '/savoir-faire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/cancel': typeof CancelRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/collection/': typeof CollectionIndexRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/cancel': typeof CancelRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/collection': typeof CollectionIndexRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/cancel': typeof CancelRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/collection/': typeof CollectionIndexRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/cancel'
     | '/login'
     | '/register'
+    | '/savoir-faire'
     | '/success'
     | '/collection/$slug'
     | '/collection/'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/cancel'
     | '/login'
     | '/register'
+    | '/savoir-faire'
     | '/success'
     | '/collection/$slug'
     | '/collection'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/cancel'
     | '/login'
     | '/register'
+    | '/savoir-faire'
     | '/success'
     | '/collection/$slug'
     | '/collection/'
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   CancelRoute: typeof CancelRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  SavoirFaireRoute: typeof SavoirFaireRoute
   SuccessRoute: typeof SuccessRoute
   CollectionSlugRoute: typeof CollectionSlugRoute
   CollectionIndexRoute: typeof CollectionIndexRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/success'
       fullPath: '/success'
       preLoaderRoute: typeof SuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/savoir-faire': {
+      id: '/savoir-faire'
+      path: '/savoir-faire'
+      fullPath: '/savoir-faire'
+      preLoaderRoute: typeof SavoirFaireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -180,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   CancelRoute: CancelRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  SavoirFaireRoute: SavoirFaireRoute,
   SuccessRoute: SuccessRoute,
   CollectionSlugRoute: CollectionSlugRoute,
   CollectionIndexRoute: CollectionIndexRoute,

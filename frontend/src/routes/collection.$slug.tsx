@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
+import { MessageCircle } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
-import { fetchProduct, fetchProducts, type Product } from "@/lib/collection";
+import { getProductBySlug, getProducts, type Product } from "@/lib/collection";
 import { useQuery } from "@tanstack/react-query";
 import { useCurrency } from "@/components/CurrencyProvider";
 import { useCartStore } from "@/store/cart";
@@ -9,7 +10,7 @@ import { useCartStore } from "@/store/cart";
 export const Route = createFileRoute("/collection/$slug")({
   loader: async ({ params }) => {
     try {
-      const product = await fetchProduct(params.slug);
+      const product = await getProductBySlug(params.slug);
       return { product };
     } catch {
       throw notFound();
@@ -23,11 +24,11 @@ export const Route = createFileRoute("/collection/$slug")({
     return {
       meta: [
         { title: `${p.name} — Mocassin · Maison Vallée` },
-        { name: "description", content: p.desc },
+        { name: "description", content: p.description },
         { property: "og:title", content: `${p.name} — Maison Vallée` },
-        { property: "og:description", content: p.desc },
-        { property: "og:image", content: p.mainImage ?? "" },
-        { name: "twitter:image", content: p.mainImage ?? "" },
+        { property: "og:description", content: p.description },
+        { property: "og:image", content: p.packshot_url ?? "" },
+        { name: "twitter:image", content: p.packshot_url ?? "" },
       ],
     };
   },
@@ -54,9 +55,9 @@ function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
   const { formatPrice } = useCurrency();
   
-  const [selectedColor, setSelectedColor] = useState(product.couleurs[0] ?? null);
+  const [selectedColor, setSelectedColor] = useState(product.couleurs?.[0] ?? null);
   const [size, setSize] = useState<string | null>(null);
-  const [activeImage, setActiveImage] = useState(product.mainImage);
+  const [activeImage, setActiveImage] = useState(product.packshot_url);
   const { addItem } = useCartStore();
 
   const handleAddToCart = () => {
@@ -65,10 +66,10 @@ function ProductPage() {
       return;
     }
     addItem({
-      product_id: product.id,
+      product_id: product.id as string,
       name: product.name,
       price: Number(product.price), // Raw base price
-      image: product.mainImage || undefined,
+      image: product.packshot_url || undefined,
       size,
       color: selectedColor || undefined,
       quantity: 1
@@ -78,7 +79,7 @@ function ProductPage() {
   // Fetch all products to show "Autres silhouettes"
   const { data: allProducts } = useQuery({
     queryKey: ["products"],
-    queryFn: fetchProducts,
+    queryFn: getProducts,
   });
 
   const others = allProducts ? allProducts.filter((p) => p.slug !== product.slug).slice(0, 3) : [];
@@ -87,7 +88,7 @@ function ProductPage() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav />
 
-      <section className="pt-32 pb-20 px-6 md:px-10">
+      <section className="pt-32 pb-24 lg:pb-32 px-6 md:px-10">
         <div className="mx-auto max-w-[1400px]">
           <nav className="mb-10 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
             <Link to="/" className="hover:text-accent">Maison</Link>
@@ -101,35 +102,29 @@ function ProductPage() {
             {/* Image */}
             <div className="relative">
               <div className="sticky top-28">
-                <div className="relative bg-secondary aspect-[4/5] overflow-hidden">
-                  {activeImage ? (
-                    <img
-                      key={activeImage}
-                      src={activeImage}
-                      alt={`${product.name}`}
-                      width={1200}
-                      height={1500}
-                      className="h-full w-full object-cover animate-in fade-in duration-700"
-                    />
-                  ) : (
-                    <div className="h-full w-full bg-muted flex items-center justify-center">Sans image</div>
-                  )}
+                <div className="relative w-full aspect-[4/5] bg-gray-100 overflow-hidden mb-4">
+                  <img
+                    key={activeImage}
+                    src={activeImage}
+                    alt={`${product.name}`}
+                    className="w-full h-full object-cover animate-in fade-in duration-700"
+                  />
                   {product.tagline && (
                     <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-background/80 backdrop-blur px-3 py-1.5">
                       {product.tagline}
                     </span>
                   )}
                 </div>
-                <div className="mt-4 grid grid-cols-4 gap-3">
-                  {product.pictures.map((img, idx) => (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  {[product.packshot_url, product.lifestyle_url].filter(Boolean).map((img, idx) => (
                     <button
                       key={idx}
                       onClick={() => setActiveImage(img)}
-                      className={`relative aspect-square overflow-hidden border transition-all ${
-                        img === activeImage ? "border-accent" : "border-border/40 opacity-70 hover:opacity-100"
+                      className={`relative aspect-square bg-gray-100 overflow-hidden transition-all ${
+                        img === activeImage ? "ring-1 ring-accent" : "opacity-70 hover:opacity-100"
                       }`}
                     >
-                      <img src={img} alt="" className="h-full w-full object-cover" />
+                      <img src={img} alt="" className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>
@@ -142,7 +137,7 @@ function ProductPage() {
               <h1 className="font-serif text-5xl md:text-6xl leading-[1] mb-6">{product.name}</h1>
               <p className="font-serif text-3xl mb-8">{formatPrice(product.price)}</p>
               <p className="text-base text-muted-foreground leading-relaxed max-w-md whitespace-pre-line">
-                {product.desc}
+                {product.description}
               </p>
               
               <p className="text-sm text-foreground/80 leading-relaxed mt-4">
@@ -204,10 +199,21 @@ function ProductPage() {
               <div className="mt-12 flex flex-col gap-3">
                 <button
                   onClick={handleAddToCart}
-                  className="w-full py-4 bg-primary text-primary-foreground text-xs uppercase tracking-[0.3em] transition-opacity hover:bg-primary/90"
+                  className="w-full py-4 bg-primary text-primary-foreground text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors"
                 >
                   {size ? `Ajouter au panier — ${formatPrice(product.price)}` : "Ajouter au panier (choisir pointure)"}
                 </button>
+                <a
+                  href={`https://wa.me/22500000000?text=${encodeURIComponent(
+                    `Bonjour, je souhaite commander le modèle ${product.name} (Taille ${size || "non précisée"}) au prix de ${formatPrice(product.price)}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-4 border border-gray-400 text-gray-800 text-xs uppercase tracking-[0.3em] flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors"
+                >
+                  <MessageCircle size={16} strokeWidth={1} />
+                  Commander via WhatsApp
+                </a>
               </div>
 
               <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-10 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
@@ -231,8 +237,8 @@ function ProductPage() {
               {others.map((o) => (
                 <Link key={o.slug} to="/collection/$slug" params={{ slug: o.slug }} className="group">
                   <div className="aspect-[4/5] bg-secondary overflow-hidden mb-4">
-                    {o.mainImage ? (
-                      <img src={o.mainImage} alt={o.name} className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                    {o.packshot_url ? (
+                      <img src={o.packshot_url} alt={o.name} className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
                     ) : (
                       <div className="h-full w-full bg-muted" />
                     )}

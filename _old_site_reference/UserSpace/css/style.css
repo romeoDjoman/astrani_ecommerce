@@ -1,0 +1,52 @@
+/* Styles pour la barre latérale */
+#sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100; /* Assurez-vous qu'elle est au-dessus des autres éléments */
+    padding: 0;
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+    background-color: #192948; /* Bleu foncé */
+    color: #FFC107; /* Or */
+}
+
+#sidebar .sidebar-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    height: calc(100vh - 48px);
+}
+
+#sidebar .nav-link {
+    font-weight: 500;
+    color: #FFC107; /* Or */
+}
+
+#sidebar .nav-link .fas {
+    margin-right: 4px;
+    color: #FFC107; /* Or */
+}
+
+#sidebar .nav-link.active {
+    color: #fff;
+}
+
+#sidebar .nav-link:hover {
+    color: #fff;
+}
+main {
+    padding-top: 20px; /* Ajustez selon la hauteur de votre en-tête */
+    padding-bottom: 20px;
+}
+.ml-auto {
+    margin-left: auto !important;
+}
+
+/* Style pour l'icone back*/
+#sidebar .nav-item:first-child .nav-link {
+        padding-top: 1.25rem; /* Ajoute de l'espacement au premier élément */
+    }
+
+#sidebar .nav-item:last-child .nav-link {
+    padding-bottom: 1.25rem; /* Ajoute de l'espacement au dernier élément */
+}

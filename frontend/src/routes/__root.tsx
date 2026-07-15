@@ -60,12 +60,12 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             Try again
           </button>
-          <a
-            href="/"
+          <Link
+            to="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
-          </a>
+          </Link>
         </div>
       </div>
     </div>
@@ -114,6 +114,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 import { CurrencyProvider } from "../components/CurrencyProvider";
 import { CartDrawer } from "../components/CartDrawer";
+import { SiteNav } from "../components/site-nav";
+import { Footer } from "../components/Footer";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -121,8 +123,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CurrencyProvider>
+        <SiteNav />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <main className="min-h-screen">
+          <Outlet />
+        </main>
+        <Footer />
         <CartDrawer />
       </CurrencyProvider>
     </QueryClientProvider>
