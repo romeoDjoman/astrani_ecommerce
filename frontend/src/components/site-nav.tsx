@@ -12,7 +12,7 @@ export function SiteNav() {
   return (
     <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/90 border-b border-border/40 text-gray-900">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 py-5">
-        <Link to="/" className="font-serif text-2xl tracking-widest text-foreground">MAISON VALLÉE</Link>
+        <Link to="/" className="font-serif text-2xl tracking-widest text-foreground">ASTRANI</Link>
         
         <nav className="hidden md:flex items-center gap-10">
           

@@ -18,14 +18,14 @@ export const Route = createFileRoute("/collection/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Modèle introuvable — Maison Vallée" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Modèle introuvable — ASTRANI" }, { name: "robots", content: "noindex" }] };
     }
     const p = loaderData.product;
     return {
       meta: [
-        { title: `${p.name} — Mocassin · Maison Vallée` },
+        { title: `${p.name} — Mocassin · ASTRANI` },
         { name: "description", content: p.description },
-        { property: "og:title", content: `${p.name} — Maison Vallée` },
+        { property: "og:title", content: `${p.name} — ASTRANI` },
         { property: "og:description", content: p.description },
         { property: "og:image", content: p.packshot_url ?? "" },
         { name: "twitter:image", content: p.packshot_url ?? "" },
