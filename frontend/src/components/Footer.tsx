@@ -17,15 +17,25 @@ export function Footer() {
             </form>
           </div>
           {[
-            { h: "Maison", l: ["Notre histoire", "Ateliers", "Journal", "Contact"] },
-            { h: "Service", l: ["Livraison", "Retours", "Entretien", "Sur mesure"] },
+            { h: "Maison", l: [
+              { label: "Notre histoire", to: "/savoir-faire" }, 
+              { label: "Ateliers", to: "/" }, 
+              { label: "Journal", to: "/" }, 
+              { label: "Contact", to: "/contact" }
+            ]},
+            { h: "Service", l: [
+              { label: "Livraison", to: "/" }, 
+              { label: "Retours", to: "/" }, 
+              { label: "Entretien", to: "/" }, 
+              { label: "Sur mesure", to: "/" }
+            ]},
           ].map((c) => (
             <div key={c.h}>
               <p className="text-xs uppercase tracking-[0.3em] mb-6 opacity-70">{c.h}</p>
               <ul className="space-y-3 text-sm">
                 {c.l.map(x => (
-                  <li key={x}>
-                    <Link to="/" className="hover:text-accent">{x}</Link>
+                  <li key={x.label}>
+                    <Link to={x.to} className="hover:text-accent">{x.label}</Link>
                   </li>
                 ))}
               </ul>
