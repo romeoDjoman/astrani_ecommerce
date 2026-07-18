@@ -1,6 +1,7 @@
 import { useCartStore } from '../store/cart';
 import { X, Minus, Plus } from 'lucide-react';
 import { useCurrency } from './CurrencyProvider';
+import { useLanguage } from './LanguageProvider';
 import { useAuthStore } from '../store/auth';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
@@ -8,7 +9,8 @@ import { useEffect } from 'react';
 export function CartDrawer() {
   const { items, isOpen, setIsOpen, removeItem, updateQuantity, totalPrice } = useCartStore();
   const { user, token } = useAuthStore();
-  const { formatPrice } = useCurrency();
+  const { currency, formatPrice } = useCurrency();
+  const { language } = useLanguage();
   const navigate = useNavigate();
 
   // Prevent scroll when open
@@ -39,7 +41,7 @@ export function CartDrawer() {
           'Accept': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, currency, locale: language }),
       });
       
       const data = await response.json();
@@ -50,7 +52,6 @@ export function CartDrawer() {
         alert("Erreur lors de l'initialisation du paiement.");
       }
     } catch (error) {
-      console.error('Checkout error:', error);
       alert("Impossible de contacter le serveur de paiement.");
     }
   };

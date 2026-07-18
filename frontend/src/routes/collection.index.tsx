@@ -1,9 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useCurrency } from "@/components/CurrencyProvider";
 import { getProducts, type Product } from "@/lib/collection";
 
+type CollectionSearch = {
+  category?: string;
+};
+
 export const Route = createFileRoute("/collection/")({
+  validateSearch: (search: Record<string, unknown>): CollectionSearch => {
+    return {
+      category: search.category as string | undefined,
+    };
+  },
   loader: async () => {
     const products = await getProducts();
     return { products };
@@ -12,14 +21,33 @@ export const Route = createFileRoute("/collection/")({
 });
 
 function CollectionPage() {
+  const { category: navCategory } = Route.useSearch();
+  useEffect(() => {
+    document.title = "Astrani | Collection";
+  }, []);
+
   const { products } = Route.useLoaderData();
   const [activeFilter, setActiveFilter] = useState("Tous");
   const filters = ["Tous", "Mocassins", "Richelieus", "Bottes"];
   const { formatPrice } = useCurrency();
 
+  // First, filter by navigation category (Parent Category) if present in the URL (e.g. ?category=homme)
+  const navFilteredProducts = navCategory
+    ? products.filter(p => p.parent_category?.toLowerCase() === navCategory.toLowerCase())
+    : products;
+
+  // Then filter by the "type" category tab (Sub Category) (e.g. Mocassins, Bottes)
+  // Or fallback to product.category if sub_category isn't populated
   const filteredProducts = activeFilter === "Tous" 
-    ? products 
-    : products.filter(p => p.category === activeFilter);
+    ? navFilteredProducts 
+    : navFilteredProducts.filter(p => 
+        (p.sub_category && p.sub_category.toLowerCase() === activeFilter.toLowerCase()) || 
+        (!p.sub_category && p.category === activeFilter)
+      );
+
+  const displayTitle = navCategory 
+    ? `Collection ${navCategory.charAt(0).toUpperCase() + navCategory.slice(1)}` 
+    : "Toute la collection";
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-24">
@@ -27,7 +55,7 @@ function CollectionPage() {
       {/* EN-TÊTE : TITRE ET FILTRES */}
       <section className="pt-12 pb-16 px-6 text-center">
         <h1 className="font-serif text-3xl md:text-5xl uppercase tracking-widest mb-10">
-          Toute la collection
+          {displayTitle}
         </h1>
         
         <div className="flex flex-wrap justify-center gap-8 md:gap-12">

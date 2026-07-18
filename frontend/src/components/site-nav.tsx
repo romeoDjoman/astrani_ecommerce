@@ -3,14 +3,21 @@ import { useCartStore } from "@/store/cart";
 import { useAuthStore } from "@/store/auth";
 import { Search, User, ShoppingBag } from "lucide-react";
 import { useState } from "react";
+import { SearchModal } from "./SearchModal";
+import { useLanguage } from "./LanguageProvider";
+import { useCurrency } from "./CurrencyProvider";
 
 export function SiteNav() {
   const { toggleCart, totalItems } = useCartStore();
   const { user, logout } = useAuthStore();
+  const { language, toggleLanguage } = useLanguage();
+  const { currency, toggleCurrency } = useCurrency();
   const [collectionOpen, setCollectionOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/90 border-b border-border/40 text-gray-900">
+    <>
+      <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/90 border-b border-border/40 text-gray-900">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 py-5">
         <Link to="/" className="font-serif text-2xl tracking-widest text-foreground">ASTRANI</Link>
         
@@ -77,15 +84,25 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-6">
-          <button className="hover:text-black transition-colors" aria-label="Recherche">
+          <div className="hidden md:flex items-center gap-4 text-xs font-medium tracking-widest uppercase text-gray-500 mr-4">
+            <button onClick={toggleLanguage} className="hover:text-black transition-colors" title="Changer de langue">
+              {language}
+            </button>
+            <span className="text-gray-300">|</span>
+            <button onClick={toggleCurrency} className="hover:text-black transition-colors" title="Changer de devise">
+              {currency}
+            </button>
+          </div>
+          <button onClick={() => setSearchOpen(true)} className="hover:text-black transition-colors" aria-label="Recherche">
             <Search strokeWidth={1} size={20} className="text-gray-900" />
           </button>
           
           {user ? (
             <div className="relative group cursor-pointer">
               <User strokeWidth={1} size={20} className="text-gray-900" />
-              <div className="absolute top-full right-0 mt-2 w-32 bg-background shadow-lg border border-border/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-2">
+              <div className="absolute top-full right-0 mt-2 w-40 bg-background shadow-lg border border-border/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-2">
                 <span className="text-xs text-center text-gray-800 mb-2 truncate px-2">{user.firstname}</span>
+                <Link to="/profile" className="text-xs text-center uppercase tracking-[0.1em] text-gray-800 hover:text-black py-2 hover:bg-gray-50">Mon Compte</Link>
                 <button onClick={logout} className="text-xs uppercase tracking-[0.1em] text-gray-800 hover:text-black py-2 hover:bg-gray-50">Déconnexion</button>
               </div>
             </div>
@@ -102,5 +119,7 @@ export function SiteNav() {
         </div>
       </div>
     </header>
+    <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 }

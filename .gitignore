@@ -1,0 +1,9 @@
+
+*.zip
+*.mov
+*.sql
+documents/
+backend_prod/
+maintenance_cpanel/
+
+.env.production

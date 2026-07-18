@@ -44,7 +44,12 @@ export function Footer() {
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 text-[11px] uppercase tracking-[0.25em] opacity-60">
           <p>© 2024 ASTRANI</p>
-          <p>Mentions légales · Confidentialité · CGV</p>
+          <div className="flex gap-4">
+            <Link to="/mentions-legales" className="hover:text-accent">Mentions légales</Link>
+            <Link to="/politique-confidentialite" className="hover:text-accent">Confidentialité</Link>
+            <Link to="/cookies" className="hover:text-accent">Cookies</Link>
+            <Link to="/cgv" className="hover:text-accent">CGV</Link>
+          </div>
         </div>
       </div>
     </footer>

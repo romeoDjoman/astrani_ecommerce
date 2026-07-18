@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { MessageCircle } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { getProductBySlug, getProducts, type Product } from "@/lib/collection";
@@ -53,6 +53,11 @@ function ProductNotFound() {
 
 function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
+  
+  useEffect(() => {
+    document.title = `${product.name} — Mocassin · ASTRANI`;
+  }, [product.name]);
+
   const { formatPrice } = useCurrency();
   
   const [selectedColor, setSelectedColor] = useState(product.couleurs?.[0] ?? null);

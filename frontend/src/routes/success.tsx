@@ -11,6 +11,7 @@ function SuccessPage() {
   const clearCart = useCartStore(state => state.clearCart)
 
   useEffect(() => {
+    document.title = "Astrani | Paiement Réussi";
     // Clear the cart on successful checkout
     clearCart()
   }, [clearCart])

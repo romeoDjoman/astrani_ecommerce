@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -13,9 +13,9 @@ use Filament\Models\Contracts\HasName;
 
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['firstname', 'lastname', 'email', 'password', 'phone', 'address', 'city', 'country'])]
+#[Fillable(['name', 'firstname', 'lastname', 'email', 'password', 'phone', 'address', 'city', 'country', 'profile_picture', 'addresses'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements HasName
+class User extends Authenticatable implements HasName, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
@@ -32,6 +32,7 @@ class User extends Authenticatable implements HasName
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'addresses' => 'array',
         ];
     }
 

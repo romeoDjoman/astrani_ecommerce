@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import heroImg from '@/assets/craft.jpg';
 import historyImg from '@/assets/hero-moccasin2.png';
 
@@ -7,6 +8,10 @@ export const Route = createFileRoute('/savoir-faire')({
 });
 
 function SavoirFaire() {
+  useEffect(() => {
+    document.title = "Astrani | Savoir-Faire";
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground pt-32">
       

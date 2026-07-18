@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useEffect } from 'react'
 import { SiteNav } from '@/components/site-nav'
 
 export const Route = createFileRoute('/cancel')({
@@ -6,6 +7,10 @@ export const Route = createFileRoute('/cancel')({
 })
 
 function CancelPage() {
+  useEffect(() => {
+    document.title = "Astrani | Paiement Annulé";
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav />

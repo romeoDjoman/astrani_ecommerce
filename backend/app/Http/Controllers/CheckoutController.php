@@ -71,6 +71,8 @@ class CheckoutController extends Controller
             // Better approach: Create the Order in DB as "pending", and pass order_id in metadata.
             
             $user = $request->user();
+            $currency = $request->input('currency', 'FCFA');
+            $locale = $request->input('locale', 'fr');
 
             $order = Order::create([
                 'session_id' => session()->getId() ?? uniqid('guest_'),
@@ -83,6 +85,8 @@ class CheckoutController extends Controller
                 'payment_method' => 'stripe',
                 'order_subtotal' => $subtotal,
                 'order_total' => $subtotal,
+                'currency' => $currency,
+                'locale' => $locale,
                 'order_status' => 'pending',
                 'order_date' => now(),
             ]);
@@ -170,6 +174,15 @@ class CheckoutController extends Controller
 
                     $order->save();
                     Log::info("Order {$orderId} marked as paid.");
+
+                    // Send confirmation email to customer
+                    \Illuminate\Support\Facades\Mail::to($order->billing_email)
+                        ->send(new \App\Mail\OrderConfirmation($order));
+                        
+                    // Send notification email to admin
+                    $adminEmail = env('ADMIN_EMAIL', 'admin@astrani.com');
+                    \Illuminate\Support\Facades\Mail::to($adminEmail)
+                        ->send(new \App\Mail\AdminNewOrder($order));
                 }
             }
         }

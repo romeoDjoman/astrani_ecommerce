@@ -93,7 +93,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Karla:wght@300;400;500;600&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -113,6 +114,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 import { CurrencyProvider } from "../components/CurrencyProvider";
+import { LanguageProvider } from "../components/LanguageProvider";
 import { CartDrawer } from "../components/CartDrawer";
 import { SiteNav } from "../components/site-nav";
 import { Footer } from "../components/Footer";
@@ -122,15 +124,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CurrencyProvider>
-        <SiteNav />
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <main className="min-h-screen">
-          <Outlet />
-        </main>
-        <Footer />
-        <CartDrawer />
-      </CurrencyProvider>
+      <LanguageProvider>
+        <CurrencyProvider>
+          <SiteNav />
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <main className="min-h-screen">
+            <Outlet />
+          </main>
+          <Footer />
+          <CartDrawer />
+        </CurrencyProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

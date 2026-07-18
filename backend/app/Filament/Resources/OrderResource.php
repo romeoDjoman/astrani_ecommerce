@@ -72,6 +72,16 @@ class OrderResource extends Resource
                     ->numeric(),
                 Forms\Components\TextInput::make('promo_code')
                     ->maxLength(50),
+                Forms\Components\Fieldset::make('Informations de Livraison')
+                    ->schema([
+                        Forms\Components\TextInput::make('carrier')
+                            ->label('Transporteur')
+                            ->maxLength(255),
+                        Forms\Components\TextInput::make('tracking_url')
+                            ->label('Lien de suivi')
+                            ->url()
+                            ->maxLength(255),
+                    ]),
                 Forms\Components\TextInput::make('order_status')
                     ->required()
                     ->maxLength(50)

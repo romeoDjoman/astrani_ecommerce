@@ -18,6 +18,8 @@ class Article extends Model
         'stock',
         'poids',
         'categorie_nom',
+        'categorie_id',
+        'sous_categorie_id',
         'tailles',
         'couleurs',
         'date_ajout',
@@ -34,5 +36,15 @@ class Article extends Model
     public function pictures()
     {
         return $this->hasMany(ArticlePicture::class, 'article_id');
+    }
+
+    public function categorie()
+    {
+        return $this->belongsTo(Categorie::class, 'categorie_id');
+    }
+
+    public function sousCategorie()
+    {
+        return $this->belongsTo(SousCategorie::class, 'sous_categorie_id');
     }
 }

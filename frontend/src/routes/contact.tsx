@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 
 export const Route = createFileRoute('/contact')({
@@ -6,6 +7,10 @@ export const Route = createFileRoute('/contact')({
 });
 
 function ContactPage() {
+  useEffect(() => {
+    document.title = "Astrani | Contact";
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     alert("Votre message a bien été envoyé à notre équipe. Nous vous répondrons dans les plus brefs délais.");

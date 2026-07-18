@@ -8,11 +8,23 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $articles = Article::with(['pictures' => function ($query) {
-            $query->orderBy('sort_order', 'asc');
-        }])->get();
+        $query = Article::with(['pictures' => function ($q) {
+            $q->orderBy('sort_order', 'asc');
+        }, 'categorie', 'sousCategorie']);
+
+        if ($request->has('q') && !empty($request->q)) {
+            $q = $request->q;
+            $query->where(function($builder) use ($q) {
+                $builder->where('nom', 'LIKE', "%{$q}%")
+                      ->orWhere('categorie_nom', 'LIKE', "%{$q}%")
+                      ->orWhere('marque', 'LIKE', "%{$q}%")
+                      ->orWhere('description', 'LIKE', "%{$q}%");
+            });
+        }
+
+        $articles = $query->get();
 
         $formatted = $articles->map(function ($article) {
             $pictures = $article->pictures;
@@ -43,6 +55,9 @@ class ProductController extends Controller
                 'pictures' => $mappedPictures,
                 'tailles' => $article->tailles ?? [],
                 'couleurs' => $article->couleurs ?? [],
+                'parent_category' => $article->categorie ? $article->categorie->categorie : null,
+                'sub_category' => $article->sousCategorie ? $article->sousCategorie->sous_categorie : null,
+                'category' => $article->categorie_nom, // keep backward compatibility
             ];
         });
 
@@ -54,7 +69,7 @@ class ProductController extends Controller
         $name = str_replace('-', ' ', $slug);
         $article = Article::with(['pictures' => function ($query) {
             $query->orderBy('sort_order', 'asc');
-        }])->where('nom', 'LIKE', $name)->firstOrFail();
+        }, 'categorie', 'sousCategorie'])->where('nom', 'LIKE', $name)->firstOrFail();
 
         $pictures = $article->pictures;
         $mainImgObj = $pictures->first();
@@ -83,6 +98,9 @@ class ProductController extends Controller
             'pictures' => $mappedPictures,
             'tailles' => $article->tailles ?? [],
             'couleurs' => $article->couleurs ?? [],
+            'parent_category' => $article->categorie ? $article->categorie->categorie : null,
+            'sub_category' => $article->sousCategorie ? $article->sousCategorie->sous_categorie : null,
+            'category' => $article->categorie_nom,
         ]);
     }
 }

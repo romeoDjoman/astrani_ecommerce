@@ -24,46 +24,95 @@ class ArticleResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('nom')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('marque')
-                    ->required()
-                    ->maxLength(100)
-                    ->default('Bourgeoisie'),
-                Forms\Components\Textarea::make('description')
-                    ->columnSpanFull(),
-                Forms\Components\TextInput::make('prix')
-                    ->required()
-                    ->numeric(),
-                Forms\Components\TextInput::make('prix_solde')
-                    ->numeric(),
-                Forms\Components\TextInput::make('stock')
-                    ->numeric()
-                    ->default(0),
-                Forms\Components\TextInput::make('poids')
-                    ->required()
-                    ->numeric(),
-                Forms\Components\TextInput::make('categorie_nom')
-                    ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('tailles')
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('couleurs')
-                    ->maxLength(255),
-                Forms\Components\DateTimePicker::make('date_ajout'),
-                Forms\Components\DateTimePicker::make('date_modification'),
-                Forms\Components\Repeater::make('pictures')
-                    ->relationship('pictures')
-                    ->schema([
-                        Forms\Components\FileUpload::make('filename')
-                            ->image()
-                            ->directory('products')
-                            ->required(),
-                    ])
-                    ->orderColumn('sort_order')
-                    ->columnSpanFull(),
-            ]);
+                Forms\Components\Group::make()->schema([
+                    Forms\Components\Section::make('Informations générales')
+                        ->schema([
+                            Forms\Components\TextInput::make('nom')
+                                ->label('Nom du produit')
+                                ->required()
+                                ->maxLength(255),
+                            Forms\Components\TextInput::make('marque')
+                                ->required()
+                                ->maxLength(100)
+                                ->default('Bourgeoisie'),
+                            Forms\Components\Select::make('categorie_id')
+                                ->label('Catégorie Principale')
+                                ->relationship('categorie', 'categorie')
+                                ->required(),
+                            Forms\Components\Select::make('sous_categorie_id')
+                                ->label('Sous-catégorie')
+                                ->relationship('sousCategorie', 'sous_categorie')
+                                ->required(),
+                            Forms\Components\RichEditor::make('description')
+                                ->label('Description du produit')
+                                ->columnSpanFull(),
+                        ])->columns(2),
+
+                    Forms\Components\Section::make('Images du produit')
+                        ->schema([
+                            Forms\Components\Repeater::make('pictures')
+                                ->relationship('pictures')
+                                ->label('Galerie')
+                                ->schema([
+                                    Forms\Components\FileUpload::make('filename')
+                                        ->label('Image')
+                                        ->image()
+                                        ->directory('products')
+                                        ->imageEditor()
+                                        ->required(),
+                                ])
+                                ->grid(3)
+                                ->orderColumn('sort_order')
+                                ->collapsible()
+                                ->columnSpanFull(),
+                        ]),
+                ])->columnSpan(['lg' => 2]),
+
+                Forms\Components\Group::make()->schema([
+                    Forms\Components\Section::make('Tarification & Inventaire')
+                        ->schema([
+                            Forms\Components\TextInput::make('prix')
+                                ->label('Prix normal')
+                                ->required()
+                                ->numeric()
+                                ->prefix('FCFA'),
+                            Forms\Components\TextInput::make('prix_solde')
+                                ->label('Prix soldé')
+                                ->numeric()
+                                ->prefix('FCFA'),
+                            Forms\Components\TextInput::make('stock')
+                                ->label('Quantité en stock')
+                                ->numeric()
+                                ->default(0),
+                            Forms\Components\TextInput::make('poids')
+                                ->label('Poids (kg)')
+                                ->required()
+                                ->numeric(),
+                        ]),
+                        
+                    Forms\Components\Section::make('Variations')
+                        ->schema([
+                            Forms\Components\TagsInput::make('tailles')
+                                ->label('Tailles disponibles')
+                                ->separator(',')
+                                ->placeholder('Ajouter une taille (puis Entrée)'),
+                            Forms\Components\TagsInput::make('couleurs')
+                                ->label('Couleurs disponibles')
+                                ->separator(',')
+                                ->placeholder('Ajouter une couleur (puis Entrée)'),
+                        ]),
+                        
+                    Forms\Components\Section::make('Métadonnées')
+                        ->schema([
+                            Forms\Components\DateTimePicker::make('date_ajout')
+                                ->label('Date d\'ajout')
+                                ->default(now()),
+                            Forms\Components\DateTimePicker::make('date_modification')
+                                ->label('Dernière modification')
+                                ->default(now()),
+                        ]),
+                ])->columnSpan(['lg' => 1]),
+            ])->columns(3);
     }
 
     public static function table(Table $table): Table
@@ -86,8 +135,14 @@ class ArticleResource extends Resource
                 Tables\Columns\TextColumn::make('poids')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('categorie_nom')
-                    ->searchable(),
+                Tables\Columns\TextColumn::make('categorie.categorie')
+                    ->label('Catégorie')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('sousCategorie.sous_categorie')
+                    ->label('Sous-catégorie')
+                    ->searchable()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('tailles')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('couleurs')

@@ -1,0 +1,55 @@
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { useEffect } from 'react'
+import { useAuthStore } from '@/store/auth'
+import { Loader2 } from 'lucide-react'
+
+export const Route = createFileRoute('/auth/callback')({
+  component: AuthCallback,
+})
+
+function AuthCallback() {
+  const navigate = useNavigate()
+  const search = Route.useSearch<{ token?: string }>()
+  const setToken = useAuthStore((state) => state.setToken)
+  const setUser = useAuthStore((state) => state.setUser)
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      if (!search.token) {
+        navigate({ to: '/login' })
+        return
+      }
+
+      try {
+        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api"
+        const res = await fetch(`${API_URL}/user`, {
+          headers: {
+            'Authorization': `Bearer ${search.token}`,
+            'Accept': 'application/json'
+          }
+        })
+        
+        if (res.ok) {
+          const user = await res.json()
+          setToken(search.token)
+          setUser(user)
+          navigate({ to: '/' })
+        } else {
+          throw new Error('Impossible de récupérer le profil')
+        }
+      } catch (err) {
+        console.error(err)
+        navigate({ to: '/login', search: { error: 'google_login_failed' } })
+      }
+    }
+
+    fetchUser()
+  }, [search.token, navigate, setToken, setUser])
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center">
+      <Loader2 className="w-10 h-10 animate-spin text-primary mb-4" />
+      <p className="text-gray-500 font-medium">Connexion en cours...</p>
+    </div>
+  )
+}

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import heroImg from "@/assets/hero-moccasin2.png";
 import craftImg from "@/assets/craft.jpg";
 
@@ -8,6 +9,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useEffect(() => {
+    document.title = "Astrani | Accueil";
+  }, []);
+
   return (
     <div className="bg-background text-foreground">
       <Hero />
