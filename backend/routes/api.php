@@ -29,7 +29,7 @@ Route::get('/email/verify/{id}/{hash}', [\App\Http\Controllers\VerificationContr
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'me']);
-    
+
     // Email Verification Resend
     Route::post('/email/verification-notification', [\App\Http\Controllers\VerificationController::class, 'resend']);
 
@@ -41,7 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders', [\App\Http\Controllers\OrderController::class, 'index']);
     Route::get('/orders/{id}', [\App\Http\Controllers\OrderController::class, 'show']);
     Route::get('/orders/{id}/invoice', [\App\Http\Controllers\OrderController::class, 'invoice']);
-    
+
     Route::post('/checkout', [CheckoutController::class, 'createSession']);
 });
 
