@@ -70,7 +70,11 @@ function Register() {
       setToken(data.access_token);
       setUser(data.user);
 
-      navigate({ to: "/verify-email-notice" });
+      if (search.redirect === "checkout") {
+        navigate({ to: "/checkout" });
+      } else {
+        navigate({ to: "/verify-email-notice" });
+      }
     } catch (err: any) {
       setError(err.message);
     } finally {

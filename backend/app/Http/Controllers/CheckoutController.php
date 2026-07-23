@@ -70,18 +70,21 @@ class CheckoutController extends Controller
                 return response()->json(['error' => "Product not found: {$item['product_id']}"], 404);
             }
 
-            $priceEUR = round($article->prix / 655.957, 2);
             $item_price_converted = round($article->prix * $exchange_rate, 2);
             $subtotal += $item_price_converted * $item['quantity'];
 
+            $stripeCurrency = strtolower($currency === 'FCFA' ? 'xof' : $currency);
+            $isZeroDecimal = in_array($stripeCurrency, ['xof', 'xaf', 'jpy', 'gnf', 'rwf', 'vuv', 'xpf', 'bif', 'djf', 'kmf', 'krw', 'mga', 'pyg', 'ugx', 'vnd', 'clp']);
+            $unitAmount = $isZeroDecimal ? (int)round($item_price_converted) : (int)round($item_price_converted * 100);
+
             $lineItems[] = [
                 'price_data' => [
-                    'currency' => 'eur',
+                    'currency' => $stripeCurrency,
                     'product_data' => [
                         'name' => $article->nom,
                         'description' => "Taille: " . ($item['size'] ?? 'N/A') . " - Couleur: " . ($item['color'] ?? 'N/A'),
                     ],
-                    'unit_amount' => (int)($priceEUR * 100), // in cents
+                    'unit_amount' => $unitAmount,
                 ],
                 'quantity' => $item['quantity'],
             ];
@@ -124,15 +127,14 @@ class CheckoutController extends Controller
 
                         // Create Stripe Coupon dynamically
                         if ($discountAmount > 0) {
-                            $priceEUR = round($discountAmount / 655.957, 2);
-                            if ($currency !== 'FCFA' && $exchange_rate != 1) {
-                                $priceEUR = round($discountAmount / $exchange_rate, 2);
-                            }
+                            $stripeCurrency = strtolower($currency === 'FCFA' ? 'xof' : $currency);
+                            $isZeroDecimal = in_array($stripeCurrency, ['xof', 'xaf', 'jpy', 'gnf', 'rwf', 'vuv', 'xpf', 'bif', 'djf', 'kmf', 'krw', 'mga', 'pyg', 'ugx', 'vnd', 'clp']);
+                            $couponAmount = $isZeroDecimal ? (int)round($discountAmount) : (int)round($discountAmount * 100);
                             
                             try {
                                 $stripeCoupon = \Stripe\Coupon::create([
-                                    'amount_off' => (int)($priceEUR * 100),
-                                    'currency' => 'eur',
+                                    'amount_off' => $couponAmount,
+                                    'currency' => $stripeCurrency,
                                     'duration' => 'once',
                                     'name' => 'Promo: ' . $appliedPromoCode,
                                 ]);
@@ -153,6 +155,24 @@ class CheckoutController extends Controller
             $shippingData = $request->input('shipping_address', []);
             $billingPhone = $billingData['phone'] ?? ($user->phone ?? '000');
             $trackingNumber = 'ASTR-' . strtoupper(\Illuminate\Support\Str::random(8));
+
+            // Mettre à jour l'adresse de l'utilisateur pour ses prochains achats
+            if ($user && !empty($billingData)) {
+                $user->address = $billingData['line1'] ?? $user->address;
+                $user->city = $billingData['city'] ?? $user->city;
+                $user->postal_code = $billingData['postal_code'] ?? $user->postal_code;
+                $user->country = $billingData['country'] ?? $user->country;
+                $user->phone = $billingData['phone'] ?? $user->phone;
+                
+                // On peut stocker l'adresse de livraison dans le champ JSON addresses si besoin
+                if (!empty($shippingData)) {
+                    $existingAddresses = is_array($user->addresses) ? $user->addresses : json_decode($user->addresses ?? '[]', true);
+                    $existingAddresses['last_shipping'] = $shippingData;
+                    $user->addresses = $existingAddresses; // Will be casted or saved as JSON
+                }
+                
+                $user->save();
+            }
 
             $order = Order::create([
                 'tracking_number' => $trackingNumber,
