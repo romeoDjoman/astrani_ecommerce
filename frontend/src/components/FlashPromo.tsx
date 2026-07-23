@@ -37,12 +37,12 @@ export function FlashPromo() {
           </h2>
         )}
         {promo.button_label && (
-          <Link 
-            to="/promotions" 
+          <a 
+            href={promo.button_url || "/promotions"} 
             className="shrink-0 bg-transparent border border-white/30 text-white hover:bg-white hover:text-black transition-colors px-6 py-2 text-xs uppercase tracking-[0.2em]"
           >
             {promo.button_label}
-          </Link>
+          </a>
         )}
       </div>
     </section>
