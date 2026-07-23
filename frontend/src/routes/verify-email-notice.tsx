@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import SiteNav from '@/components/layout/SiteNav'
+import { SiteNav } from '@/components/site-nav'
 
 export const Route = createFileRoute('/verify-email-notice')({
   component: VerifyEmailNotice,

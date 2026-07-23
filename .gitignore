@@ -7,3 +7,4 @@ backend_prod/
 maintenance_cpanel/
 
 .env.production
+.vscode/sftp.json

@@ -69,32 +69,32 @@ function ResetPassword() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <SiteNav />
-      <main className="flex-grow flex items-center justify-center pt-24 pb-12 px-4">
-        <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-sm border border-border/40">
-          <h1 className="text-2xl font-serif text-center mb-6">Nouveau mot de passe</h1>
+      <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
+        <div className="w-full max-w-md bg-secondary/30 p-10 md:p-14">
+          <h1 className="text-3xl font-serif text-center mb-10">Nouveau mot de passe</h1>
           
-          {error && <div className="bg-red-50 text-red-500 p-3 rounded-md mb-4 text-sm">{error}</div>}
-          {message && <div className="bg-green-50 text-green-600 p-3 rounded-md mb-4 text-sm">{message}</div>}
+          {error && <div className="bg-red-50 text-red-500 p-4 mb-6 text-sm text-center">{error}</div>}
+          {message && <div className="bg-green-50 text-green-600 p-4 mb-6 text-sm text-center">{message}</div>}
           
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium mb-1">Nouveau mot de passe</label>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Nouveau mot de passe</label>
               <input
                 type="password"
                 required
                 minLength={8}
-                className="w-full border border-border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+                className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-            <div>
-              <label className="block text-sm font-medium mb-1">Confirmer le mot de passe</label>
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Confirmer le mot de passe</label>
               <input
                 type="password"
                 required
                 minLength={8}
-                className="w-full border border-border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+                className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full"
                 value={passwordConfirmation}
                 onChange={(e) => setPasswordConfirmation(e.target.value)}
               />
@@ -102,9 +102,9 @@ function ResetPassword() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary text-primary-foreground py-2 rounded-md hover:bg-primary/90 transition-colors disabled:opacity-50"
+              className="mt-4 bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50 w-full"
             >
-              {loading ? 'Réinitialisation...' : 'Enregistrer le nouveau mot de passe'}
+              {loading ? 'Réinitialisation...' : 'Enregistrer'}
             </button>
           </form>
         </div>

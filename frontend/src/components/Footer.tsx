@@ -1,54 +1,187 @@
 import { Link } from "@tanstack/react-router";
+import { useCartStore } from "@/store/cart";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+
+const Linkedin = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+    <rect width="4" height="12" x="2" y="9"/>
+    <circle cx="4" cy="4" r="2"/>
+  </svg>
+);
+
+const Facebook = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+  </svg>
+);
+
+const Instagram = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+  </svg>
+);
+
+import { apiFetch } from "@/lib/api";
+
+const fetchFooterSettings = async () => {
+  const response = await apiFetch(`/settings/footer`);
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
 
 export function Footer() {
+  const { toggleCart } = useCartStore();
+  const [email, setEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+
+  const { data: settings, isLoading, isError } = useQuery({
+    queryKey: ['footerSettings'],
+    queryFn: fetchFooterSettings,
+  });
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setIsSubmitting(true);
+    setStatus(null);
+
+    try {
+      const response = await apiFetch(`/newsletter`, {
+        method: 'POST',
+        body: JSON.stringify({ email })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatus({ type: 'success', message: data.message || "Inscription réussie !" });
+        setEmail('');
+      } else {
+        setStatus({ type: 'error', message: data.message || "Erreur lors de l'inscription." });
+      }
+    } catch (error) {
+      setStatus({ type: 'error', message: "Erreur réseau. Veuillez réessayer." });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const defaultDescription = "L'incarnation du Black Excellence. Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain.";
+  const defaultCopyright = "© 2024 ASTRANI";
+  
+  const defaultColumns = [
+    { title: "Pages utiles", links: [
+      { label: "Produits", url: "/collection" }, 
+      { label: "Panier", action: toggleCart }, 
+    ]},
+    { title: "Maison", links: [
+      { label: "Notre histoire", url: "/la-marque" }, 
+      { label: "Contact", url: "/contact" }
+    ]},
+    { title: "Service", links: [
+      { label: "Suivre ma commande", url: "/suivi-commande" }
+    ]},
+  ];
+
+  const defaultSocials = [
+    { platform: "Instagram", url: "https://instagram.com/astranishoes" },
+    { platform: "Facebook", url: "https://facebook.com/astranishoes" },
+    { platform: "Linkedin", url: "https://linkedin.com/company/astranigroup" },
+  ];
+
+  const defaultBottomLinks = [
+    { label: "Mentions légales", url: "/mentions-legales" },
+    { label: "Confidentialité", url: "/politique-confidentialite" },
+    { label: "Cookies", url: "/cookies" },
+    { label: "CGV", url: "/cgv" },
+  ];
+
+  const description = settings?.brand_description || defaultDescription;
+  const copyright = settings?.copyright_text || defaultCopyright;
+  const columns = settings?.columns_data || defaultColumns;
+  const socials = settings?.social_links || defaultSocials;
+  const bottomLinks = settings?.bottom_links || defaultBottomLinks;
+
+  const getSocialIcon = (platform: string) => {
+    const name = platform.toLowerCase();
+    if (name.includes('linkedin')) return <Linkedin width={16} height={16} />;
+    if (name.includes('facebook')) return <Facebook width={16} height={16} />;
+    if (name.includes('instagram')) return <Instagram width={16} height={16} />;
+    return <span className="text-[10px]">{platform}</span>;
+  };
+
   return (
     <footer className="w-full bg-primary text-primary-foreground px-6 md:px-10 pt-24 pb-10">
       <div className="mx-auto max-w-[1400px]">
-        <div className="grid md:grid-cols-4 gap-12 pb-16 border-b border-primary-foreground/15">
+        <div className="grid md:grid-cols-5 gap-12 pb-16 border-b border-primary-foreground/15">
           <div className="md:col-span-2">
             <div className="font-serif text-3xl tracking-widest mb-6">ASTRANI</div>
             <p className="text-sm opacity-70 max-w-sm leading-relaxed">
-              L'incarnation du Black Excellence. Des créations authentiques 
-              qui marient l'élégance intemporelle à l'héritage culturel africain.
+              {description}
             </p>
-            <form className="mt-8 flex border-b border-primary-foreground/30 max-w-md">
-              <input type="email" placeholder="Votre adresse e-mail" className="flex-1 bg-transparent py-3 text-sm placeholder:text-primary-foreground/50 focus:outline-none" />
-              <button className="text-xs uppercase tracking-[0.25em] px-4 hover:text-accent">S'inscrire →</button>
+            <form onSubmit={handleNewsletterSubmit} className="mt-8 flex border-b border-primary-foreground/30 max-w-md relative">
+              <input 
+                type="email" 
+                placeholder="Votre adresse e-mail" 
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="flex-1 bg-transparent py-3 text-sm placeholder:text-primary-foreground/50 focus:outline-none" 
+              />
+              <button 
+                type="submit" 
+                disabled={isSubmitting}
+                className="text-xs uppercase tracking-[0.25em] px-4 hover:text-accent disabled:opacity-50"
+              >
+                {isSubmitting ? '...' : 'S\'inscrire →'}
+              </button>
             </form>
+            {status && (
+              <p className={`mt-2 text-xs ${status.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+                {status.message}
+              </p>
+            )}
           </div>
-          {[
-            { h: "Maison", l: [
-              { label: "Notre histoire", to: "/savoir-faire" }, 
-              { label: "Ateliers", to: "/" }, 
-              { label: "Journal", to: "/" }, 
-              { label: "Contact", to: "/contact" }
-            ]},
-            { h: "Service", l: [
-              { label: "Livraison", to: "/" }, 
-              { label: "Retours", to: "/" }, 
-              { label: "Entretien", to: "/" }, 
-              { label: "Sur mesure", to: "/" }
-            ]},
-          ].map((c) => (
-            <div key={c.h}>
-              <p className="text-xs uppercase tracking-[0.3em] mb-6 opacity-70">{c.h}</p>
+          {columns.map((c: any) => (
+            <div key={c.title}>
+              <p className="text-xs uppercase tracking-[0.3em] mb-6 opacity-70">{c.title}</p>
               <ul className="space-y-3 text-sm">
-                {c.l.map(x => (
+                {c.links.map((x: any) => (
                   <li key={x.label}>
-                    <Link to={x.to} className="hover:text-accent">{x.label}</Link>
+                    {x.url && x.url !== '#panier' ? (
+                      <Link to={x.url} className="hover:text-accent">{x.label}</Link>
+                    ) : (
+                      <button onClick={toggleCart} className="hover:text-accent">{x.label}</button>
+                    )}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 text-[11px] uppercase tracking-[0.25em] opacity-60">
-          <p>© 2024 ASTRANI</p>
-          <div className="flex gap-4">
-            <Link to="/mentions-legales" className="hover:text-accent">Mentions légales</Link>
-            <Link to="/politique-confidentialite" className="hover:text-accent">Confidentialité</Link>
-            <Link to="/cookies" className="hover:text-accent">Cookies</Link>
-            <Link to="/cgv" className="hover:text-accent">CGV</Link>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 text-[11px] uppercase tracking-[0.25em] opacity-60">
+          <p>{copyright}</p>
+          <div className="flex gap-6 items-center">
+            {socials.map((s: any) => (
+              <a key={s.platform} href={s.url} className="hover:text-accent transition-colors" target="_blank" rel="noopener noreferrer">
+                {getSocialIcon(s.platform)}
+              </a>
+            ))}
+          </div>
+          <div className="flex flex-wrap justify-center gap-4">
+            {bottomLinks.map((bl: any) => (
+              <Link key={bl.label} to={bl.url} className="hover:text-accent transition-colors">
+                {bl.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

@@ -6,6 +6,11 @@ interface User {
   firstname: string;
   lastname: string;
   email: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  postal_code?: string;
+  country?: string;
 }
 
 interface AuthState {

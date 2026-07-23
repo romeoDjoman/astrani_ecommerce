@@ -9,22 +9,57 @@ class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $orders = Order::where('user_id', $request->user()->id)
+        $orders = Order::with(['items.article.pictures'])
+            ->where('user_id', $request->user()->id)
             ->orderBy('order_date', 'desc')
             ->get();
             
-        return response()->json($orders);
+        $ordersArray = $orders->toArray();
+        $locale = app()->getLocale();
+
+        foreach ($ordersArray as &$orderData) {
+            foreach ($orderData['items'] as &$itemData) {
+                if (isset($itemData['article'])) {
+                    $nom = $itemData['article']['nom'] ?? '';
+                    if (is_array($nom)) {
+                        $itemData['article']['nom'] = $nom[$locale] ?? $nom['fr'] ?? '';
+                    }
+                    $desc = $itemData['article']['description'] ?? '';
+                    if (is_array($desc)) {
+                        $itemData['article']['description'] = $desc[$locale] ?? $desc['fr'] ?? '';
+                    }
+                }
+            }
+        }
+
+        return response()->json($ordersArray);
     }
 
     public function show(Request $request, $id)
     {
-        $order = Order::with(['items', 'statusHistories' => function($q) {
+        $order = Order::with(['items.article.pictures', 'statusHistories' => function($q) {
             $q->orderBy('created_at', 'asc');
         }])
         ->where('user_id', $request->user()->id)
         ->findOrFail($id);
 
-        return response()->json($order);
+        $orderArray = $order->toArray();
+        $locale = app()->getLocale();
+
+        foreach ($orderArray['items'] as &$itemData) {
+            if (isset($itemData['article'])) {
+                $nom = $itemData['article']['nom'] ?? '';
+                if (is_array($nom)) {
+                    $itemData['article']['nom'] = $nom[$locale] ?? $nom['fr'] ?? '';
+                }
+                $desc = $itemData['article']['description'] ?? '';
+                if (is_array($desc)) {
+                    $itemData['article']['description'] = $desc[$locale] ?? $desc['fr'] ?? '';
+                }
+            }
+        }
+
+        return response()->json($orderArray);
     }
 
     public function invoice(Request $request, $id)

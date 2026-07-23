@@ -1,9 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import heroImg from "@/assets/hero-moccasin2.png";
+import heroImg2 from "@/assets/hero-moccasin.jpg";
+import heroImg3 from "@/assets/craft.jpg";
 import craftImg from "@/assets/craft.jpg";
-
+import { Truck, ShieldCheck, Headphones, Star, Heart, CheckCircle, Package, RefreshCcw, ChevronLeft, ChevronRight } from "lucide-react";
+import { FadeIn } from "@/components/FadeIn";
 export const Route = createFileRoute("/")({
   component: Index,
 });
@@ -17,83 +21,282 @@ function Index() {
     <div className="bg-background text-foreground">
       <Hero />
       <Marquee />
+      <FlashPromo />
       <Collection />
+      <Advantages />
       <Craft />
       <Heritage />
-      <Journal />
+      <PartnersSection />
     </div>
   );
 }
 
-import { useCurrency } from "@/components/CurrencyProvider";
+import { useConfigStore } from "@/store/config";
+
+import { apiFetch } from "@/lib/api";
+
+const fetchHeroSettings = async () => {
+  const response = await apiFetch(`/settings/hero`);
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
 
 function Hero() {
+  const defaultSlides = [
+    {
+      type: "image",
+      media_url: heroImg,
+      subtitle: "L'Héritage Astrani",
+      title: "L'incarnation du <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
+      description: "Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain, façonnées pour sublimer votre parcours.",
+      cta_label: "Découvrir la collection",
+      cta_url: "/collection"
+    },
+    {
+      type: "image",
+      media_url: heroImg2,
+      subtitle: "Savoir-Faire Unique",
+      title: "L'art de la <br class='hidden md:block'/><em class='text-accent'>Matière</em>.",
+      description: "Un cuir rigoureusement sélectionné et travaillé à la main par nos maîtres artisans pour garantir confort et durabilité absolue.",
+      cta_label: "Voir l'artisanat",
+      cta_url: "/savoir-faire"
+    }
+  ];
+
+  const { data: settings, isLoading } = useQuery({
+    queryKey: ["heroSettings"],
+    queryFn: fetchHeroSettings,
+  });
+
+  const slides = settings?.slides_data && settings.slides_data.length > 0 
+    ? settings.slides_data 
+    : defaultSlides;
+
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlideIndex((prevIndex) => (prevIndex + 1) % slides.length);
+    }, 6000); // Change slide every 6 seconds
+
+    return () => clearInterval(interval);
+  }, [slides.length]);
+
+  const nextSlide = () => setCurrentSlideIndex((prev) => (prev + 1) % slides.length);
+  const prevSlide = () => setCurrentSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
+
   return (
-    <section className="relative min-h-screen w-full overflow-hidden">
-      <img
-        src={heroImg}
-        alt="Mocassin en cuir cognac sur marbre crème"
-        width={1600}
-        height={1200}
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/10 to-background/80" />
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1400px] flex-col justify-end px-6 md:px-10 pb-24 pt-40">
-        <p className="text-xs uppercase tracking-[0.35em] text-foreground/70 mb-6">L'Héritage Astrani</p>
-        <h1 className="font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.95] max-w-5xl">
-          L'incarnation du<br/><em className="text-accent">Black Excellence</em>.
-        </h1>
-        <div className="mt-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-          <p className="max-w-md text-base text-foreground/80 leading-relaxed">
-            Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain, façonnées pour sublimer votre parcours.
-          </p>
-          <Link to="/collection" className="group inline-flex items-center gap-4 border-b border-foreground/60 pb-2 text-xs uppercase tracking-[0.25em]">
-            Découvrir la collection
-            <span className="transition-transform group-hover:translate-x-2">→</span>
-          </Link>
+    <section className="relative min-h-screen w-full overflow-hidden bg-background">
+      {slides.map((slide: any, index: number) => {
+        const isActive = index === currentSlideIndex;
+        const mediaSrc = slide.media_url 
+          ? (slide.media_url.startsWith('hero/') ? `http://localhost:8000/storage/${slide.media_url}` : slide.media_url)
+          : (defaultSlides[index]?.media_url || heroImg);
+
+        return (
+          <div 
+            key={`media-${index}`} 
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${isActive ? "opacity-100 z-0" : "opacity-0 -z-10"}`}
+          >
+            {slide.type === 'video' ? (
+              <video 
+                src={mediaSrc} 
+                autoPlay 
+                loop 
+                muted 
+                playsInline 
+                className="w-full h-full object-cover" 
+              />
+            ) : (
+              <img
+                src={mediaSrc}
+                alt={`Astrani Hero ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+            )}
+          </div>
+        );
+      })}
+
+      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/10 to-background/80 z-10" />
+      
+      {/* Navigation Arrows */}
+      <div 
+        className="absolute z-20 top-1/2 left-2 md:left-6 -translate-y-1/2 cursor-pointer p-2 hover:bg-black/20 rounded-full transition-colors"
+        onClick={prevSlide}
+      >
+        <ChevronLeft size={48} strokeWidth={1} className="text-accent hover:text-accent/80 transition-colors" />
+      </div>
+      <div 
+        className="absolute z-20 top-1/2 right-2 md:right-6 -translate-y-1/2 cursor-pointer p-2 hover:bg-black/20 rounded-full transition-colors"
+        onClick={nextSlide}
+      >
+        <ChevronRight size={48} strokeWidth={1} className="text-accent hover:text-accent/80 transition-colors" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1400px] flex-col justify-end px-12 md:px-20 pb-24 pt-40">
+        <div className="relative grid">
+          {slides.map((slide: any, index: number) => (
+            <div
+              key={`content-${index}`}
+              className={`col-start-1 row-start-1 transition-all duration-1000 ease-in-out ${
+                index === currentSlideIndex ? "opacity-100 translate-y-0 z-10 pointer-events-auto" : "opacity-0 translate-y-4 -z-10 pointer-events-none"
+              }`}
+            >
+              <p className="text-xs uppercase tracking-[0.35em] text-foreground/70 mb-6">{slide.subtitle}</p>
+              <h1 
+                className="font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.95] max-w-5xl [&>em]:text-accent"
+                dangerouslySetInnerHTML={{ __html: slide.title || '' }}
+              />
+              <div className="mt-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+                <p className="max-w-md text-base text-foreground/80 leading-relaxed">
+                  {slide.description}
+                </p>
+                <a href={slide.cta_url || "#"} className="group inline-flex items-center gap-4 border-b border-foreground/60 pb-2 text-xs uppercase tracking-[0.25em]">
+                  {slide.cta_label}
+                  <span className="transition-transform group-hover:translate-x-2">→</span>
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
+const fetchMarqueeSettings = async () => {
+  const response = await apiFetch(`/settings/marquee`);
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
 function Marquee() {
-  const items = ["Artisanat Africain", "Black Excellence", "Design Innovant", "Qualité Supérieure", "Élégance Intemporelle"];
+  const defaultItems = [
+    { texte: "BLACK EXCELLENCE" },
+    { texte: "DESIGN INNOVANT" },
+    { texte: "QUALITÉ SUPÉRIEURE" },
+    { texte: "ÉLÉGANCE INTEMPORELLE" },
+    { texte: "ARTISANAT AFRICAIN" }
+  ];
+
+  const { data: settings, isLoading } = useQuery({
+    queryKey: ["marqueeSettings"],
+    queryFn: fetchMarqueeSettings,
+  });
+
+  const items = settings?.phrases && settings.phrases.length > 0 
+    ? settings.phrases 
+    : defaultItems;
+
+  const renderItems = () => (
+    <div className="flex gap-16 items-center shrink-0 pr-16">
+      {items.map((item: any, i: number) => (
+        <span key={i} className="flex items-center gap-16">
+          <span>{item.texte}</span>
+          <span className="text-accent/60">✦</span>
+        </span>
+      ))}
+    </div>
+  );
+
   return (
-    <section className="border-y border-border/40 bg-secondary/40 py-6 overflow-hidden">
-      <div className="flex gap-16 whitespace-nowrap animate-[marquee_40s_linear_infinite] text-xs uppercase tracking-[0.3em] text-muted-foreground">
-        {[...items, ...items, ...items].map((t, i) => (
-          <span key={i} className="flex items-center gap-16">
-            {t}
-            <span className="text-accent">✦</span>
-          </span>
-        ))}
+    <section className="border-y border-border/40 bg-secondary/40 py-6 overflow-hidden flex w-full">
+      <div className="flex w-full overflow-hidden text-xs uppercase tracking-[0.3em] text-muted-foreground whitespace-nowrap">
+        <div className="animate-[marquee_30s_linear_infinite] flex shrink-0">
+          {renderItems()}
+        </div>
+        <div className="animate-[marquee_30s_linear_infinite] flex shrink-0" aria-hidden="true">
+          {renderItems()}
+        </div>
       </div>
-      <style>{`@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-33.333%) } }`}</style>
+      <style>{`@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-100%) } }`}</style>
     </section>
   );
 }
 
-import { useQuery } from "@tanstack/react-query";
-import { getProducts } from "@/lib/collection";
+const fetchPromoSettings = async () => {
+  const response = await apiFetch(`/settings/promo`);
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+function FlashPromo() {
+  const { data: promo, isLoading } = useQuery({
+    queryKey: ["promoSettings"],
+    queryFn: fetchPromoSettings,
+  });
+
+  if (isLoading || !promo || !promo.is_active) {
+    return null;
+  }
+
+  return (
+    <section 
+      className="w-full py-4 md:py-5 px-6" 
+      style={{ backgroundColor: promo.background_color || '#32231A' }}
+    >
+      <div className="mx-auto max-w-[1400px] flex flex-col md:flex-row items-center justify-center gap-3 md:gap-8 text-center md:text-left">
+        {promo.badge_text && (
+          <span className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">
+            {promo.badge_text}
+          </span>
+        )}
+        {promo.title && (
+          <h2 className="font-serif text-lg md:text-xl text-white/95">
+            {promo.title}
+          </h2>
+        )}
+        {promo.button_label && (
+          <Link 
+            to="/promotions" 
+            className="shrink-0 bg-transparent border border-white/30 text-white hover:bg-white hover:text-black transition-colors px-6 py-2 text-xs uppercase tracking-[0.2em]"
+          >
+            {promo.button_label}
+          </Link>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const fetchHomeCollection = async () => {
+  const response = await apiFetch(`/settings/home-collection`);
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
 
 function Collection() {
-  const { data: products, isLoading, isError } = useQuery({
-    queryKey: ["products"],
-    queryFn: getProducts,
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["homeCollection"],
+    queryFn: fetchHomeCollection,
   });
-  const { formatPrice } = useCurrency();
+  const { formatPrice } = useConfigStore();
+
+  const products = data?.articles || [];
+  const setting = data?.setting || {};
 
   return (
     <section id="collection" className="w-full py-32 md:py-40 px-6 md:px-10">
       <div className="mx-auto max-w-[1400px]">
-        <div className="flex items-end justify-between mb-20 flex-wrap gap-6">
-          <div>
-            <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">La Collection</p>
-            <h2 className="font-serif text-5xl md:text-7xl max-w-3xl leading-[1]">L'artisanat redéfini.</h2>
+        <FadeIn>
+          <div className="flex items-end justify-between mb-20 flex-wrap gap-6">
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">La Collection</p>
+              <h2 className="font-serif text-5xl md:text-7xl max-w-3xl leading-[1]">L'artisanat redéfini.</h2>
+            </div>
+            <p className="max-w-md text-foreground/70">{setting.description}</p>
+            <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">Voir tout →</Link>
           </div>
-          <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">Voir tout →</Link>
-        </div>
+        </FadeIn>
 
         {isLoading && <p>Chargement de la collection...</p>}
         {isError && <p>Erreur lors du chargement de la collection.</p>}
@@ -101,30 +304,32 @@ function Collection() {
         {products && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20">
             {products.slice(0, 4).map((p, i) => (
-              <Link key={p.id} to="/collection/$slug" params={{ slug: p.slug }} className={`group block ${i % 2 === 1 ? "md:mt-24" : ""}`}>
-                <div className="relative overflow-hidden bg-secondary aspect-[4/5] mb-6">
-                  {p.mainImage ? (
-                    <img src={p.mainImage} alt={p.name} width={1000} height={1200} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
-                  ) : (
-                    <div className="h-full w-full bg-muted flex items-center justify-center">Sans image</div>
-                  )}
-                  <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-background/80 backdrop-blur px-3 py-1.5">Nº 0{i+1}</span>
-                </div>
-                <div className="flex flex-col">
-                  <div className="flex items-baseline justify-between">
-                    <div>
-                      <h3 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h3>
-                      <p className="text-sm text-muted-foreground mt-1">{p.tagline}</p>
+              <FadeIn key={p.id} delay={i * 150} className={i % 2 === 1 ? "md:mt-24" : ""}>
+                <Link to="/collection/$slug" params={{ slug: p.slug }} className="group block">
+                  <div className="relative overflow-hidden bg-secondary aspect-[4/5] mb-6">
+                    {p.mainImage ? (
+                      <img src={p.mainImage} alt={p.name} width={1000} height={1200} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                    ) : (
+                      <div className="h-full w-full bg-muted flex items-center justify-center">Sans image</div>
+                    )}
+                    <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-background/80 backdrop-blur px-3 py-1.5">Nº 0{i+1}</span>
+                  </div>
+                  <div className="flex flex-col">
+                    <div className="flex items-baseline justify-between">
+                      <div>
+                        <h3 className="font-serif text-3xl md:text-4xl group-hover:text-accent transition-colors">{p.name}</h3>
+                        <p className="text-sm text-muted-foreground mt-1">{p.tagline}</p>
+                      </div>
+                    </div>
+                    <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
+                      <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
+                      <span className="px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] bg-[#D4AF37] text-white hover:bg-[#b5952f] transition-colors">
+                        Voir le modèle
+                      </span>
                     </div>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
-                    <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
-                    <span className="border border-border px-4 py-2 text-[10px] uppercase tracking-[0.2em] group-hover:bg-foreground group-hover:text-background transition-colors">
-                      Voir le produit
-                    </span>
-                  </div>
-                </div>
-              </Link>
+                </Link>
+              </FadeIn>
             ))}
           </div>
         )}
@@ -135,33 +340,33 @@ function Collection() {
 
 function Craft() {
   return (
-    <section id="savoir-faire" className="w-full bg-primary text-primary-foreground py-32 md:py-40 px-6 md:px-10">
+    <section id="savoir-faire" className="w-full py-32 md:py-40 px-6 md:px-10">
       <div className="mx-auto max-w-[1400px] grid md:grid-cols-2 gap-16 md:gap-24 items-center">
         
-        <div className="order-2 md:order-1 flex flex-col justify-center">
+        <FadeIn direction="up" delay={200} className="order-2 md:order-1 flex flex-col justify-center">
           <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">La Maison</p>
           <h2 className="font-serif text-5xl md:text-6xl leading-[1.05] mb-8">
             L'excellence de <br/>
-            <em>l'héritage.</em>
+            <em className="text-accent">l'héritage.</em>
           </h2>
           
-          <p className="text-base leading-relaxed opacity-80 mb-10 max-w-lg">
+          <p className="text-base leading-relaxed text-foreground/80 mb-10 max-w-lg">
             ASTRANI valorise l'artisanat et le savoir-faire africain, à travers des créations 
             authentiques qui marient l'élégance intemporelle à notre héritage culturel.
           </p>
           
           <div>
             <Link 
-              to="/savoir-faire" 
-              className="inline-flex items-center gap-4 border-b border-primary-foreground/60 pb-2 text-xs uppercase tracking-[0.25em] hover:text-accent hover:border-accent transition-colors group"
+              to="/la-marque" 
+              className="inline-flex items-center gap-4 border-b border-foreground/40 pb-2 text-xs uppercase tracking-[0.25em] hover:text-accent hover:border-accent transition-colors group"
             >
-              Découvrir notre Savoir-Faire
+              Découvrir la Marque
               <span className="transition-transform group-hover:translate-x-2">→</span>
             </Link>
           </div>
-        </div>
+        </FadeIn>
 
-        <div className="order-1 md:order-2">
+        <FadeIn direction="up" className="order-1 md:order-2">
           <img 
             src={craftImg} 
             alt="L'artisanat ASTRANI" 
@@ -170,7 +375,7 @@ function Craft() {
             loading="lazy" 
             className="w-full h-[70vh] object-cover" 
           />
-        </div>
+        </FadeIn>
 
       </div>
     </section>
@@ -181,39 +386,129 @@ function Heritage() {
   return (
     <section id="heritage" className="w-full py-32 md:py-40 px-6 md:px-10 bg-bone">
       <div className="mx-auto max-w-4xl text-center">
-        <p className="text-xs uppercase tracking-[0.35em] text-accent mb-8">La Promesse ASTRANI</p>
-        <blockquote className="font-serif text-3xl md:text-5xl leading-[1.15] italic">
-          « Nous offrons plus que des produits raffinés : une histoire, une émotion 
-          et l’occasion d’incarner l'excellence. »
-        </blockquote>
-        <p className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">— Paul & André, fondateurs</p>
+        <FadeIn>
+          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-8">La Promesse ASTRANI</p>
+          <blockquote className="font-serif text-3xl md:text-5xl leading-[1.15] italic">
+            « Nous offrons plus que des produits raffinés : une histoire, une émotion 
+            et l’occasion d’incarner l'excellence. »
+          </blockquote>
+          <p className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">— Paul & André, fondateurs</p>
+        </FadeIn>
       </div>
     </section>
   );
 }
 
-function Journal() {
-  const posts = [
-    { tag: "Inspiration", title: "L'ascension du Black Excellence dans le luxe", read: "5 min" },
-    { tag: "Savoir-faire", title: "Rencontre avec nos artisans passionnés", read: "8 min" },
-    { tag: "Style", title: "Affirmer son identité à travers l'élégance", read: "4 min" },
+const fetchReassuranceSettings = async () => {
+  const response = await apiFetch(`/settings/reassurance`);
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+const IconMap: Record<string, any> = {
+  Truck,
+  ShieldCheck,
+  Headphones,
+  Star,
+  Heart,
+  CheckCircle,
+  Package,
+  RefreshCcw,
+};
+
+function Advantages() {
+  const defaultAdvantages = [
+    { 
+      icon: "Truck", 
+      title: "Fabrication et livraison", 
+      desc: "Production et livraison en 3 semaines maximum." 
+    },
+    { 
+      icon: "ShieldCheck", 
+      title: "Paiement Sécurisé", 
+      desc: "Transactions protégées à 100 %." 
+    },
+    { 
+      icon: "Headphones", 
+      title: "Service Client", 
+      desc: "Assistance disponible 6j/7." 
+    },
   ];
+
+  const { data: settings, isLoading, isError } = useQuery({
+    queryKey: ["reassuranceSettings"],
+    queryFn: fetchReassuranceSettings,
+  });
+
+  const advantages = (settings?.features_data) || defaultAdvantages;
+
   return (
-    <section id="journal" className="w-full py-32 md:py-40 px-6 md:px-10">
+    <section id="avantages" className="w-full py-24 md:py-32 px-6 md:px-10 bg-primary text-primary-foreground">
       <div className="mx-auto max-w-[1400px]">
-        <div className="flex items-end justify-between mb-16 flex-wrap gap-4">
-          <h2 className="font-serif text-5xl md:text-6xl">Le Journal</h2>
-          <a href="#" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent">Tous les articles →</a>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 text-center">
+          {advantages.map((adv: any, i: number) => {
+            const Icon = IconMap[adv.icon] || CheckCircle; // Fallback icon
+            return (
+              <FadeIn key={adv.title} delay={i * 200} direction="up" className="flex flex-col items-center">
+                <div className="mb-6 h-16 w-16 rounded-full bg-background/10 flex items-center justify-center text-accent">
+                  <Icon size={28} strokeWidth={1.5} />
+                </div>
+                <h3 className="font-serif text-2xl md:text-3xl mb-4">{adv.title}</h3>
+                <p className="text-sm text-primary-foreground/70 leading-relaxed max-w-xs">{adv.description || adv.desc}</p>
+              </FadeIn>
+            );
+          })}
         </div>
-        <div className="grid md:grid-cols-3 gap-10">
-          {posts.map((p) => (
-            <article key={p.title} className="group cursor-pointer">
-              <div className="aspect-[4/3] bg-secondary mb-6 overflow-hidden">
-                <div className="h-full w-full bg-gradient-to-br from-cognac/30 to-espresso/40 transition-transform duration-1000 group-hover:scale-105" />
-              </div>
-              <p className="text-[11px] uppercase tracking-[0.3em] text-accent mb-3">{p.tag} · {p.read}</p>
-              <h3 className="font-serif text-2xl md:text-3xl leading-tight group-hover:text-accent transition-colors">{p.title}</h3>
-            </article>
+      </div>
+    </section>
+  );
+}
+
+const fetchPartnerSettings = async () => {
+  const response = await apiFetch(`/settings/partners`);
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+};
+
+function PartnersSection() {
+  const { data: settings, isLoading } = useQuery({
+    queryKey: ["partnerSettings"],
+    queryFn: fetchPartnerSettings,
+  });
+
+  if (isLoading || !settings || !settings.partners_list || settings.partners_list.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="w-full py-32 md:py-40 px-6 md:px-10 bg-background border-t border-border/40">
+      <div className="mx-auto max-w-[1400px]">
+        <FadeIn>
+          <div className="text-center mb-20">
+            <h2 className="font-serif text-4xl md:text-6xl mb-6">
+              {settings.homepage_title || "Nos Partenaires"}
+            </h2>
+            <Link to="/partenaires" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">
+              Découvrir nos collaborations →
+            </Link>
+          </div>
+        </FadeIn>
+        
+        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24">
+          {settings.partners_list.map((partner: any, i: number) => (
+            <FadeIn key={i} delay={i * 100} direction="up">
+              <Link to="/partenaires" className="block group">
+                <img 
+                  src={`http://localhost:8000/storage/${partner.logo}`} 
+                  alt={partner.name} 
+                  className="h-16 md:h-24 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
+                />
+              </Link>
+            </FadeIn>
           ))}
         </div>
       </div>

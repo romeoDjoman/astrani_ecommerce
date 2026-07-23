@@ -38,7 +38,7 @@
 
     <p>{{ $trans['hello'] }} <strong>{{ $order->billing_prenom }}</strong>,</p>
 
-    <p>{{ $trans['thanks'] }} <strong>#{{ $order->id }}</strong> {{ $trans['recorded'] }} <strong>{{ strtoupper($order->order_status) }}</strong>.</p>
+    <p>{{ $trans['thanks'] }} <strong>#{{ $order->tracking_number ?? $order->id }}</strong> {{ $trans['recorded'] }} <strong>{{ strtoupper($order->order_status) }}</strong>.</p>
 
     <p>{{ $trans['attached'] }}</p>
 

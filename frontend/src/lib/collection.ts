@@ -15,12 +15,14 @@ export interface Product {
   category?: string; // fallback / backward compatibility
   parent_category?: string | null;
   sub_category?: string | null;
+  pictures?: { url: string; color?: string | null }[];
+  perks_data?: { title: string; description: string; icon: string }[];
 }
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+import { apiFetch } from "./api";
 
 export async function getProducts(): Promise<Product[]> {
-  const res = await fetch(`${API_URL}/products`);
+  const res = await apiFetch(`/products`);
   if (!res.ok) throw new Error("Erreur de requête API");
   const data = await res.json();
   const items = Array.isArray(data) ? data : (data.data || []);
@@ -29,7 +31,7 @@ export async function getProducts(): Promise<Product[]> {
 }
 
 export async function getProductBySlug(slug: string): Promise<Product> {
-  const res = await fetch(`${API_URL}/products/${slug}`);
+  const res = await apiFetch(`/products/${slug}`);
   if (!res.ok) throw new Error("Produit non trouvé via API");
   const data = await res.json();
   return formatProduct(data.data || data);
@@ -46,5 +48,7 @@ function formatProduct(p: any): Product {
     couleurs: typeof p.couleurs === "string" ? p.couleurs.split(",").map((s: string) => s.trim()) : (p.couleurs || []),
     parent_category: p.parent_category || null,
     sub_category: p.sub_category || null,
+    pictures: p.pictures || [],
+    perks_data: p.perks_data || [],
   };
 }

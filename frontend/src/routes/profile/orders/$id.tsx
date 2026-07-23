@@ -8,6 +8,14 @@ export const Route = createFileRoute('/profile/orders/$id')({
 })
 
 function OrderDetails() {
+  const formatOrderPrice = (amount: string | number, currency: string) => {
+    const num = typeof amount === 'string' ? parseFloat(amount) : amount;
+    if (isNaN(num)) return '';
+    if (currency === 'EUR') return `€${num.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    if (currency === 'USD') return `$${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `${num.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} ${currency || 'FCFA'}`;
+  };
+
   const { id } = Route.useParams()
   const [order, setOrder] = useState<any>(null)
   const [loading, setLoading] = useState(true)
@@ -59,7 +67,7 @@ function OrderDetails() {
     { key: 'delivered', label: 'Livrée' }
   ]
 
-  const currentStatusIndex = timelineStatuses.findIndex(s => s.key === order.order_status)
+  const currentStatusIndex = timelineStatuses.findIndex(s => s.key === order.status)
 
   return (
     <div>
@@ -68,7 +76,7 @@ function OrderDetails() {
           <Link to="/profile/orders" className="text-sm text-gray-500 hover:text-black flex items-center gap-2 mb-4">
             <ArrowLeft size={16} /> Retour aux commandes
           </Link>
-          <h2 className="text-2xl font-serif">Commande #{order.id}</h2>
+          <h2 className="text-2xl font-serif">Commande {order.tracking_number || `#${order.id}`}</h2>
           <p className="text-gray-500 text-sm mt-1">Passée le {new Date(order.order_date).toLocaleString('fr-FR')}</p>
         </div>
         
@@ -161,16 +169,28 @@ function OrderDetails() {
           <div className="border border-gray-200 rounded-lg p-6">
             <h3 className="font-medium mb-4">Articles commandés</h3>
             <div className="space-y-4">
-              {order.items.map((item: any) => (
-                <div key={item.id} className="flex justify-between items-center py-2 border-b border-gray-100 last:border-0">
-                  <div>
-                    <p className="font-medium">Article #{item.product_id}</p>
-                    <p className="text-sm text-gray-500">Taille: {item.item_size || 'N/A'} | Couleur: {item.item_color || 'N/A'}</p>
-                    <p className="text-sm text-gray-500">Quantité: {item.quantity}</p>
+              {order.items.map((item: any) => {
+                const article = item.article || {};
+                const picture = article.pictures?.[0]?.filename;
+                const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+                const imageUrl = picture 
+                  ? (picture.startsWith('http') ? picture : `${API_URL.replace('/api', '')}/storage/${picture}`)
+                  : 'https://via.placeholder.com/80x100?text=Image';
+
+                return (
+                  <div key={item.id} className="flex justify-between items-center py-4 border-b border-gray-100 last:border-0">
+                    <div className="flex gap-4 items-center">
+                      <img src={imageUrl} alt={article.nom || 'Produit'} className="w-16 h-20 object-cover rounded-md border border-gray-100" />
+                      <div>
+                        <p className="font-medium text-base">{article.nom || `Article #${item.product_id}`}</p>
+                        <p className="text-sm text-gray-500 mt-1">Taille: {item.item_size || 'N/A'} | Couleur: {item.item_color || 'N/A'}</p>
+                        <p className="text-sm text-gray-500">Quantité: {item.quantity}</p>
+                      </div>
+                    </div>
+                    <p className="font-medium text-lg whitespace-nowrap">{formatOrderPrice(item.item_price, order.currency)}</p>
                   </div>
-                  <p className="font-medium">{parseFloat(item.item_price).toLocaleString('fr-FR')} FCFA</p>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         </div>
@@ -182,15 +202,15 @@ function OrderDetails() {
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-gray-500">Sous-total</span>
-                <span>{parseFloat(order.order_subtotal).toLocaleString('fr-FR')} FCFA</span>
+                <span>{formatOrderPrice(order.order_subtotal, order.currency)}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-500">Livraison</span>
-                <span>{parseFloat(order.shipping_cost).toLocaleString('fr-FR')} FCFA</span>
+                <span>{formatOrderPrice(order.shipping_cost, order.currency)}</span>
               </div>
               <div className="border-t pt-2 mt-2 flex justify-between font-medium text-base">
                 <span>Total</span>
-                <span>{parseFloat(order.order_total).toLocaleString('fr-FR')} FCFA</span>
+                <span>{formatOrderPrice(order.order_total, order.currency)}</span>
               </div>
             </div>
           </div>

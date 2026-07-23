@@ -6,6 +6,13 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\OrderTrackingController;
+use App\Http\Controllers\Api\HeroSettingsController;
+use App\Http\Controllers\Api\MarqueeSettingsController;
+use App\Http\Controllers\Api\PromoSettingsController;
+use App\Http\Controllers\Api\ReassuranceSettingsController;
+use App\Http\Controllers\Api\FooterSettingsController;
+use App\Http\Controllers\Api\ContactSettingsController;
 
 Route::get('/pages/{slug}', [PageController::class, 'show']);
 
@@ -41,4 +48,28 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{slug}', [ProductController::class, 'show']);
 
+Route::get('/promotions', [\App\Http\Controllers\Api\PromotionController::class, 'index']);
+Route::get('/promotions/{slug}', [\App\Http\Controllers\Api\PromotionController::class, 'show']);
+
+Route::post('/track-order', [OrderTrackingController::class, 'track']);
+Route::get('/track-order/invoice', [OrderTrackingController::class, 'downloadInvoice']);
+Route::post('/track-order/email-invoice', [OrderTrackingController::class, 'emailInvoice']);
+Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'send']);
+Route::post('/newsletter', [\App\Http\Controllers\NewsletterController::class, 'subscribe']);
+
+Route::get('/settings/hero', [HeroSettingsController::class, 'index']);
+Route::get('/settings/marquee', [MarqueeSettingsController::class, 'index']);
+Route::get('/settings/promo', [PromoSettingsController::class, 'index']);
+Route::get('/settings/reassurance', [ReassuranceSettingsController::class, 'index']);
+Route::get('/settings/footer', [FooterSettingsController::class, 'index']);
+Route::get('/settings/contact', [ContactSettingsController::class, 'index']);
+Route::get('/settings/home-collection', [App\Http\Controllers\Api\HomeCollectionSettingController::class, 'index']);
+Route::get('/settings/partners', [App\Http\Controllers\Api\PartnerSettingController::class, 'index']);
+Route::get('/settings/brand', [\App\Http\Controllers\Api\BrandSettingsController::class, 'index']);
 Route::post('/webhooks/stripe', [CheckoutController::class, 'webhook']);
+
+Route::get('/config', function () {
+    return response()->json([
+        'currency_rates' => \App\Models\CurrencyRate::all()
+    ]);
+});

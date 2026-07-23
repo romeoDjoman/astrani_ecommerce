@@ -28,6 +28,39 @@ class CheckoutController extends Controller
 
         $subtotal = 0;
 
+        $exchange_rate = 1;
+        $currency = $request->input('currency', 'FCFA');
+        $locale = $request->input('locale', 'fr');
+
+        if ($currency !== 'FCFA') {
+            try {
+                // Fetch real-time global exchange rate
+                $response = \Illuminate\Support\Facades\Http::timeout(5)->get('https://api.exchangerate-api.com/v4/latest/XOF');
+                if ($response->successful()) {
+                    $rates = $response->json()['rates'] ?? [];
+                    if (isset($rates[$currency])) {
+                        $exchange_rate = $rates[$currency];
+                    }
+                }
+            } catch (\Exception $e) {
+                \Illuminate\Support\Facades\Log::warning('Exchange rate API failed, falling back to local DB.', ['error' => $e->getMessage()]);
+            }
+
+            // Fallback to local DB or hardcoded rates if API fails
+            if ($exchange_rate === 1) {
+                $rateRecord = \App\Models\CurrencyRate::where('code', $currency)->first();
+                if ($rateRecord) {
+                    $exchange_rate = $rateRecord->rate;
+                } else {
+                    if ($currency === 'EUR') {
+                        $exchange_rate = 1 / 655.957;
+                    } elseif ($currency === 'USD') {
+                        $exchange_rate = 1 / 600;
+                    }
+                }
+            }
+        }
+
         foreach ($items as $item) {
             $article = Article::find($item['product_id']);
             
@@ -35,13 +68,9 @@ class CheckoutController extends Controller
                 return response()->json(['error' => "Product not found: {$item['product_id']}"], 404);
             }
 
-            // Real price from DB (in FCFA)
-            // Note: Stripe requires price in smallest currency unit, but for EUR it's cents.
-            // If the user's stripe is in EUR, we might need to convert. 
-            // We assume the DB price is FCFA and we'll process in EUR for Stripe if needed, or XOF.
-            // Let's use EUR for Stripe for simplicity, using the conversion 1 EUR = 655.957 FCFA
             $priceEUR = round($article->prix / 655.957, 2);
-            $subtotal += $article->prix * $item['quantity'];
+            $item_price_converted = round($article->prix * $exchange_rate, 2);
+            $subtotal += $item_price_converted * $item['quantity'];
 
             $lineItems[] = [
                 'price_data' => [
@@ -58,7 +87,7 @@ class CheckoutController extends Controller
             $orderItemsMetadata[] = [
                 'product_id' => $article->id,
                 'quantity' => $item['quantity'],
-                'item_price' => $article->prix,
+                'item_price' => $item_price_converted,
                 'item_size' => $item['size'] ?? null,
                 'item_color' => $item['color'] ?? null,
             ];
@@ -71,23 +100,29 @@ class CheckoutController extends Controller
             // Better approach: Create the Order in DB as "pending", and pass order_id in metadata.
             
             $user = $request->user();
-            $currency = $request->input('currency', 'FCFA');
-            $locale = $request->input('locale', 'fr');
+            // Get billing and shipping from request
+            $billingData = $request->input('billing_address', []);
+            $shippingData = $request->input('shipping_address', []);
+            $billingPhone = $billingData['phone'] ?? ($user->phone ?? '000');
+            $trackingNumber = 'ASTR-' . strtoupper(\Illuminate\Support\Str::random(8));
 
             $order = Order::create([
+                'tracking_number' => $trackingNumber,
                 'session_id' => session()->getId() ?? uniqid('guest_'),
                 'user_id' => $user->id,
-                'billing_name' => 'Pending',
-                'billing_prenom' => 'Pending',
+                'billing_name' => $user->firstname . ' ' . $user->lastname,
+                'billing_prenom' => $user->firstname ?? 'Pending',
                 'billing_email' => $user->email ?? 'pending@example.com',
-                'billing_phone' => $user->phone ?? '000',
-                'shipping_address' => '{}',
+                'billing_phone' => $billingPhone,
+                'shipping_address' => json_encode($shippingData),
                 'payment_method' => 'stripe',
                 'order_subtotal' => $subtotal,
                 'order_total' => $subtotal,
                 'currency' => $currency,
+                'exchange_rate' => $exchange_rate,
                 'locale' => $locale,
-                'order_status' => 'pending',
+                'promo_code' => $request->promo_code,
+                'status' => \App\Enums\OrderStatus::Pending->value,
                 'order_date' => now(),
             ]);
 
@@ -97,24 +132,22 @@ class CheckoutController extends Controller
 
             $stripeKey = env('STRIPE_SECRET_KEY');
             if (empty($stripeKey) || str_contains($stripeKey, 'placeholder')) {
-                // Local dev bypass
-                $order->order_status = 'paid';
+                // You can update the order status to paid here
+                $order->status = \App\Enums\OrderStatus::Paid->value;
                 $order->save();
                 return response()->json(['url' => env('FRONTEND_URL', 'http://localhost:3000') . '/success?session_id=local_bypass_' . $order->id]);
             }
 
             $checkoutSession = StripeSession::create([
-                'payment_method_types' => ['card'],
+                // 'payment_method_types' => ['card'], // Removed: Now managed via Stripe Dashboard (Dynamic Payment Methods)
+                // This allows the user to disable "Link" directly from their Stripe Dashboard Settings.
                 'line_items' => $lineItems,
                 'mode' => 'payment',
+                'customer_email' => $user->email,
                 'success_url' => env('FRONTEND_URL', 'http://localhost:3000') . '/success?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => env('FRONTEND_URL', 'http://localhost:3000') . '/cancel',
+                'cancel_url' => env('FRONTEND_URL', 'http://localhost:3000') . '/cart',
                 'metadata' => [
                     'order_id' => $order->id,
-                ],
-                // Collect shipping info
-                'shipping_address_collection' => [
-                    'allowed_countries' => ['FR', 'IT', 'BE', 'CH', 'CI', 'SN'],
                 ],
             ]);
 
@@ -151,24 +184,15 @@ class CheckoutController extends Controller
             if ($orderId) {
                 $order = Order::find($orderId);
                 if ($order) {
-                    $order->order_status = 'paid';
+                    $order->status = \App\Enums\OrderStatus::Paid->value;
                     
                     // Extract customer details from Stripe Session
                     $customerDetails = $session->customer_details;
                     if ($customerDetails) {
-                        $order->billing_name = $customerDetails->name ?? 'Unknown';
-                        $order->billing_email = $customerDetails->email ?? 'Unknown';
-                        $order->billing_phone = $customerDetails->phone ?? 'Unknown';
-                        
-                        // Extract address
-                        if (isset($customerDetails->address)) {
-                            $order->shipping_address = json_encode([
-                                'line1' => $customerDetails->address->line1,
-                                'line2' => $customerDetails->address->line2,
-                                'city' => $customerDetails->address->city,
-                                'postal_code' => $customerDetails->address->postal_code,
-                                'country' => $customerDetails->address->country,
-                            ]);
+                        // Only update if missing, though we already set it earlier.
+                        // We will avoid overwriting shipping_address to keep the custom one safe.
+                        if (!isset($order->billing_name) || $order->billing_name === 'Pending') {
+                            $order->billing_name = $customerDetails->name ?? 'Unknown';
                         }
                     }
 

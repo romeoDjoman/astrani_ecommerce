@@ -20,6 +20,7 @@ class AuthController extends Controller
             'address' => 'nullable|string|max:255',
             'city' => 'nullable|string|max:255',
             'country' => 'nullable|string|max:255',
+            'postal_code' => 'nullable|string|max:20',
         ]);
 
         $user = User::create([
@@ -31,6 +32,7 @@ class AuthController extends Controller
             'address' => $request->address,
             'city' => $request->city,
             'country' => $request->country,
+            'postal_code' => $request->postal_code,
         ]);
 
         try {

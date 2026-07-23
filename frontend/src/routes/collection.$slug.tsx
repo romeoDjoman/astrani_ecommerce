@@ -1,10 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { MessageCircle } from "lucide-react";
+import * as Icons from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { getProductBySlug, getProducts, type Product } from "@/lib/collection";
 import { useQuery } from "@tanstack/react-query";
-import { useCurrency } from "@/components/CurrencyProvider";
+import { useConfigStore } from "@/store/config";
 import { useCartStore } from "@/store/cart";
 
 export const Route = createFileRoute("/collection/$slug")({
@@ -58,12 +59,30 @@ function ProductPage() {
     document.title = `${product.name} — Mocassin · ASTRANI`;
   }, [product.name]);
 
-  const { formatPrice } = useCurrency();
+  const { formatPrice } = useConfigStore();
   
   const [selectedColor, setSelectedColor] = useState(product.couleurs?.[0] ?? null);
   const [size, setSize] = useState<string | null>(null);
   const [activeImage, setActiveImage] = useState(product.packshot_url);
   const { addItem } = useCartStore();
+
+  const handleColorSelect = (color: string) => {
+    setSelectedColor(color);
+    if (product.pictures) {
+      const match = product.pictures.find(
+        (pic) => pic.color?.toLowerCase().trim() === color.toLowerCase().trim()
+      );
+      if (match && match.url) {
+        setActiveImage(match.url);
+      }
+    }
+  };
+
+  const perks = product.perks_data && product.perks_data.length > 0 ? product.perks_data : [
+    { title: "Livraison offerte", description: "dès €500", icon: "truck" },
+    { title: "Retours étendus", description: "60 jours", icon: "rotate-ccw" },
+    { title: "Ressemelage", description: "à vie", icon: "hammer" }
+  ];
 
   const handleAddToCart = () => {
     if (!size) {
@@ -162,7 +181,7 @@ function ProductPage() {
                       return (
                         <button
                           key={color}
-                          onClick={() => setSelectedColor(color)}
+                          onClick={() => handleColorSelect(color)}
                           className={`h-12 px-6 rounded-full border transition-all text-xs tracking-widest ${
                             active ? "ring-2 ring-offset-2 ring-offset-background ring-accent border-transparent bg-foreground text-background" : "border-border hover:border-foreground"
                           }`}
@@ -221,10 +240,17 @@ function ProductPage() {
                 </a>
               </div>
 
-              <div className="mt-12 grid grid-cols-3 gap-6 border-t border-border pt-10 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                <div>Livraison offerte<br/><span className="text-foreground">dès €500</span></div>
-                <div>Retours étendus<br/><span className="text-foreground">60 jours</span></div>
-                <div>Ressemelage<br/><span className="text-foreground">à vie</span></div>
+              <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-border pt-10 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                {perks.map((perk, i) => {
+                  const pascalName = perk.icon ? perk.icon.split('-').map((p: string) => p.charAt(0).toUpperCase() + p.slice(1)).join('') : '';
+                  const IconComponent = (Icons as any)[pascalName] || Icons.CheckCircle;
+                  return (
+                    <div key={i} className="flex flex-col items-start">
+                      <IconComponent size={20} className="mb-3 text-foreground/70" strokeWidth={1} />
+                      <div>{perk.title}<br/><span className="text-foreground">{perk.description}</span></div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -7,6 +7,7 @@ use App\Filament\Resources\ArticleResource\RelationManagers;
 use App\Models\Article;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Resources\Concerns\Translatable;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -15,6 +16,8 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ArticleResource extends Resource
 {
+    use Translatable;
+
     protected static ?string $model = Article::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
@@ -46,6 +49,22 @@ class ArticleResource extends Resource
                             Forms\Components\RichEditor::make('description')
                                 ->label('Description du produit')
                                 ->columnSpanFull(),
+                            Forms\Components\Repeater::make('perks_data')
+                                ->label('Avantages Produit (Réassurance)')
+                                ->schema([
+                                    Forms\Components\TextInput::make('title')
+                                        ->label('Titre')
+                                        ->required(),
+                                    Forms\Components\TextInput::make('description')
+                                        ->label('Description')
+                                        ->required(),
+                                    Forms\Components\TextInput::make('icon')
+                                        ->label('Icône (Lucide)')
+                                        ->placeholder('ex: truck, shield, rotate-ccw')
+                                        ->required(),
+                                ])
+                                ->columns(3)
+                                ->columnSpanFull(),
                         ])->columns(2),
 
                     Forms\Components\Section::make('Images du produit')
@@ -60,6 +79,9 @@ class ArticleResource extends Resource
                                         ->directory('products')
                                         ->imageEditor()
                                         ->required(),
+                                    Forms\Components\TextInput::make('color_tag')
+                                        ->label('Tag de couleur')
+                                        ->placeholder('Ex: Bleu, Vert, Cuir lisse'),
                                 ])
                                 ->grid(3)
                                 ->orderColumn('sort_order')

@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         VerifyEmail::createUrlUsing(function ($notifiable) {
-            $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000');
+            $frontendUrl = env('FRONTEND_URL', 'http://localhost:5173');
             
             $verifyUrl = URL::temporarySignedRoute(
                 'verification.verify',
@@ -39,7 +39,13 @@ class AppServiceProvider extends ServiceProvider
                 ]
             );
 
-            return $frontendUrl . '/verify-email?url=' . urlencode($verifyUrl);
+            return $frontendUrl . '/verify-email?token=' . urlencode($verifyUrl);
+        });
+
+        VerifyEmail::toMailUsing(function ($notifiable, $url) {
+            return (new \Illuminate\Notifications\Messages\MailMessage)
+                ->subject('Vérifiez votre adresse e-mail - Astrani')
+                ->view('emails.verify', ['url' => $url, 'user' => $notifiable]);
         });
     }
 }

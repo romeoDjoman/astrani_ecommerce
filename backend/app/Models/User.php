@@ -13,7 +13,7 @@ use Filament\Models\Contracts\HasName;
 
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'firstname', 'lastname', 'email', 'password', 'phone', 'address', 'city', 'country', 'profile_picture', 'addresses'])]
+#[Fillable(['name', 'firstname', 'lastname', 'email', 'password', 'phone', 'address', 'city', 'country', 'postal_code', 'profile_picture', 'addresses'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements HasName, MustVerifyEmail
 {

@@ -38,14 +38,17 @@ class ProductController extends Controller
             }
 
             $mappedPictures = $pictures->map(function ($p) {
-                return Storage::disk('public')->exists($p->filename)
-                    ? asset('storage/' . $p->filename)
-                    : asset('storage/placeholder.png');
+                return [
+                    'url' => Storage::disk('public')->exists($p->filename)
+                        ? asset('storage/' . $p->filename)
+                        : asset('storage/placeholder.png'),
+                    'color' => $p->color_tag ?? null,
+                ];
             });
             
             return [
                 'id' => (string) $article->id,
-                'slug' => strtolower(str_replace(' ', '-', $article->nom)),
+                'slug' => \Illuminate\Support\Str::slug($article->nom),
                 'name' => $article->nom,
                 'tagline' => $article->marque,
                 'desc' => $article->description,
@@ -58,6 +61,7 @@ class ProductController extends Controller
                 'parent_category' => $article->categorie ? $article->categorie->categorie : null,
                 'sub_category' => $article->sousCategorie ? $article->sousCategorie->sous_categorie : null,
                 'category' => $article->categorie_nom, // keep backward compatibility
+                'perks_data' => $article->perks_data ?? [],
             ];
         });
 
@@ -66,10 +70,17 @@ class ProductController extends Controller
 
     public function show($slug)
     {
-        $name = str_replace('-', ' ', $slug);
-        $article = Article::with(['pictures' => function ($query) {
+        $articles = Article::with(['pictures' => function ($query) {
             $query->orderBy('sort_order', 'asc');
-        }, 'categorie', 'sousCategorie'])->where('nom', 'LIKE', $name)->firstOrFail();
+        }, 'categorie', 'sousCategorie'])->get();
+
+        $article = $articles->first(function ($item) use ($slug) {
+            return \Illuminate\Support\Str::slug($item->nom) === $slug;
+        });
+
+        if (!$article) {
+            abort(404);
+        }
 
         $pictures = $article->pictures;
         $mainImgObj = $pictures->first();
@@ -81,14 +92,17 @@ class ProductController extends Controller
         }
 
         $mappedPictures = $pictures->map(function ($p) {
-            return Storage::disk('public')->exists($p->filename)
-                ? asset('storage/' . $p->filename)
-                : asset('storage/placeholder.png');
+            return [
+                'url' => Storage::disk('public')->exists($p->filename)
+                    ? asset('storage/' . $p->filename)
+                    : asset('storage/placeholder.png'),
+                'color' => $p->color_tag ?? null,
+            ];
         });
 
         return response()->json([
             'id' => (string) $article->id,
-            'slug' => strtolower(str_replace(' ', '-', $article->nom)),
+            'slug' => \Illuminate\Support\Str::slug($article->nom),
             'name' => $article->nom,
             'tagline' => $article->marque,
             'desc' => $article->description,
@@ -101,6 +115,7 @@ class ProductController extends Controller
             'parent_category' => $article->categorie ? $article->categorie->categorie : null,
             'sub_category' => $article->sousCategorie ? $article->sousCategorie->sous_categorie : null,
             'category' => $article->categorie_nom,
+            'perks_data' => $article->perks_data ?? [],
         ]);
     }
 }

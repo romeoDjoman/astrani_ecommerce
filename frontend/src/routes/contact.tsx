@@ -1,80 +1,177 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
 
 export const Route = createFileRoute('/contact')({
   component: ContactPage,
 });
+
+interface ContactSettings {
+  header_data: {
+    subtitle: string;
+    title_start: string;
+    title_italic: string;
+  };
+  form_data: {
+    title: string;
+    name_label: string;
+    email_label: string;
+    subject_label: string;
+    message_label: string;
+    button_text: string;
+  };
+  contact_details: {
+    description: string;
+    phone_title: string;
+    phone_number: string;
+    email_title: string;
+    email_address: string;
+    address_title: string;
+    address_text: string;
+  };
+}
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
 function ContactPage() {
   useEffect(() => {
     document.title = "Astrani | Contact";
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const { data: settings } = useQuery<ContactSettings>({
+    queryKey: ['contact-settings'],
+    queryFn: async () => {
+      const res = await fetch(`${API_URL}/settings/contact`);
+      if (!res.ok) throw new Error('Failed to fetch contact settings');
+      return res.json();
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Votre message a bien été envoyé à notre équipe. Nous vous répondrons dans les plus brefs délais.");
+    setIsSubmitting(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch(`${API_URL}/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatus({ type: 'success', message: data.message || "Votre message a bien été envoyé." });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setStatus({ type: 'error', message: data.message || "Une erreur est survenue." });
+      }
+    } catch (error) {
+      setStatus({ type: 'error', message: "Erreur réseau. Veuillez vérifier votre connexion." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData(prev => ({
+      ...prev,
+      [e.target.id]: e.target.value
+    }));
+  };
+
+  if (!settings) return <div className="min-h-screen bg-background text-foreground pt-32 pb-24 px-6 md:px-10 flex items-center justify-center">Chargement...</div>;
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-32 pb-24 px-6 md:px-10">
       <div className="mx-auto max-w-[1200px]">
         {/* Header de la page */}
         <div className="text-center mb-16 md:mb-24">
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">Service Client</p>
+          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">{settings.header_data.subtitle}</p>
           <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight">
-            Contactez-<br/><em className="text-accent">Nous</em>
+            {settings.header_data.title_start}<br/><em className="text-accent">{settings.header_data.title_italic}</em>
           </h1>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* Formulaire de Contact */}
           <div className="order-2 lg:order-1 bg-secondary/30 p-8 md:p-12">
-            <h2 className="font-serif text-3xl mb-8">Envoyez-nous un message</h2>
+            <h2 className="font-serif text-3xl mb-8">{settings.form_data.title}</h2>
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Votre Nom</label>
+                  <label htmlFor="name" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{settings.form_data.name_label}</label>
                   <input 
                     type="text" 
                     id="name" 
                     required 
+                    value={formData.name}
+                    onChange={handleChange}
                     className="border-b border-border bg-transparent py-3 focus:outline-none focus:border-foreground transition-colors"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Votre Email</label>
+                  <label htmlFor="email" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{settings.form_data.email_label}</label>
                   <input 
                     type="email" 
                     id="email" 
                     required 
+                    value={formData.email}
+                    onChange={handleChange}
                     className="border-b border-border bg-transparent py-3 focus:outline-none focus:border-foreground transition-colors"
                   />
                 </div>
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="subject" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Sujet</label>
+                <label htmlFor="subject" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{settings.form_data.subject_label}</label>
                 <input 
                   type="text" 
                   id="subject" 
                   required 
+                  value={formData.subject}
+                  onChange={handleChange}
                   className="border-b border-border bg-transparent py-3 focus:outline-none focus:border-foreground transition-colors"
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Votre Message</label>
+                <label htmlFor="message" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{settings.form_data.message_label}</label>
                 <textarea 
                   id="message" 
                   required 
                   rows={5}
+                  value={formData.message}
+                  onChange={handleChange}
                   className="border-b border-border bg-transparent py-3 focus:outline-none focus:border-foreground transition-colors resize-none"
                 />
               </div>
+              
+              {status && (
+                <div className={`text-sm p-4 border ${status.type === 'success' ? 'bg-green-50 text-green-800 border-green-200' : 'bg-red-50 text-red-800 border-red-200'}`}>
+                  {status.message}
+                </div>
+              )}
+
               <button 
                 type="submit" 
-                className="mt-4 bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors"
+                disabled={isSubmitting}
+                className="mt-4 bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50"
               >
-                Envoyer le message
+                {isSubmitting ? 'Envoi en cours...' : settings.form_data.button_text}
               </button>
             </form>
           </div>
@@ -83,7 +180,7 @@ function ContactPage() {
           <div className="order-1 lg:order-2 flex flex-col gap-12 lg:pt-8">
             <div>
               <p className="text-base text-foreground/80 leading-relaxed mb-8 max-w-md">
-                La Maison ASTRANI est à votre entière disposition pour répondre à vos questions, vous accompagner dans le choix de vos créations, ou pour toute demande d'assistance.
+                {settings.contact_details.description}
               </p>
             </div>
             
@@ -93,8 +190,8 @@ function ContactPage() {
                   <Phone strokeWidth={1} size={20} className="text-foreground group-hover:text-accent transition-colors" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl mb-2">Téléphone / WhatsApp</h3>
-                  <p className="text-sm text-muted-foreground">+225 01 03 06 86 05</p>
+                  <h3 className="font-serif text-xl mb-2">{settings.contact_details.phone_title}</h3>
+                  <p className="text-sm text-muted-foreground">{settings.contact_details.phone_number}</p>
                 </div>
               </div>
 
@@ -103,8 +200,8 @@ function ContactPage() {
                   <Mail strokeWidth={1} size={20} className="text-foreground group-hover:text-accent transition-colors" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl mb-2">Email</h3>
-                  <a href="mailto:contact@group-astrani.com" className="text-sm text-muted-foreground hover:text-accent transition-colors">contact@group-astrani.com</a>
+                  <h3 className="font-serif text-xl mb-2">{settings.contact_details.email_title}</h3>
+                  <a href={`mailto:${settings.contact_details.email_address}`} className="text-sm text-muted-foreground hover:text-accent transition-colors">{settings.contact_details.email_address}</a>
                 </div>
               </div>
 
@@ -113,8 +210,8 @@ function ContactPage() {
                   <MapPin strokeWidth={1} size={20} className="text-foreground group-hover:text-accent transition-colors" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl mb-2">Atelier & Siège</h3>
-                  <p className="text-sm text-muted-foreground">Yopougon Lokoa<br/>Abidjan, Côte d'Ivoire</p>
+                  <h3 className="font-serif text-xl mb-2">{settings.contact_details.address_title}</h3>
+                  <p className="text-sm text-muted-foreground whitespace-pre-line">{settings.contact_details.address_text}</p>
                 </div>
               </div>
             </div>

@@ -43,6 +43,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-mustard: var(--mustard);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -73,6 +74,7 @@
   --cream: oklch(0.975 0.012 85);
   --bone: oklch(0.935 0.02 78);
   --cognac: oklch(0.52 0.11 45);
+  --mustard: oklch(0.776 0.142 92.686);
   --espresso: oklch(0.28 0.05 40);
   --background: oklch(0.975 0.012 85);
   --foreground: oklch(0.22 0.03 40);
@@ -111,6 +113,7 @@
 .dark {
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
+  --mustard: oklch(0.776 0.142 92.686);
   --card: oklch(0.208 0.042 265.755);
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
@@ -159,6 +162,13 @@
     font-family: var(--font-serif);
     font-weight: 400;
     letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
   }
 }
 

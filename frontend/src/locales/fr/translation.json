@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "collection": "Collection",
+    "promotion": "Promotion",
+    "la_marque": "La marque",
+    "partenaires": "Partenaires"
+  },
+  "footer": {
+    "conditions_generales": "Conditions générales",
+    "politique_confidentialite": "Politique de confidentialité",
+    "suivi_commande": "Suivi de commande",
+    "contact": "Contact",
+    "partenaires": "Partenaires",
+    "tous_droits_reserves": "Tous droits réservés."
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": "Votre panier est vide",
+    "add_to_cart": "Ajouter au panier",
+    "checkout": "Commander",
+    "total": "Total",
+    "quantity": "Quantité",
+    "remove": "Supprimer"
+  },
+  "common": {
+    "search": "Rechercher",
+    "language": "Langue",
+    "currency": "Devise",
+    "login": "Connexion",
+    "register": "Inscription",
+    "logout": "Déconnexion",
+    "profile": "Profil"
+  }
+}

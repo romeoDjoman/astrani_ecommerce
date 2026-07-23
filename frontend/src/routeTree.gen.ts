@@ -11,24 +11,30 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyEmailNoticeRouteImport } from './routes/verify-email-notice'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as SuiviCommandeRouteImport } from './routes/suivi-commande'
 import { Route as SuccessRouteImport } from './routes/success'
-import { Route as SavoirFaireRouteImport } from './routes/savoir-faire'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PolitiqueConfidentialiteRouteImport } from './routes/politique-confidentialite'
+import { Route as PartenairesRouteImport } from './routes/partenaires'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LaMarqueRouteImport } from './routes/la-marque'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CgvRouteImport } from './routes/cgv'
 import { Route as CancelRouteImport } from './routes/cancel'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PromotionsIndexRouteImport } from './routes/promotions.index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as CollectionIndexRouteImport } from './routes/collection.index'
+import { Route as PromotionsSlugRouteImport } from './routes/promotions.$slug'
 import { Route as ProfileSecurityRouteImport } from './routes/profile/security'
 import { Route as ProfileAddressesRouteImport } from './routes/profile/addresses'
+import { Route as PagesSlugRouteImport } from './routes/pages.$slug'
 import { Route as CollectionSlugRouteImport } from './routes/collection.$slug'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as ProfileOrdersIndexRouteImport } from './routes/profile/orders/index'
@@ -44,14 +50,14 @@ const VerifyEmailRoute = VerifyEmailRouteImport.update({
   path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SuiviCommandeRoute = SuiviCommandeRouteImport.update({
+  id: '/suivi-commande',
+  path: '/suivi-commande',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuccessRoute = SuccessRouteImport.update({
   id: '/success',
   path: '/success',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SavoirFaireRoute = SavoirFaireRouteImport.update({
-  id: '/savoir-faire',
-  path: '/savoir-faire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -75,6 +81,11 @@ const PolitiqueConfidentialiteRoute =
     path: '/politique-confidentialite',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PartenairesRoute = PartenairesRouteImport.update({
+  id: '/partenaires',
+  path: '/partenaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   id: '/mentions-legales',
   path: '/mentions-legales',
@@ -83,6 +94,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaMarqueRoute = LaMarqueRouteImport.update({
+  id: '/la-marque',
+  path: '/la-marque',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -100,6 +116,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CgvRoute = CgvRouteImport.update({
   id: '/cgv',
   path: '/cgv',
@@ -115,6 +136,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PromotionsIndexRoute = PromotionsIndexRouteImport.update({
+  id: '/promotions/',
+  path: '/promotions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileIndexRoute = ProfileIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -123,6 +149,11 @@ const ProfileIndexRoute = ProfileIndexRouteImport.update({
 const CollectionIndexRoute = CollectionIndexRouteImport.update({
   id: '/collection/',
   path: '/collection/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromotionsSlugRoute = PromotionsSlugRouteImport.update({
+  id: '/promotions/$slug',
+  path: '/promotions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileSecurityRoute = ProfileSecurityRouteImport.update({
@@ -134,6 +165,11 @@ const ProfileAddressesRoute = ProfileAddressesRouteImport.update({
   id: '/addresses',
   path: '/addresses',
   getParentRoute: () => ProfileRoute,
+} as any)
+const PagesSlugRoute = PagesSlugRouteImport.update({
+  id: '/pages/$slug',
+  path: '/pages/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionSlugRoute = CollectionSlugRouteImport.update({
   id: '/collection/$slug',
@@ -160,25 +196,31 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cancel': typeof CancelRoute
   '/cgv': typeof CgvRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/la-marque': typeof LaMarqueRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
   '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
+  '/suivi-commande': typeof SuiviCommandeRoute
   '/verify-email': typeof VerifyEmailRoute
   '/verify-email-notice': typeof VerifyEmailNoticeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/collection/$slug': typeof CollectionSlugRoute
+  '/pages/$slug': typeof PagesSlugRoute
   '/profile/addresses': typeof ProfileAddressesRoute
   '/profile/security': typeof ProfileSecurityRoute
+  '/promotions/$slug': typeof PromotionsSlugRoute
   '/collection/': typeof CollectionIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/promotions/': typeof PromotionsIndexRoute
   '/profile/orders/$id': typeof ProfileOrdersIdRoute
   '/profile/orders/': typeof ProfileOrdersIndexRoute
 }
@@ -186,24 +228,30 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cancel': typeof CancelRoute
   '/cgv': typeof CgvRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/la-marque': typeof LaMarqueRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
+  '/suivi-commande': typeof SuiviCommandeRoute
   '/verify-email': typeof VerifyEmailRoute
   '/verify-email-notice': typeof VerifyEmailNoticeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/collection/$slug': typeof CollectionSlugRoute
+  '/pages/$slug': typeof PagesSlugRoute
   '/profile/addresses': typeof ProfileAddressesRoute
   '/profile/security': typeof ProfileSecurityRoute
+  '/promotions/$slug': typeof PromotionsSlugRoute
   '/collection': typeof CollectionIndexRoute
   '/profile': typeof ProfileIndexRoute
+  '/promotions': typeof PromotionsIndexRoute
   '/profile/orders/$id': typeof ProfileOrdersIdRoute
   '/profile/orders': typeof ProfileOrdersIndexRoute
 }
@@ -212,25 +260,31 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/cancel': typeof CancelRoute
   '/cgv': typeof CgvRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/la-marque': typeof LaMarqueRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/partenaires': typeof PartenairesRoute
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
   '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
+  '/suivi-commande': typeof SuiviCommandeRoute
   '/verify-email': typeof VerifyEmailRoute
   '/verify-email-notice': typeof VerifyEmailNoticeRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/collection/$slug': typeof CollectionSlugRoute
+  '/pages/$slug': typeof PagesSlugRoute
   '/profile/addresses': typeof ProfileAddressesRoute
   '/profile/security': typeof ProfileSecurityRoute
+  '/promotions/$slug': typeof PromotionsSlugRoute
   '/collection/': typeof CollectionIndexRoute
   '/profile/': typeof ProfileIndexRoute
+  '/promotions/': typeof PromotionsIndexRoute
   '/profile/orders/$id': typeof ProfileOrdersIdRoute
   '/profile/orders/': typeof ProfileOrdersIndexRoute
 }
@@ -240,25 +294,31 @@ export interface FileRouteTypes {
     | '/'
     | '/cancel'
     | '/cgv'
+    | '/checkout'
     | '/contact'
     | '/cookies'
     | '/forgot-password'
+    | '/la-marque'
     | '/login'
     | '/mentions-legales'
+    | '/partenaires'
     | '/politique-confidentialite'
     | '/profile'
     | '/register'
     | '/reset-password'
-    | '/savoir-faire'
     | '/success'
+    | '/suivi-commande'
     | '/verify-email'
     | '/verify-email-notice'
     | '/auth/callback'
     | '/collection/$slug'
+    | '/pages/$slug'
     | '/profile/addresses'
     | '/profile/security'
+    | '/promotions/$slug'
     | '/collection/'
     | '/profile/'
+    | '/promotions/'
     | '/profile/orders/$id'
     | '/profile/orders/'
   fileRoutesByTo: FileRoutesByTo
@@ -266,24 +326,30 @@ export interface FileRouteTypes {
     | '/'
     | '/cancel'
     | '/cgv'
+    | '/checkout'
     | '/contact'
     | '/cookies'
     | '/forgot-password'
+    | '/la-marque'
     | '/login'
     | '/mentions-legales'
+    | '/partenaires'
     | '/politique-confidentialite'
     | '/register'
     | '/reset-password'
-    | '/savoir-faire'
     | '/success'
+    | '/suivi-commande'
     | '/verify-email'
     | '/verify-email-notice'
     | '/auth/callback'
     | '/collection/$slug'
+    | '/pages/$slug'
     | '/profile/addresses'
     | '/profile/security'
+    | '/promotions/$slug'
     | '/collection'
     | '/profile'
+    | '/promotions'
     | '/profile/orders/$id'
     | '/profile/orders'
   id:
@@ -291,25 +357,31 @@ export interface FileRouteTypes {
     | '/'
     | '/cancel'
     | '/cgv'
+    | '/checkout'
     | '/contact'
     | '/cookies'
     | '/forgot-password'
+    | '/la-marque'
     | '/login'
     | '/mentions-legales'
+    | '/partenaires'
     | '/politique-confidentialite'
     | '/profile'
     | '/register'
     | '/reset-password'
-    | '/savoir-faire'
     | '/success'
+    | '/suivi-commande'
     | '/verify-email'
     | '/verify-email-notice'
     | '/auth/callback'
     | '/collection/$slug'
+    | '/pages/$slug'
     | '/profile/addresses'
     | '/profile/security'
+    | '/promotions/$slug'
     | '/collection/'
     | '/profile/'
+    | '/promotions/'
     | '/profile/orders/$id'
     | '/profile/orders/'
   fileRoutesById: FileRoutesById
@@ -318,22 +390,28 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CancelRoute: typeof CancelRoute
   CgvRoute: typeof CgvRoute
+  CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LaMarqueRoute: typeof LaMarqueRoute
   LoginRoute: typeof LoginRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
+  PartenairesRoute: typeof PartenairesRoute
   PolitiqueConfidentialiteRoute: typeof PolitiqueConfidentialiteRoute
   ProfileRoute: typeof ProfileRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  SavoirFaireRoute: typeof SavoirFaireRoute
   SuccessRoute: typeof SuccessRoute
+  SuiviCommandeRoute: typeof SuiviCommandeRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
   VerifyEmailNoticeRoute: typeof VerifyEmailNoticeRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   CollectionSlugRoute: typeof CollectionSlugRoute
+  PagesSlugRoute: typeof PagesSlugRoute
+  PromotionsSlugRoute: typeof PromotionsSlugRoute
   CollectionIndexRoute: typeof CollectionIndexRoute
+  PromotionsIndexRoute: typeof PromotionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -352,18 +430,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/suivi-commande': {
+      id: '/suivi-commande'
+      path: '/suivi-commande'
+      fullPath: '/suivi-commande'
+      preLoaderRoute: typeof SuiviCommandeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/success': {
       id: '/success'
       path: '/success'
       fullPath: '/success'
       preLoaderRoute: typeof SuccessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/savoir-faire': {
-      id: '/savoir-faire'
-      path: '/savoir-faire'
-      fullPath: '/savoir-faire'
-      preLoaderRoute: typeof SavoirFaireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -394,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PolitiqueConfidentialiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partenaires': {
+      id: '/partenaires'
+      path: '/partenaires'
+      fullPath: '/partenaires'
+      preLoaderRoute: typeof PartenairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mentions-legales': {
       id: '/mentions-legales'
       path: '/mentions-legales'
@@ -406,6 +491,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/la-marque': {
+      id: '/la-marque'
+      path: '/la-marque'
+      fullPath: '/la-marque'
+      preLoaderRoute: typeof LaMarqueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -429,6 +521,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cgv': {
       id: '/cgv'
       path: '/cgv'
@@ -450,6 +549,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/promotions/': {
+      id: '/promotions/'
+      path: '/promotions'
+      fullPath: '/promotions/'
+      preLoaderRoute: typeof PromotionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile/': {
       id: '/profile/'
       path: '/'
@@ -462,6 +568,13 @@ declare module '@tanstack/react-router' {
       path: '/collection'
       fullPath: '/collection/'
       preLoaderRoute: typeof CollectionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/promotions/$slug': {
+      id: '/promotions/$slug'
+      path: '/promotions/$slug'
+      fullPath: '/promotions/$slug'
+      preLoaderRoute: typeof PromotionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile/security': {
@@ -477,6 +590,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/profile/addresses'
       preLoaderRoute: typeof ProfileAddressesRouteImport
       parentRoute: typeof ProfileRoute
+    }
+    '/pages/$slug': {
+      id: '/pages/$slug'
+      path: '/pages/$slug'
+      fullPath: '/pages/$slug'
+      preLoaderRoute: typeof PagesSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/collection/$slug': {
       id: '/collection/$slug'
@@ -532,22 +652,28 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CancelRoute: CancelRoute,
   CgvRoute: CgvRoute,
+  CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  LaMarqueRoute: LaMarqueRoute,
   LoginRoute: LoginRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
+  PartenairesRoute: PartenairesRoute,
   PolitiqueConfidentialiteRoute: PolitiqueConfidentialiteRoute,
   ProfileRoute: ProfileRouteWithChildren,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  SavoirFaireRoute: SavoirFaireRoute,
   SuccessRoute: SuccessRoute,
+  SuiviCommandeRoute: SuiviCommandeRoute,
   VerifyEmailRoute: VerifyEmailRoute,
   VerifyEmailNoticeRoute: VerifyEmailNoticeRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   CollectionSlugRoute: CollectionSlugRoute,
+  PagesSlugRoute: PagesSlugRoute,
+  PromotionsSlugRoute: PromotionsSlugRoute,
   CollectionIndexRoute: CollectionIndexRoute,
+  PromotionsIndexRoute: PromotionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

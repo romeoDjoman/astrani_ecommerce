@@ -1,16 +1,16 @@
 import { useCartStore } from '../store/cart';
 import { X, Minus, Plus } from 'lucide-react';
-import { useCurrency } from './CurrencyProvider';
-import { useLanguage } from './LanguageProvider';
+import { useConfigStore } from '@/store/config';
 import { useAuthStore } from '../store/auth';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export function CartDrawer() {
   const { items, isOpen, setIsOpen, removeItem, updateQuantity, totalPrice } = useCartStore();
   const { user, token } = useAuthStore();
-  const { currency, formatPrice } = useCurrency();
-  const { language } = useLanguage();
+  const { currency, formatPrice, language } = useConfigStore();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   // Prevent scroll when open
@@ -26,34 +26,13 @@ export function CartDrawer() {
   }, [isOpen]);
 
   const handleCheckout = async () => {
+    setIsOpen(false);
     if (!user || !token) {
-      setIsOpen(false);
       navigate({ to: '/login', search: { redirect: 'checkout' } });
       return;
     }
 
-    try {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
-      const response = await fetch(`${apiUrl}/checkout`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({ items, currency, locale: language }),
-      });
-      
-      const data = await response.json();
-      
-      if (data.url) {
-        window.location.href = data.url; 
-      } else {
-        alert("Erreur lors de l'initialisation du paiement.");
-      }
-    } catch (error) {
-      alert("Impossible de contacter le serveur de paiement.");
-    }
+    navigate({ to: '/checkout' });
   };
 
   return (
@@ -77,13 +56,13 @@ export function CartDrawer() {
         {/* Header */}
         <div className="flex items-center justify-between p-6 md:p-8 border-b border-gray-200">
           <h2 className="text-xs uppercase tracking-[0.2em] font-medium text-gray-900">
-            Votre Sélection
+            {t('cart.title', 'Votre Sélection')}
           </h2>
           <button 
             onClick={() => setIsOpen(false)}
             className="p-2 hover:opacity-50 transition-opacity"
           >
-            <X strokeWidth={1} size={28} className="text-gray-900" />
+            <X strokeWidth={1} size={28} className="text-gray-900 hover:text-mustard transition-colors" />
           </button>
         </div>
 
@@ -91,7 +70,7 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto p-6 md:p-8 flex flex-col gap-8">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-gray-400 gap-4">
-              <p className="text-sm uppercase tracking-widest text-center">Votre panier est vide</p>
+              <p className="text-sm uppercase tracking-widest text-center">{t('cart.empty', 'Votre panier est vide')}</p>
             </div>
           ) : (
             items.map((item) => (
@@ -119,7 +98,7 @@ export function CartDrawer() {
                       <div className="flex items-center border border-gray-300 w-fit bg-white">
                         <button 
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                          className="p-2 hover:bg-gray-50 transition-colors text-gray-600"
+                          className="p-2 hover:bg-mustard/10 hover:text-mustard transition-colors text-gray-600"
                           disabled={item.quantity <= 1}
                         >
                           <Minus strokeWidth={1} size={14} />
@@ -127,7 +106,7 @@ export function CartDrawer() {
                         <span className="text-[11px] w-8 text-center">{item.quantity}</span>
                         <button 
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                          className="p-2 hover:bg-gray-50 transition-colors text-gray-600"
+                          className="p-2 hover:bg-mustard/10 hover:text-mustard transition-colors text-gray-600"
                         >
                           <Plus strokeWidth={1} size={14} />
                         </button>
@@ -136,9 +115,9 @@ export function CartDrawer() {
                     
                     <button 
                       onClick={() => removeItem(item.id)}
-                      className="text-[10px] uppercase tracking-[0.2em] border-b border-gray-400 pb-0.5 text-gray-500 hover:text-black hover:border-black transition-colors"
+                      className="text-[10px] uppercase tracking-[0.2em] border-b border-gray-400 pb-0.5 text-gray-500 hover:text-mustard hover:border-mustard transition-colors"
                     >
-                      Retirer
+                      {t('cart.remove', 'Retirer')}
                     </button>
                   </div>
                 </div>
@@ -151,7 +130,7 @@ export function CartDrawer() {
         {items.length > 0 && (
           <div className="p-6 md:p-8 bg-[#F9F8F6]">
             <div className="flex justify-between items-end mb-8 border-t border-gray-200 pt-6">
-              <span className="text-xs uppercase tracking-[0.2em] text-gray-500">Sous-total</span>
+              <span className="text-xs uppercase tracking-[0.2em] text-gray-500">{t('cart.total', 'Sous-total')}</span>
               <span className="font-sans text-xl tracking-wide text-gray-900">{formatPrice(totalPrice())}</span>
             </div>
             
@@ -159,7 +138,7 @@ export function CartDrawer() {
               onClick={handleCheckout}
               className="w-full bg-[#2A221C] text-white py-4 md:py-5 text-xs uppercase tracking-[0.25em] hover:bg-black transition-colors shadow-xl"
             >
-              Finaliser la commande
+              {t('cart.checkout', 'Finaliser la commande')}
             </button>
             <p className="text-[10px] text-gray-500 text-center mt-6 tracking-wide">
               Taxes incluses. Les frais de livraison sont calculés à l'étape suivante.

@@ -113,28 +113,42 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-import { CurrencyProvider } from "../components/CurrencyProvider";
-import { LanguageProvider } from "../components/LanguageProvider";
+
 import { CartDrawer } from "../components/CartDrawer";
 import { SiteNav } from "../components/site-nav";
 import { Footer } from "../components/Footer";
+import { Toaster } from "@/components/ui/sonner";
+
+import { useConfigStore } from "@/store/config";
+import { apiFetch } from "@/lib/api";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const setRates = useConfigStore(state => state.setRates);
+
+  useEffect(() => {
+    // Fetch global config on app load
+    apiFetch('/config')
+      .then(res => res.json())
+      .then(data => {
+         if (data.rates) {
+           setRates(data.rates);
+         }
+      })
+      .catch(console.error);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
-        <CurrencyProvider>
-          <SiteNav />
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <main className="min-h-screen">
-            <Outlet />
-          </main>
-          <Footer />
-          <CartDrawer />
-        </CurrencyProvider>
-      </LanguageProvider>
+      <div className="flex flex-col min-h-screen bg-background text-foreground">
+        <SiteNav />
+        <main className="flex-grow pt-[80px]">
+          <Outlet />
+        </main>
+        <Footer />
+        <CartDrawer />
+        <Toaster />
+      </div>
     </QueryClientProvider>
   );
 }

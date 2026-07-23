@@ -3,9 +3,14 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class Article extends Model
 {
+    use HasTranslations;
+
+    public $translatable = ['nom', 'description', 'perks_data'];
+
     public $timestamps = false;
     protected $table = 'articles';
 
@@ -24,6 +29,7 @@ class Article extends Model
         'couleurs',
         'date_ajout',
         'date_modification',
+        'perks_data',
     ];
 
     protected $casts = [
@@ -31,6 +37,7 @@ class Article extends Model
         'prix_solde' => 'decimal:2',
         'date_ajout' => 'datetime',
         'date_modification' => 'datetime',
+        'perks_data' => 'array',
     ];
 
     public function pictures()

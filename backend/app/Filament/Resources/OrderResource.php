@@ -25,52 +25,58 @@ class OrderResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('session_id')
-                    ->required()
+                    ->disabled()
                     ->maxLength(255),
                 Forms\Components\TextInput::make('user_id')
+                    ->disabled()
                     ->numeric(),
-                Forms\Components\DateTimePicker::make('order_date'),
+                Forms\Components\DateTimePicker::make('order_date')
+                    ->disabled(),
                 Forms\Components\TextInput::make('billing_name')
-                    ->required()
+                    ->disabled()
                     ->maxLength(255),
                 Forms\Components\TextInput::make('billing_prenom')
-                    ->required()
+                    ->disabled()
                     ->maxLength(255),
                 Forms\Components\TextInput::make('billing_email')
+                    ->disabled()
                     ->email()
-                    ->required()
                     ->maxLength(255),
                 Forms\Components\TextInput::make('billing_phone')
+                    ->disabled()
                     ->tel()
-                    ->required()
                     ->maxLength(20),
                 Forms\Components\Textarea::make('shipping_address')
-                    ->required()
+                    ->disabled()
                     ->columnSpanFull(),
                 Forms\Components\TextInput::make('delivery_point_id')
+                    ->disabled()
                     ->numeric(),
                 Forms\Components\TextInput::make('payment_method')
-                    ->required()
+                    ->disabled()
                     ->maxLength(50),
                 Forms\Components\TextInput::make('payment_details')
+                    ->disabled()
                     ->maxLength(1000),
                 Forms\Components\TextInput::make('mobile_number')
+                    ->disabled()
                     ->maxLength(20),
                 Forms\Components\TextInput::make('order_subtotal')
-                    ->required()
+                    ->disabled()
                     ->numeric(),
                 Forms\Components\TextInput::make('order_discount')
-                    ->required()
+                    ->disabled()
                     ->numeric()
                     ->default(0.00),
                 Forms\Components\TextInput::make('shipping_cost')
-                    ->required()
+                    ->disabled()
                     ->numeric()
                     ->default(0.00),
                 Forms\Components\TextInput::make('order_total')
-                    ->required()
+                    ->disabled()
                     ->numeric(),
                 Forms\Components\TextInput::make('promo_code')
+                    ->disabled()
                     ->maxLength(50),
                 Forms\Components\Fieldset::make('Informations de Livraison')
                     ->schema([
@@ -82,9 +88,9 @@ class OrderResource extends Resource
                             ->url()
                             ->maxLength(255),
                     ]),
-                Forms\Components\TextInput::make('order_status')
+                Forms\Components\Select::make('status')
+                    ->options(\App\Enums\OrderStatus::class)
                     ->required()
-                    ->maxLength(50)
                     ->default('pending'),
             ]);
     }
@@ -93,11 +99,18 @@ class OrderResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('session_id')
+                Tables\Columns\TextColumn::make('tracking_number')
+                    ->label('N° Suivi')
+                    ->sortable()
                     ->searchable(),
-                Tables\Columns\TextColumn::make('user_id')
-                    ->numeric()
-                    ->sortable(),
+                Tables\Columns\TextColumn::make('id')
+                    ->label('ID')
+                    ->sortable()
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('status')
+                    ->badge()
+                    ->sortable()
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('order_date')
                     ->dateTime()
                     ->sortable(),
@@ -105,35 +118,9 @@ class OrderResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('billing_prenom')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('billing_email')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('billing_phone')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('delivery_point_id')
-                    ->numeric()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('payment_method')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('payment_details')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('mobile_number')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('order_subtotal')
-                    ->numeric()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('order_discount')
-                    ->numeric()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('shipping_cost')
-                    ->numeric()
-                    ->sortable(),
                 Tables\Columns\TextColumn::make('order_total')
                     ->numeric()
                     ->sortable(),
-                Tables\Columns\TextColumn::make('promo_code')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('order_status')
-                    ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

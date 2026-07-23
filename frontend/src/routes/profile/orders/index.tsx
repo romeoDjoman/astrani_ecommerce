@@ -8,6 +8,14 @@ export const Route = createFileRoute('/profile/orders/')({
 })
 
 function ProfileOrders() {
+  const formatOrderPrice = (amount: string | number, currency: string) => {
+    const num = typeof amount === 'string' ? parseFloat(amount) : amount;
+    if (isNaN(num)) return '';
+    if (currency === 'EUR') return `€${num.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    if (currency === 'USD') return `$${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return `${num.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} ${currency || 'FCFA'}`;
+  };
+
   const [orders, setOrders] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -55,19 +63,45 @@ function ProfileOrders() {
             <div key={order.id} className="border border-gray-200 rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="font-medium">Commande #{order.id}</span>
+                  <span className="font-medium">Commande {order.tracking_number || `#${order.id}`}</span>
                   <span className={`text-xs px-2 py-1 rounded-full ${
-                    order.order_status === 'paid' ? 'bg-green-100 text-green-700' : 
-                    order.order_status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 
+                    order.status === 'paid' ? 'bg-green-100 text-green-700' : 
+                    order.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 
+                    order.status === 'delivered' ? 'bg-green-100 text-green-800' : 
                     'bg-gray-100 text-gray-700'
                   }`}>
-                    {order.order_status.toUpperCase()}
+                    {(order.status || 'En cours').toUpperCase()}
                   </span>
                 </div>
                 <p className="text-sm text-gray-500 mb-1">
                   Passée le {new Date(order.order_date).toLocaleDateString('fr-FR')}
                 </p>
-                <p className="text-sm font-medium">Total: {parseFloat(order.order_total).toLocaleString('fr-FR')} FCFA</p>
+                <p className="text-sm font-medium mb-4">Total: {formatOrderPrice(order.order_total, order.currency)}</p>
+                
+                {/* Order Items Preview */}
+                <div className="flex flex-col gap-3 mt-4 w-full">
+                  {order.items?.map((item: any) => {
+                    const article = item.article || {};
+                    const picture = article.pictures?.[0]?.filename;
+                    const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+                    const imageUrl = picture 
+                      ? (picture.startsWith('http') ? picture : `${API_URL.replace('/api', '')}/storage/${picture}`)
+                      : 'https://via.placeholder.com/80x100?text=Image';
+
+                    return (
+                      <div key={item.id} className="flex items-center gap-4 bg-gray-50 p-3 rounded-md">
+                        <img src={imageUrl} alt={article.nom || 'Produit'} className="w-12 h-16 object-cover rounded-sm" />
+                        <div className="flex-1">
+                          <p className="font-medium text-sm">{article.nom || `Article #${item.product_id}`}</p>
+                          <p className="text-xs text-gray-500">Taille: {item.item_size || 'N/A'} | Couleur: {item.item_color || 'N/A'}</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-sm font-medium">Qté: {item.quantity}</p>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
               
               <Link 

@@ -14,6 +14,7 @@ class ArticlePicture extends Model
         'filename',
         'sort_order',
         'uploaded_at',
+        'color_tag',
     ];
 
     protected $casts = [

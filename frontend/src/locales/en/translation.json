@@ -1,0 +1,34 @@
+{
+  "nav": {
+    "collection": "Collection",
+    "promotion": "Sale",
+    "la_marque": "The Brand",
+    "partenaires": "Partners"
+  },
+  "footer": {
+    "conditions_generales": "Terms & Conditions",
+    "politique_confidentialite": "Privacy Policy",
+    "suivi_commande": "Order Tracking",
+    "contact": "Contact",
+    "partenaires": "Partners",
+    "tous_droits_reserves": "All rights reserved."
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "add_to_cart": "Add to cart",
+    "checkout": "Checkout",
+    "total": "Total",
+    "quantity": "Quantity",
+    "remove": "Remove"
+  },
+  "common": {
+    "search": "Search",
+    "language": "Language",
+    "currency": "Currency",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "profile": "Profile"
+  }
+}
