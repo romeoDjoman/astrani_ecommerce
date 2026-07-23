@@ -1,6 +1,0 @@
-{
-    "require": {
-        "stripe/stripe-php": "^17.4",
-        "intervention/image": "^2.7"
-    }
-}
