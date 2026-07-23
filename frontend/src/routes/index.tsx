@@ -92,7 +92,7 @@ function Hero() {
       {slides.map((slide: any, index: number) => {
         const isActive = index === currentSlideIndex;
         const mediaSrc = slide.media_url 
-          ? (slide.media_url.startsWith('hero/') ? `http://localhost:8000/storage/${slide.media_url}` : slide.media_url)
+          ? (slide.media_url.startsWith('hero/') ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${slide.media_url}` : slide.media_url)
           : (defaultSlides[index]?.media_url || heroImg);
 
         return (
@@ -503,7 +503,7 @@ function PartnersSection() {
             <FadeIn key={i} delay={i * 100} direction="up">
               <Link to="/partenaires" className="block group">
                 <img 
-                  src={`http://localhost:8000/storage/${partner.logo}`} 
+                  src={`${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${partner.logo}`} 
                   alt={partner.name} 
                   className="h-16 md:h-24 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
                 />

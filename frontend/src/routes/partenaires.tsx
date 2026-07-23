@@ -68,7 +68,7 @@ function Partenaires() {
               {settings.partners_list.map((partner: any, i: number) => (
                 <div key={i} className="flex flex-col items-center">
                   <img 
-                    src={`http://localhost:8000/storage/${partner.logo}`} 
+                    src={`${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${partner.logo}`} 
                     alt={partner.name} 
                     className="h-16 md:h-24 w-auto object-contain grayscale opacity-80" 
                   />

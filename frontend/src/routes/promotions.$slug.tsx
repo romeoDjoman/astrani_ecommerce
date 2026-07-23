@@ -73,7 +73,7 @@ function PromotionDetail() {
         {promo.image_url && (
           <div className="mb-16 aspect-video overflow-hidden">
             <img 
-              src={`http://localhost:8000/storage/${promo.image_url}`} 
+              src={`${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${promo.image_url}`} 
               alt={promo.title}
               className="w-full h-full object-cover"
             />

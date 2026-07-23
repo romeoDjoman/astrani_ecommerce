@@ -52,7 +52,7 @@ function PromotionsIndex() {
                 {promo.image_url ? (
                   <div className="aspect-[4/3] overflow-hidden">
                     <img 
-                      src={`http://localhost:8000/storage/${promo.image_url}`} 
+                      src={`${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${promo.image_url}`} 
                       alt={promo.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />

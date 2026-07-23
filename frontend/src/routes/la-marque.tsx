@@ -50,7 +50,7 @@ function LaMarque() {
           {/* Subtle slow zoom animation on the image */}
           <div className="absolute inset-0 animate-[kenburns_20s_ease-out_forwards]">
             <img 
-              src={heroBlock.image_url ? `http://localhost:8000/storage/${heroBlock.image_url}` : heroImgDefault} 
+              src={heroBlock.image_url ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${heroBlock.image_url}` : heroImgDefault} 
               alt="La Marque Astrani" 
               className="w-full h-full object-cover opacity-90"
             />
@@ -145,7 +145,7 @@ function LaMarque() {
                       <div className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden group">
                         <div className="absolute inset-0 bg-secondary/20 transition-opacity duration-500 group-hover:opacity-0 z-10"></div>
                         <img 
-                          src={image_url ? `http://localhost:8000/storage/${image_url}` : heroImgDefault} 
+                          src={image_url ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${image_url}` : heroImgDefault} 
                           alt={title.replace(/(<([^>]+)>)/gi, "")} 
                           className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
                         />

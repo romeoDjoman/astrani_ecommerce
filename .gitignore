@@ -6,7 +6,6 @@ documents/
 backend_prod/
 maintenance_cpanel/
 
-.env.production
 .vscode/sftp.json
 changelog*
 _old_site_reference/
