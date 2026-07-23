@@ -8,7 +8,9 @@ use Stripe\Checkout\Session as StripeSession;
 use App\Models\Article;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\PromoCode;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Carbon;
 
 class CheckoutController extends Controller
 {
@@ -98,6 +100,52 @@ class CheckoutController extends Controller
             $metadataPayload = json_encode($orderItemsMetadata);
             // Stripe metadata has a 500 character limit per key. 
             // Better approach: Create the Order in DB as "pending", and pass order_id in metadata.
+            // Handle Promo Code
+            $discountAmount = 0;
+            $appliedPromoCode = null;
+            $stripeCouponId = null;
+
+            if ($request->filled('promo_code')) {
+                $codeStr = strtoupper(trim($request->promo_code));
+                $promo = PromoCode::where('code', $codeStr)->first();
+
+                if ($promo && $promo->is_active && (!$promo->expiry_date || !Carbon::parse($promo->expiry_date)->isPast())) {
+                    if (!$promo->min_cart_value || $subtotal >= $promo->min_cart_value) {
+                        $appliedPromoCode = $promo->code;
+                        if ($promo->type === 'percentage') {
+                            $discountAmount = ($subtotal * $promo->value) / 100;
+                        } elseif ($promo->type === 'fixed') {
+                            $discountAmount = $promo->value;
+                        }
+
+                        if ($discountAmount > $subtotal) {
+                            $discountAmount = $subtotal;
+                        }
+
+                        // Create Stripe Coupon dynamically
+                        if ($discountAmount > 0) {
+                            $priceEUR = round($discountAmount / 655.957, 2);
+                            if ($currency !== 'FCFA' && $exchange_rate != 1) {
+                                $priceEUR = round($discountAmount / $exchange_rate, 2);
+                            }
+                            
+                            try {
+                                $stripeCoupon = \Stripe\Coupon::create([
+                                    'amount_off' => (int)($priceEUR * 100),
+                                    'currency' => 'eur',
+                                    'duration' => 'once',
+                                    'name' => 'Promo: ' . $appliedPromoCode,
+                                ]);
+                                $stripeCouponId = $stripeCoupon->id;
+                            } catch (\Exception $e) {
+                                Log::error('Stripe Coupon Error: ' . $e->getMessage());
+                            }
+                        }
+                    }
+                }
+            }
+
+            $total = $subtotal - $discountAmount;
             
             $user = $request->user();
             // Get billing and shipping from request
@@ -117,11 +165,12 @@ class CheckoutController extends Controller
                 'shipping_address' => json_encode($shippingData),
                 'payment_method' => 'stripe',
                 'order_subtotal' => $subtotal,
-                'order_total' => $subtotal,
+                'discount_amount' => $discountAmount,
+                'order_total' => $total,
                 'currency' => $currency,
                 'exchange_rate' => $exchange_rate,
                 'locale' => $locale,
-                'promo_code' => $request->promo_code,
+                'promo_code' => $appliedPromoCode,
                 'status' => \App\Enums\OrderStatus::Pending->value,
                 'order_date' => now(),
             ]);
@@ -138,7 +187,7 @@ class CheckoutController extends Controller
                 return response()->json(['url' => env('FRONTEND_URL', 'http://localhost:3000') . '/success?session_id=local_bypass_' . $order->id]);
             }
 
-            $checkoutSession = StripeSession::create([
+            $sessionData = [
                 // 'payment_method_types' => ['card'], // Removed: Now managed via Stripe Dashboard (Dynamic Payment Methods)
                 // This allows the user to disable "Link" directly from their Stripe Dashboard Settings.
                 'line_items' => $lineItems,
@@ -149,7 +198,13 @@ class CheckoutController extends Controller
                 'metadata' => [
                     'order_id' => $order->id,
                 ],
-            ]);
+            ];
+
+            if ($stripeCouponId) {
+                $sessionData['discounts'] = [['coupon' => $stripeCouponId]];
+            }
+
+            $checkoutSession = StripeSession::create($sessionData);
 
             return response()->json(['url' => $checkoutSession->url]);
         } catch (\Exception $e) {

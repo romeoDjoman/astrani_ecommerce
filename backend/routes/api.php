@@ -57,6 +57,8 @@ Route::post('/track-order/email-invoice', [OrderTrackingController::class, 'emai
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'send']);
 Route::post('/newsletter', [\App\Http\Controllers\NewsletterController::class, 'subscribe']);
 
+Route::post('/promo-codes/validate', [\App\Http\Controllers\Api\PromoCodeController::class, 'validateCode']);
+
 Route::get('/settings/hero', [HeroSettingsController::class, 'index']);
 Route::get('/settings/marquee', [MarqueeSettingsController::class, 'index']);
 Route::get('/settings/promo', [PromoSettingsController::class, 'index']);

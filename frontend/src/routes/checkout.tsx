@@ -46,6 +46,16 @@ function Checkout() {
   const [shippingPostalCode, setShippingPostalCode] = useState("");
   const [shippingCountry, setShippingCountry] = useState("FR");
 
+  // Promo Code states
+  const [promoCode, setPromoCode] = useState("");
+  const [promoError, setPromoError] = useState("");
+  const [promoSuccess, setPromoSuccess] = useState("");
+  const [validPromoCode, setValidPromoCode] = useState("");
+  const [discountAmount, setDiscountAmount] = useState(0);
+  const [isApplyingPromo, setIsApplyingPromo] = useState(false);
+
+  const finalTotal = Math.max(0, totalPrice() - discountAmount);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -78,6 +88,7 @@ function Checkout() {
               postal_code: shippingPostalCode,
               country: shippingCountry,
             },
+        promo_code: validPromoCode,
       };
 
       const response = await apiFetch(`/checkout`, {
@@ -100,6 +111,40 @@ function Checkout() {
   };
 
   if (!user || items.length === 0) return null;
+
+  const handleApplyPromo = async () => {
+    if (!promoCode.trim()) return;
+    setIsApplyingPromo(true);
+    setPromoError("");
+    setPromoSuccess("");
+    
+    try {
+      const { apiFetch } = await import("@/lib/api");
+      const response = await apiFetch("/promo-codes/validate", {
+        method: "POST",
+        body: JSON.stringify({
+          code: promoCode,
+          subtotal: totalPrice()
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setPromoError(data.error || "Code invalide.");
+        setDiscountAmount(0);
+        setValidPromoCode("");
+      } else {
+        setPromoSuccess(`Code appliqué avec succès. Réduction : ${data.type === 'percentage' ? data.value + '%' : formatPrice(data.value)}`);
+        setDiscountAmount(data.discount_amount);
+        setValidPromoCode(data.code);
+      }
+    } catch (err) {
+      setPromoError("Impossible de vérifier le code.");
+    } finally {
+      setIsApplyingPromo(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#F9F8F6] text-[#2A221C] flex flex-col font-sans">
@@ -268,9 +313,44 @@ function Checkout() {
                 </div>
 
                 <div className="border-t border-white/20 pt-8 space-y-4">
+                  
+                  {/* Champ Code Promo */}
+                  <div className="flex flex-col gap-2 pb-4 border-b border-white/20">
+                    <label className="text-[10px] uppercase tracking-[0.2em] text-white/60">Code Promo</label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        placeholder="Entrez votre code"
+                        className="bg-white/5 border border-white/20 py-2 px-3 text-sm focus:outline-none focus:border-white w-full uppercase transition-colors"
+                        value={promoCode}
+                        onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                      />
+                      <button
+                        type="button"
+                        onClick={handleApplyPromo}
+                        disabled={isApplyingPromo || !promoCode}
+                        className="bg-white text-[#2A221C] px-4 text-xs font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors disabled:opacity-50"
+                      >
+                        {isApplyingPromo ? "..." : "OK"}
+                      </button>
+                    </div>
+                    {promoError && <p className="text-red-400 text-xs mt-1">{promoError}</p>}
+                    {promoSuccess && <p className="text-green-400 text-xs mt-1">{promoSuccess}</p>}
+                  </div>
+
                   <div className="flex justify-between items-end">
                     <span className="text-xs uppercase tracking-[0.2em] text-white/60">{t('cart.total', 'Sous-total')}</span>
-                    <span className="font-sans text-2xl tracking-wide">{formatPrice(totalPrice())}</span>
+                    <span className="font-sans text-xl tracking-wide">{formatPrice(totalPrice())}</span>
+                  </div>
+                  {discountAmount > 0 && (
+                    <div className="flex justify-between items-end text-accent">
+                      <span className="text-xs uppercase tracking-[0.2em]">Réduction ({validPromoCode})</span>
+                      <span className="font-sans text-xl tracking-wide">- {formatPrice(discountAmount)}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between items-end mt-4 pt-4 border-t border-white/20">
+                    <span className="text-xs uppercase tracking-[0.2em] font-medium">Total à payer</span>
+                    <span className="font-sans text-3xl font-bold tracking-wide">{formatPrice(finalTotal)}</span>
                   </div>
                 </div>
 
