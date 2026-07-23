@@ -21,7 +21,16 @@ interface Promotion {
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
+import { useConfigStore } from '@/store/config';
+
+const getLocalizedText = (text: any, lang: string) => {
+  if (!text) return '';
+  if (typeof text === 'string') return text;
+  return text[lang] || text['fr'] || Object.values(text)[0] || '';
+};
+
 function PromotionDetail() {
+  const { language } = useConfigStore();
   const { slug } = Route.useParams();
 
   const { data: promo, isLoading, error } = useQuery<Promotion>({
@@ -51,7 +60,7 @@ function PromotionDetail() {
 
         <div className="text-center mb-16">
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight mb-8">
-            {promo.title}
+            {getLocalizedText(promo.title, language)}
           </h1>
           
           <div className="flex flex-wrap justify-center gap-6 text-sm uppercase tracking-widest text-muted-foreground">
@@ -74,7 +83,7 @@ function PromotionDetail() {
           <div className="mb-16 aspect-video overflow-hidden">
             <img 
               src={`${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${promo.image_url}`} 
-              alt={promo.title}
+              alt={getLocalizedText(promo.title, language)}
               className="w-full h-full object-cover"
             />
           </div>
@@ -83,7 +92,7 @@ function PromotionDetail() {
         {promo.description && (
           <div 
             className="prose prose-sm md:prose-base lg:prose-lg mx-auto text-foreground/80 leading-relaxed max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:text-accent hover:prose-a:text-foreground prose-strong:font-normal"
-            dangerouslySetInnerHTML={{ __html: promo.description }}
+            dangerouslySetInnerHTML={{ __html: getLocalizedText(promo.description, language) }}
           />
         )}
         

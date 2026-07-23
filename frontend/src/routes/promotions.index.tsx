@@ -22,8 +22,16 @@ interface Promotion {
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
 import { FlashPromo } from '@/components/FlashPromo';
+import { useConfigStore } from '@/store/config';
+
+const getLocalizedText = (text: any, lang: string) => {
+  if (!text) return '';
+  if (typeof text === 'string') return text;
+  return text[lang] || text['fr'] || Object.values(text)[0] || '';
+};
 
 function PromotionsIndex() {
+  const { language } = useConfigStore();
   const { data: promotions, isLoading } = useQuery<Promotion[]>({
     queryKey: ['promotions'],
     queryFn: async () => {
@@ -79,7 +87,7 @@ function PromotionsIndex() {
                     )}
                   </div>
                   
-                  <h2 className="font-serif text-2xl mb-4 line-clamp-2">{promo.title}</h2>
+                  <h2 className="font-serif text-2xl mb-4 line-clamp-2">{getLocalizedText(promo.title, language)}</h2>
                   
                   <Link 
                     to={`/promotions/${promo.slug}`}
