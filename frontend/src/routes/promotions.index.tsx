@@ -21,6 +21,8 @@ interface Promotion {
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
+import { FlashPromo } from '@/components/FlashPromo';
+
 function PromotionsIndex() {
   const { data: promotions, isLoading } = useQuery<Promotion[]>({
     queryKey: ['promotions'],
@@ -33,6 +35,9 @@ function PromotionsIndex() {
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-32 pb-24 px-6 md:px-10">
+      <div className="mx-auto max-w-[1400px] mb-12">
+        <FlashPromo />
+      </div>
       <div className="mx-auto max-w-[1200px]">
         <div className="text-center mb-16 md:mb-24">
           <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">Offres & Événements</p>
