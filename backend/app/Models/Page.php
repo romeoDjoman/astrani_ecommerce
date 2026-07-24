@@ -15,6 +15,6 @@ class Page extends Model
 
     protected $casts = [
         'is_published' => 'boolean',
-        'content' => 'array',
+        // Do NOT cast 'content' to 'array' - Spatie handles JSON serialization internally
     ];
 }

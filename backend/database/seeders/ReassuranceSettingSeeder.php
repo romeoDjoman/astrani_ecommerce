@@ -9,13 +9,13 @@ class ReassuranceSettingSeeder extends Seeder
 {
     public function run(): void
     {
-        ReassuranceSetting::firstOrCreate(
-            ['id' => 1],
-            [
-                'features_data' => [
+        ReassuranceSetting::truncate();
+        ReassuranceSetting::create([
+            'features_data' => [
+                'fr' => [
                     [
                         'icon' => 'Truck',
-                        'title' => 'Fabrication et livraison',
+                        'title' => 'Fabrication & livraison',
                         'description' => 'Production et livraison en 3 semaines maximum.'
                     ],
                     [
@@ -28,8 +28,25 @@ class ReassuranceSettingSeeder extends Seeder
                         'title' => 'Service Client',
                         'description' => 'Assistance disponible 6j/7.'
                     ]
+                ],
+                'en' => [
+                    [
+                        'icon' => 'Truck',
+                        'title' => 'Manufacturing & Delivery',
+                        'description' => 'Production and delivery within 3 weeks maximum.'
+                    ],
+                    [
+                        'icon' => 'ShieldCheck',
+                        'title' => 'Secure Payment',
+                        'description' => '100% protected transactions.'
+                    ],
+                    [
+                        'icon' => 'Headphones',
+                        'title' => 'Customer Service',
+                        'description' => 'Support available 6 days/7.'
+                    ]
                 ]
             ]
-        );
+        ]);
     }
 }

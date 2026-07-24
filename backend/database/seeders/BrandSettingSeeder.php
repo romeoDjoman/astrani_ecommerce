@@ -9,12 +9,26 @@ class BrandSettingSeeder extends Seeder
 {
     public function run(): void
     {
-        $content = [
+        BrandSetting::truncate();
+
+        $frHeroContent = 'Nous croyons que l\'excellence reside dans l\'authenticite et l\'originalite. Pour nos "Astres", nous racontons des histoires qui transcendent les tendances ephemereres et leur offrent un morceau d\'Afrique dans chaque creation. Notre promesse : des produits de qualite superieure, une histoire et l\'occasion d\'incarner le "Black Excellence".';
+
+        $frVisionContent = 'ASTRANI est le resultat d\'une volonte profonde de promouvoir le "Black Excellence", afin de rendre hommage a la Terre Mere, notre chere Afrique, en redorant son blason sur la scene internationale. Nous aspirons a devenir une reference dans le secteur du luxe et un modele entrepreneurial de "succes-story made by Africa".';
+
+        $frHistoireContent = 'ASTRANI est l\'histoire de deux juristes africains, Paul et Andre, qui, animes par leur passion pour la mode et leur desir de valoriser l\'artisanat africain, ont cree une marque de luxe melant tradition et modernite. De leur expatriation academique a Paris est nee une amitie solide et une vision partagee.';
+
+        $enHeroContent = 'We believe that true excellence lies in authenticity and originality. For our "Stars", we tell stories that transcend ephemeral trends and offer them a piece of Africa in every creation. Our promise: superior quality products, a story, and the opportunity to embody "Black Excellence".';
+
+        $enVisionContent = 'ASTRANI is the result of a deep desire to promote "Black Excellence", to pay a well-deserved tribute to the Mother Land, our beloved Africa, by restoring its reputation on the international stage. We aspire to become a major reference in the luxury sector and an entrepreneurial model of a "success-story made by Africa".';
+
+        $enHistoireContent = 'ASTRANI is the story of two African jurists, Paul and Andre, who, driven by their passion for fashion and their desire to promote African craftsmanship, created a luxury brand blending tradition and modernity. From their academic stay in Paris was born a solid friendship and a shared vision.';
+
+        $contentFr = [
             [
                 'type' => 'hero',
                 'data' => [
                     'subtitle' => 'La Maison',
-                    'title' => 'Savoir-Faire & <span class="italic text-white/90">Héritage</span>',
+                    'title' => 'Savoir-Faire &amp; Heritage',
                     'image_url' => null,
                 ]
             ],
@@ -24,7 +38,7 @@ class BrandSettingSeeder extends Seeder
                     'image_position' => 'right',
                     'subtitle' => null,
                     'title' => 'Chez ASTRANI,',
-                    'content' => "<p>Nous croyons que l'excellence véritable réside dans l'authenticité et l'originalité. Nous souhaitons que nos clients se perçoivent tels des astres, capables de rehausser leurs standards et de se montrer à la hauteur de ceux-ci. Et pour nos “Astres”, nous racontons des histoires, qui inspirent et qui transcendent les tendances éphémères ; afin de leur offrir, un morceau d'Afrique dans chaque création.</p><p class='mt-4'>Notre promesse :<br>Nous promettons à nos clients, non seulement des produits raffinés de qualité supérieure ; mais aussi une histoire, une émotion et l'occasion de booster leur “personnal branding”, en leur permettant d'incarner le “Black Excellence”, à travers l'usage de nos produits.</p>",
+                    'content' => '<p>' . $frHeroContent . '</p>',
                     'quote' => null,
                     'image_url' => null,
                 ]
@@ -33,11 +47,9 @@ class BrandSettingSeeder extends Seeder
                 'type' => 'values',
                 'data' => [
                     'items' => [
-                        ['text' => 'En quête d\'excellence et d\'élégance authentique nous avons fait du "100% cuir" notre marque de fabrique afin de refléter ce que nous appelons chez ASTRANI "L\'Esthétisme Eloquent" alliant confort finesse et grâce'],
-                        ['text' => 'Nous aspirons à évoluer vers des pratiques de production éthiques et durables non seulement respectueuses de l\'environnement et des communautés locales mais aussi à booster les économies locales afin de créer un impact positif à long terme'],
-                        ['text' => 'Portés par le désir profond d\'être identifiés tel l\'avant-garde de l\'innovation dans l\'industrie de la mode en Afrique nous veillons avec minutie eau respect de nos process de fabrication'],
-                        ['text' => 'En quête d\'excellence et d\'élégance authentique nous avons fait du "100% cuir" notre marque de fabrique afin de refléter ce que nous appelons chez ASTRANI "L\'Esthétisme Eloquent" alliant confort finesse et grâce'],
-                        ['text' => 'Nous aspirons à évoluer vers des pratiques de production éthiques et durables non seulement respectueuses de l\'environnement et des communautés locales mais aussi à booster les économies locales afin de créer un impact positif à long terme'],
+                        ['text' => 'En quete d\'excellence et d\'elegance authentique, nous avons fait du "100% cuir" notre marque de fabrique, refletant ce que nous appelons "L\'Esthetisme Eloquent" alliant confort, finesse et grace.'],
+                        ['text' => 'Nous aspirons a evoluer vers des pratiques de production ethiques et durables, respectueuses de l\'environnement et des communautes locales, afin de creer un impact positif a long terme.'],
+                        ['text' => 'Portes par le desir d\'etre identifies comme l\'avant-garde de l\'innovation dans la mode en Afrique, nous veillons avec minutie au respect de nos process de fabrication.'],
                     ]
                 ]
             ],
@@ -47,7 +59,7 @@ class BrandSettingSeeder extends Seeder
                     'image_position' => 'left',
                     'subtitle' => null,
                     'title' => 'Notre Vision',
-                    'content' => "<p>Promouvoir le “Black Excellence”,</p><p>ASTRANI est le résultat d’une volonté profonde de promouvoir le “Black Excellence”, dans l’optique de rendre un hommage mérité à la Terre Mère, notre chère Afrique, en redorant son blason sur la scène internationale. Nous aspirons à devenir une référence majeure, dans le secteur du luxe et un modèle entrepreneurial de “succes-story made by Africa”. Notre ambition est de valoriser l’artisanat et le savoir-faire africain, à travers des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain. Nous nous engageons à offrir à nos clients une expérience unique, alliant qualité exceptionnelle, design innovant et respect des méthodologies artisanales. Notre Raison d'être est d'accompagner nos clients dans la création de leur image de marque personnelle, en leur proposant des produits de qualité supérieure, personnifiant l'excellence du savoir-faire africain.</p>",
+                    'content' => '<p>' . $frVisionContent . '</p>',
                     'quote' => null,
                     'image_url' => null,
                 ]
@@ -58,7 +70,61 @@ class BrandSettingSeeder extends Seeder
                     'image_position' => 'right',
                     'subtitle' => null,
                     'title' => 'Notre histoire',
-                    'content' => "<p>“Il était une fois....<br>ASTRANI” ASTRANI est l'histoire de deux juristes africains, Paul et André, qui, animés par leur passion pour la mode et leur désir de valoriser l’artisanat africain, ont créé une marque de luxe mêlant tradition et modernité.</p><p>Paul et André : de l’expatriation académique à une amitié solide<br>Paul, originaire de Côte d'Ivoire, et André, originaire du Cameroun, se sont rencontrés sur les bancs de l'Université Sorbonne Paris Nord. De cette expatriation académique est née une amitié solide, forgée dans les défis de l'immigration et une passion commune pour le droit, la mode, et la gastronomie africaine.</p><p>Mode et identité culturelle<br>Déterminés à briser les stéréotypes sur la communauté noire et promouvoir la richesse culturelle africaine, ils utilisent la mode comme marqueur fort d’affirmation de soi, un moyen d'expression culturelle et le parfait outil de promotion de l'identité africaine et de ses valeurs.</p>",
+                    'content' => '<p>' . $frHistoireContent . '</p>',
+                    'quote' => null,
+                    'image_url' => null,
+                ]
+            ]
+        ];
+
+        $contentEn = [
+            [
+                'type' => 'hero',
+                'data' => [
+                    'subtitle' => 'The House',
+                    'title' => 'Craftsmanship &amp; Heritage',
+                    'image_url' => null,
+                ]
+            ],
+            [
+                'type' => 'text_image',
+                'data' => [
+                    'image_position' => 'right',
+                    'subtitle' => null,
+                    'title' => 'At ASTRANI,',
+                    'content' => '<p>' . $enHeroContent . '</p>',
+                    'quote' => null,
+                    'image_url' => null,
+                ]
+            ],
+            [
+                'type' => 'values',
+                'data' => [
+                    'items' => [
+                        ['text' => 'In pursuit of excellence and authentic elegance, we have made "100% leather" our trademark, reflecting what we call "Eloquent Aestheticism" combining comfort, finesse and grace.'],
+                        ['text' => 'We aspire to evolve towards ethical and sustainable production practices, respectful of the environment and local communities, to create a positive long-term impact.'],
+                        ['text' => 'Driven by the desire to be identified as the avant-garde of innovation in African fashion, we meticulously ensure respect for our manufacturing processes.'],
+                    ]
+                ]
+            ],
+            [
+                'type' => 'text_image',
+                'data' => [
+                    'image_position' => 'left',
+                    'subtitle' => null,
+                    'title' => 'Our Vision',
+                    'content' => '<p>' . $enVisionContent . '</p>',
+                    'quote' => null,
+                    'image_url' => null,
+                ]
+            ],
+            [
+                'type' => 'text_image',
+                'data' => [
+                    'image_position' => 'right',
+                    'subtitle' => null,
+                    'title' => 'Our Story',
+                    'content' => '<p>' . $enHistoireContent . '</p>',
                     'quote' => null,
                     'image_url' => null,
                 ]
@@ -66,7 +132,10 @@ class BrandSettingSeeder extends Seeder
         ];
 
         BrandSetting::create([
-            'content_blocks' => $content,
+            'content_blocks' => [
+                'fr' => $contentFr,
+                'en' => $contentEn,
+            ],
         ]);
     }
 }
