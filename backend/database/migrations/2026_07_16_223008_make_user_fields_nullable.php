@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
@@ -11,7 +12,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        DB::statement('ALTER TABLE users MODIFY firstname VARCHAR(100) NULL, MODIFY lastname VARCHAR(100) NULL;');
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('firstname', 100)->nullable()->change();
+            $table->string('lastname', 100)->nullable()->change();
+        });
     }
 
     /**
@@ -19,6 +23,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::statement('ALTER TABLE users MODIFY firstname VARCHAR(100) NOT NULL, MODIFY lastname VARCHAR(100) NOT NULL;');
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('firstname', 100)->nullable(false)->change();
+            $table->string('lastname', 100)->nullable(false)->change();
+        });
     }
 };

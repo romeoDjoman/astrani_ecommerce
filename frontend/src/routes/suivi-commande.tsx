@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { SiteNav } from "@/components/site-nav";
 import { Package, Clock, CheckCircle } from "lucide-react";
+import { API_URL } from '../lib/api';
+
 
 export const Route = createFileRoute("/suivi-commande")({
   component: SuiviCommande,
@@ -25,7 +27,6 @@ function SuiviCommande() {
     setLoading(true);
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
       const res = await fetch(`${API_URL}/track-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -68,7 +69,6 @@ function SuiviCommande() {
 
   const handleDownloadInvoice = async () => {
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
       const params = new URLSearchParams({ order_id: orderId, email });
       const res = await fetch(`${API_URL}/track-order/invoice?${params}`);
       
@@ -91,7 +91,6 @@ function SuiviCommande() {
   const handleEmailInvoice = async () => {
     try {
       setSendingEmail(true);
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
       const res = await fetch(`${API_URL}/track-order/email-invoice`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },

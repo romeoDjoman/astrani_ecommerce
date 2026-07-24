@@ -67,6 +67,11 @@ class OrderTrackingController extends Controller
             return response()->json(['message' => 'Commande introuvable'], 404);
         }
 
+        $invoicePath = "invoices/order_{$order->id}.pdf";
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($invoicePath)) {
+            return response()->download(\Illuminate\Support\Facades\Storage::disk('public')->path($invoicePath), 'facture-'.($order->tracking_number ?? $order->id).'.pdf');
+        }
+
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('invoices.order', compact('order'));
         return $pdf->download('facture-'.($order->tracking_number ?? $order->id).'.pdf');
     }

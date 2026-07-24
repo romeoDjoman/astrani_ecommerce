@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { DynamicPage } from '../components/DynamicPage';
+import { LegalPage } from '../components/LegalPage';
 
 export const Route = createFileRoute('/mentions-legales')({
-  component: () => <DynamicPage slug="mentions-legales" />,
+  component: () => <LegalPage slug="mentions-legales" />,
 });

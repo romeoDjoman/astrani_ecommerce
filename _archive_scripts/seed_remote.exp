@@ -1,0 +1,28 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn ssh astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "astranig@" {
+    send "cd /home/astranig/astrani_backend\r"
+    expect "astranig@"
+    send "/opt/alt/php84/usr/bin/php artisan db:seed --class=HeroSettingSeeder --force\r"
+    expect "astranig@"
+    send "/opt/alt/php84/usr/bin/php artisan db:seed --class=PromoSettingSeeder --force\r"
+    expect "astranig@"
+    send "/opt/alt/php84/usr/bin/php artisan db:seed --class=MarqueeSettingSeeder --force\r"
+    expect "astranig@"
+    send "/opt/alt/php84/usr/bin/php artisan db:seed --class=BrandSettingSeeder --force\r"
+    expect "astranig@"
+    send "/opt/alt/php84/usr/bin/php artisan db:seed --class=ContactSettingSeeder --force\r"
+    expect "astranig@"
+    send "/opt/alt/php84/usr/bin/php artisan db:seed --class=FooterSettingSeeder --force\r"
+    expect "astranig@"
+    send "/opt/alt/php84/usr/bin/php artisan db:seed --class=ReassuranceSettingSeeder --force\r"
+    expect "astranig@"
+    send "exit\r"
+  }
+}

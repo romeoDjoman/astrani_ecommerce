@@ -2,6 +2,8 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { Loader2 } from 'lucide-react'
+import { API_URL } from '../../lib/api';
+
 
 export const Route = createFileRoute('/auth/callback')({
   component: AuthCallback,
@@ -21,7 +23,6 @@ function AuthCallback() {
       }
 
       try {
-        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api"
         const res = await fetch(`${API_URL}/user`, {
           headers: {
             'Authorization': `Bearer ${search.token}`,

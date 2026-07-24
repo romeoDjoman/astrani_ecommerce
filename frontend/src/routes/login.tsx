@@ -2,6 +2,8 @@ import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-r
 import { useState, useEffect } from "react";
 import { SiteNav } from "@/components/site-nav";
 import { useAuthStore } from "@/store/auth";
+import { API_URL } from '../lib/api';
+
 
 export const Route = createFileRoute("/login")({
   component: Login,
@@ -27,7 +29,6 @@ function Login() {
     setLoading(true);
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
       const res = await fetch(`${API_URL}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -104,7 +105,6 @@ function Login() {
 
           <button
             onClick={async () => {
-              const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
               const res = await fetch(`${API_URL}/auth/google/redirect`);
               const data = await res.json();
               if (data.url) window.location.href = data.url;

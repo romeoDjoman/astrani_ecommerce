@@ -11,6 +11,43 @@ export const Route = createFileRoute("/checkout")({
   component: Checkout,
 });
 
+// ────────────────────────────────────────────────────────────────────────────
+// Small reusable field component
+// ────────────────────────────────────────────────────────────────────────────
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="checkout-field">
+      <label className="checkout-field-label">{label}</label>
+      {children}
+    </div>
+  );
+}
+
+function CheckoutInput(
+  props: React.InputHTMLAttributes<HTMLInputElement>
+) {
+  return <input {...props} className={`checkout-input ${props.className ?? ""}`} />;
+}
+
+function CheckoutSelect(
+  props: React.SelectHTMLAttributes<HTMLSelectElement>
+) {
+  return (
+    <select {...props} className="checkout-input checkout-select">
+      {props.children}
+    </select>
+  );
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// Main component
+// ────────────────────────────────────────────────────────────────────────────
 function Checkout() {
   const { user, token } = useAuthStore();
   const { items, totalPrice } = useCartStore();
@@ -18,7 +55,6 @@ function Checkout() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  // Redirect to login if not authenticated
   useEffect(() => {
     if (!user || !token) {
       navigate({ to: "/login", search: { redirect: "checkout" } });
@@ -26,27 +62,27 @@ function Checkout() {
     if (items.length === 0) {
       navigate({ to: "/cart" });
     }
-    document.title = "Astrani | Paiement";
+    document.title = "Astrani | Finaliser la commande";
   }, [user, token, items, navigate]);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Billing states
+  // Billing
   const [billingAddress, setBillingAddress] = useState(user?.address || "");
   const [billingCity, setBillingCity] = useState(user?.city || "");
   const [billingPostalCode, setBillingPostalCode] = useState(user?.postal_code || "");
   const [billingCountry, setBillingCountry] = useState(user?.country || "FR");
   const [billingPhone, setBillingPhone] = useState(user?.phone || "");
 
-  // Shipping states
+  // Shipping
   const [sameAsBilling, setSameAsBilling] = useState(true);
   const [shippingAddress, setShippingAddress] = useState("");
   const [shippingCity, setShippingCity] = useState("");
   const [shippingPostalCode, setShippingPostalCode] = useState("");
   const [shippingCountry, setShippingCountry] = useState("FR");
 
-  // Promo Code states
+  // Promo
   const [promoCode, setPromoCode] = useState("");
   const [promoError, setPromoError] = useState("");
   const [promoSuccess, setPromoSuccess] = useState("");
@@ -56,14 +92,44 @@ function Checkout() {
 
   const finalTotal = Math.max(0, totalPrice() - discountAmount);
 
+  const handleApplyPromo = async () => {
+    if (!promoCode.trim()) return;
+    setIsApplyingPromo(true);
+    setPromoError("");
+    setPromoSuccess("");
+    try {
+      const { apiFetch } = await import("@/lib/api");
+      const response = await apiFetch("/promo-codes/validate", {
+        method: "POST",
+        body: JSON.stringify({ code: promoCode, subtotal: totalPrice() }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setPromoError(data.error || "Code invalide.");
+        setDiscountAmount(0);
+        setValidPromoCode("");
+      } else {
+        setPromoSuccess(
+          `Code appliqué ✓  Réduction : ${
+            data.type === "percentage" ? data.value + "%" : formatPrice(data.value)
+          }`
+        );
+        setDiscountAmount(data.discount_amount);
+        setValidPromoCode(data.code);
+      }
+    } catch {
+      setPromoError("Impossible de vérifier le code.");
+    } finally {
+      setIsApplyingPromo(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
-
     try {
       const { apiFetch } = await import("@/lib/api");
-
       const payload = {
         items,
         currency,
@@ -76,35 +142,22 @@ function Checkout() {
           phone: billingPhone,
         },
         shipping_address: sameAsBilling
-          ? {
-              line1: billingAddress,
-              city: billingCity,
-              postal_code: billingPostalCode,
-              country: billingCountry,
-            }
-          : {
-              line1: shippingAddress,
-              city: shippingCity,
-              postal_code: shippingPostalCode,
-              country: shippingCountry,
-            },
+          ? { line1: billingAddress, city: billingCity, postal_code: billingPostalCode, country: billingCountry }
+          : { line1: shippingAddress, city: shippingCity, postal_code: shippingPostalCode, country: shippingCountry },
         promo_code: validPromoCode,
       };
-
       const response = await apiFetch(`/checkout`, {
         method: "POST",
         body: JSON.stringify(payload),
       });
-
       const data = await response.json();
-
       if (data.url) {
         window.location.href = data.url;
       } else {
         setError("Erreur lors de l'initialisation du paiement.");
         setLoading(false);
       }
-    } catch (err) {
+    } catch {
       setError("Impossible de contacter le serveur de paiement.");
       setLoading(false);
     }
@@ -112,262 +165,333 @@ function Checkout() {
 
   if (!user || items.length === 0) return null;
 
-  const handleApplyPromo = async () => {
-    if (!promoCode.trim()) return;
-    setIsApplyingPromo(true);
-    setPromoError("");
-    setPromoSuccess("");
-    
-    try {
-      const { apiFetch } = await import("@/lib/api");
-      const response = await apiFetch("/promo-codes/validate", {
-        method: "POST",
-        body: JSON.stringify({
-          code: promoCode,
-          subtotal: totalPrice()
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setPromoError(data.error || "Code invalide.");
-        setDiscountAmount(0);
-        setValidPromoCode("");
-      } else {
-        setPromoSuccess(`Code appliqué avec succès. Réduction : ${data.type === 'percentage' ? data.value + '%' : formatPrice(data.value)}`);
-        setDiscountAmount(data.discount_amount);
-        setValidPromoCode(data.code);
-      }
-    } catch (err) {
-      setPromoError("Impossible de vérifier le code.");
-    } finally {
-      setIsApplyingPromo(false);
-    }
-  };
+  /* ──────────────── Common country list ──────────────── */
+  const countries = [
+    { code: "FR", label: "France" },
+    { code: "BE", label: "Belgique" },
+    { code: "CH", label: "Suisse" },
+    { code: "CI", label: "Côte d'Ivoire" },
+    { code: "SN", label: "Sénégal" },
+    { code: "CM", label: "Cameroun" },
+    { code: "GN", label: "Guinée" },
+    { code: "ML", label: "Mali" },
+    { code: "BF", label: "Burkina Faso" },
+    { code: "TG", label: "Togo" },
+    { code: "BJ", label: "Bénin" },
+    { code: "NE", label: "Niger" },
+    { code: "MA", label: "Maroc" },
+    { code: "DZ", label: "Algérie" },
+    { code: "TN", label: "Tunisie" },
+    { code: "US", label: "États-Unis" },
+    { code: "GB", label: "Royaume-Uni" },
+    { code: "CA", label: "Canada" },
+  ];
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       <SiteNav />
-      <main className="flex-grow pt-32 pb-24 px-6 md:px-10 max-w-7xl mx-auto w-full">
+
+      <main className="flex-grow pt-28 pb-0 w-full">
         <FadeIn direction="up">
-          <div className="mb-12 text-center md:text-left">
-            <h1 className="text-4xl md:text-5xl font-serif tracking-wide text-foreground">Finaliser la commande</h1>
-            <p className="text-sm mt-4 text-muted-foreground uppercase tracking-widest">Informations de livraison et de facturation</p>
+
+          {/* ── Page header ────────────────────────────────────────── */}
+          <div className="px-6 md:px-10 max-w-7xl mx-auto mb-10">
+            <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground mb-3">
+              Étape finale
+            </p>
+            <h1 className="font-serif text-3xl md:text-5xl tracking-wide">
+              Finaliser la commande
+            </h1>
           </div>
-          
-          {error && (
-            <div className="bg-red-50 text-red-500 p-4 mb-8 text-sm text-center border border-red-200">
-              {error}
-            </div>
-          )}
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-            {/* Formulaire d'adresses */}
-            <div className="lg:col-span-7">
-              <form id="checkout-form" onSubmit={handleSubmit} className="flex flex-col gap-10">
-                {/* Facturation */}
-                <div className="bg-secondary/30 p-8 md:p-10 shadow-sm border border-border">
-                  <h2 className="text-xs uppercase tracking-[0.3em] font-medium text-foreground mb-8 pb-4 border-b border-border">
-                    Adresse de facturation
-                  </h2>
-                  <div className="grid grid-cols-1 gap-8">
-                    <div className="flex flex-col gap-2">
-                      <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Adresse postale</label>
-                      <input
-                        type="text" required
-                        className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
-                        value={billingAddress} onChange={(e) => setBillingAddress(e.target.value)}
+
+          {/* ── Progress bar (decorative) ───────────────────────────── */}
+          <div className="w-full h-px bg-border mb-0" />
+
+          {/* ── Two-column layout ───────────────────────────────────── */}
+          <div className="flex flex-col lg:flex-row min-h-[calc(100vh-14rem)]">
+
+            {/* ── LEFT — Form ─────────────────────────────────────── */}
+            <div className="flex-1 px-6 md:px-10 py-12 lg:py-16 max-w-3xl">
+
+              {error && (
+                <div className="checkout-error mb-8">{error}</div>
+              )}
+
+              <form id="checkout-form" onSubmit={handleSubmit} className="space-y-12">
+
+                {/* Billing section */}
+                <section>
+                  <div className="checkout-section-header">
+                    <span className="checkout-section-number">01</span>
+                    <h2 className="checkout-section-title">Adresse de facturation</h2>
+                  </div>
+
+                  <div className="checkout-fields">
+                    <Field label="Prénom et Nom">
+                      <CheckoutInput
+                        type="text"
+                        defaultValue={`${user.firstname ?? ""} ${user.lastname ?? ""}`.trim()}
+                        disabled
+                        className="opacity-50 cursor-not-allowed"
                       />
-                    </div>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                      <div className="flex flex-col gap-2">
-                        <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Code postal</label>
-                        <input
-                          type="text" required
-                          className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
-                          value={billingPostalCode} onChange={(e) => setBillingPostalCode(e.target.value)}
+                    </Field>
+
+                    <Field label="Adresse postale">
+                      <CheckoutInput
+                        type="text"
+                        required
+                        placeholder="13 Avenue des Champs-Élysées"
+                        value={billingAddress}
+                        onChange={(e) => setBillingAddress(e.target.value)}
+                      />
+                    </Field>
+
+                    <div className="checkout-row">
+                      <Field label="Code postal">
+                        <CheckoutInput
+                          type="text"
+                          required
+                          placeholder="75008"
+                          value={billingPostalCode}
+                          onChange={(e) => setBillingPostalCode(e.target.value)}
                         />
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Ville</label>
-                        <input
-                          type="text" required
-                          className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
-                          value={billingCity} onChange={(e) => setBillingCity(e.target.value)}
+                      </Field>
+                      <Field label="Ville">
+                        <CheckoutInput
+                          type="text"
+                          required
+                          placeholder="Paris"
+                          value={billingCity}
+                          onChange={(e) => setBillingCity(e.target.value)}
                         />
-                      </div>
+                      </Field>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                      <div className="flex flex-col gap-2">
-                        <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Pays (ex: FR, CI)</label>
-                        <input
-                          type="text" required maxLength={2}
-                          className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full uppercase"
-                          value={billingCountry} onChange={(e) => setBillingCountry(e.target.value.toUpperCase())}
+                    <div className="checkout-row">
+                      <Field label="Pays">
+                        <CheckoutSelect
+                          value={billingCountry}
+                          onChange={(e) => setBillingCountry(e.target.value)}
+                          required
+                        >
+                          {countries.map((c) => (
+                            <option key={c.code} value={c.code}>{c.label}</option>
+                          ))}
+                        </CheckoutSelect>
+                      </Field>
+                      <Field label="Téléphone">
+                        <CheckoutInput
+                          type="tel"
+                          required
+                          placeholder="+33 6 12 34 56 78"
+                          value={billingPhone}
+                          onChange={(e) => setBillingPhone(e.target.value)}
                         />
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Téléphone</label>
-                        <input
-                          type="tel" required
-                          className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
-                          value={billingPhone} onChange={(e) => setBillingPhone(e.target.value)}
-                        />
-                      </div>
+                      </Field>
                     </div>
                   </div>
-                </div>
+                </section>
 
-                {/* Livraison */}
-                <div className="bg-secondary/30 p-8 md:p-10 shadow-sm border border-border">
-                  <div className="flex items-center gap-4 mb-8 pb-4 border-b border-border">
-                    <h2 className="text-xs uppercase tracking-[0.2em] font-medium text-foreground">
-                      Adresse de livraison
-                    </h2>
-                    <div className="ml-auto flex items-center gap-3">
-                      <input 
-                        type="checkbox" 
-                        id="sameAsBilling" 
-                        className="w-4 h-4 accent-foreground"
-                        checked={sameAsBilling} 
-                        onChange={(e) => setSameAsBilling(e.target.checked)} 
-                      />
-                      <label htmlFor="sameAsBilling" className="text-[10px] uppercase tracking-[0.1em] text-muted-foreground cursor-pointer">
+                {/* Shipping section */}
+                <section>
+                  <div className="checkout-section-header">
+                    <span className="checkout-section-number">02</span>
+                    <h2 className="checkout-section-title">Adresse de livraison</h2>
+                    <label className="checkout-same-toggle">
+                      <span
+                        className={`checkout-toggle-track ${sameAsBilling ? "checkout-toggle-active" : ""}`}
+                        onClick={() => setSameAsBilling(!sameAsBilling)}
+                      >
+                        <span className="checkout-toggle-thumb" />
+                      </span>
+                      <span className="checkout-same-label">
                         Identique à la facturation
-                      </label>
-                    </div>
+                      </span>
+                    </label>
                   </div>
 
                   {!sameAsBilling && (
                     <FadeIn>
-                      <div className="grid grid-cols-1 gap-8">
-                        <div className="flex flex-col gap-2">
-                          <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Adresse postale</label>
-                          <input
-                            type="text" required={!sameAsBilling}
-                            className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
-                            value={shippingAddress} onChange={(e) => setShippingAddress(e.target.value)}
+                      <div className="checkout-fields">
+                        <Field label="Adresse postale">
+                          <CheckoutInput
+                            type="text"
+                            required
+                            placeholder="Adresse de livraison"
+                            value={shippingAddress}
+                            onChange={(e) => setShippingAddress(e.target.value)}
                           />
-                        </div>
-                        
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                          <div className="flex flex-col gap-2">
-                            <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Code postal</label>
-                            <input
-                              type="text" required={!sameAsBilling}
-                              className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
-                              value={shippingPostalCode} onChange={(e) => setShippingPostalCode(e.target.value)}
+                        </Field>
+                        <div className="checkout-row">
+                          <Field label="Code postal">
+                            <CheckoutInput
+                              type="text"
+                              required
+                              value={shippingPostalCode}
+                              onChange={(e) => setShippingPostalCode(e.target.value)}
                             />
-                          </div>
-                          <div className="flex flex-col gap-2">
-                            <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Ville</label>
-                            <input
-                              type="text" required={!sameAsBilling}
-                              className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
-                              value={shippingCity} onChange={(e) => setShippingCity(e.target.value)}
+                          </Field>
+                          <Field label="Ville">
+                            <CheckoutInput
+                              type="text"
+                              required
+                              value={shippingCity}
+                              onChange={(e) => setShippingCity(e.target.value)}
                             />
-                          </div>
+                          </Field>
                         </div>
-
-                        <div className="flex flex-col gap-2">
-                          <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Pays (ex: FR, CI)</label>
-                          <input
-                            type="text" required={!sameAsBilling} maxLength={2}
-                            className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full uppercase"
-                            value={shippingCountry} onChange={(e) => setShippingCountry(e.target.value.toUpperCase())}
-                          />
-                        </div>
+                        <Field label="Pays">
+                          <CheckoutSelect
+                            value={shippingCountry}
+                            onChange={(e) => setShippingCountry(e.target.value)}
+                            required
+                          >
+                            {countries.map((c) => (
+                              <option key={c.code} value={c.code}>{c.label}</option>
+                            ))}
+                          </CheckoutSelect>
+                        </Field>
                       </div>
                     </FadeIn>
                   )}
+                </section>
+
+                {/* Info / Reassurance strip */}
+                <div className="checkout-reassurance">
+                  <div className="checkout-reassurance-item">
+                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+                    <span>Livraison offerte dès 150 €</span>
+                  </div>
+                  <div className="checkout-reassurance-item">
+                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+                    <span>Retours sous 30 jours</span>
+                  </div>
+                  <div className="checkout-reassurance-item">
+                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+                    <span>Paiement 100% sécurisé</span>
+                  </div>
                 </div>
 
               </form>
             </div>
 
-            {/* Récapitulatif */}
-            <div className="lg:col-span-5">
-              <div className="bg-primary text-primary-foreground p-8 md:p-10 sticky top-32">
-                <h2 className="text-xs uppercase tracking-[0.2em] font-medium mb-8 pb-4 border-b border-white/20">
-                  {t('cart.title', 'Votre Sélection')}
+            {/* ── RIGHT — Summary panel ──────────────────────────── */}
+            <div className="lg:w-[440px] xl:w-[480px] bg-primary text-primary-foreground flex flex-col">
+              <div className="sticky top-20 p-8 md:p-10 flex flex-col h-full">
+
+                {/* Header */}
+                <h2 className="text-[10px] uppercase tracking-[0.3em] opacity-60 mb-8 pb-6 border-b border-white/10">
+                  {t("cart.title", "Votre Sélection")}
                 </h2>
-                
-                <div className="flex flex-col gap-8 mb-8 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar">
+
+                {/* Items list */}
+                <div className="flex flex-col gap-6 mb-8 overflow-y-auto max-h-[35vh] pr-1 custom-scrollbar">
                   {items.map((item) => (
-                    <div key={item.id} className="flex gap-6 group">
-                      <div className="w-20 h-24 bg-white/5 overflow-hidden flex-shrink-0">
-                        {item.image && <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />}
+                    <div key={item.id} className="flex gap-4 group">
+                      <div className="w-16 h-20 bg-white/5 overflow-hidden flex-shrink-0 relative">
+                        {item.image && (
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          />
+                        )}
+                        <span className="absolute top-1 right-1 bg-white/20 backdrop-blur-sm text-[9px] font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                          {item.quantity}
+                        </span>
                       </div>
-                      <div className="flex flex-col flex-1 justify-center">
-                        <h3 className="font-serif text-lg leading-tight mb-2">{item.name}</h3>
-                        <div className="text-[10px] uppercase tracking-[0.1em] text-white/60 mb-2">
-                          Qté: {item.quantity} {item.size && `| P: ${item.size}`} {item.color && `| C: ${item.color}`}
+                      <div className="flex flex-col flex-1 justify-center gap-1">
+                        <h3 className="font-serif text-base leading-tight">{item.name}</h3>
+                        <div className="text-[9px] uppercase tracking-[0.15em] opacity-50">
+                          {item.size && `P. ${item.size}`}
+                          {item.size && item.color && " · "}
+                          {item.color && item.color}
                         </div>
-                        <div className="font-sans text-sm tracking-wide text-accent">{formatPrice(item.price)}</div>
+                        <div className="text-sm tracking-wide text-accent mt-1">
+                          {formatPrice(item.price * item.quantity)}
+                        </div>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="border-t border-white/20 pt-8 space-y-4">
-                  
-                  {/* Champ Code Promo */}
-                  <div className="flex flex-col gap-2 pb-4 border-b border-white/20">
-                    <label className="text-[10px] uppercase tracking-[0.2em] text-white/60">Code Promo</label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        placeholder="Entrez votre code"
-                        className="bg-white/5 border border-white/20 py-2 px-3 text-sm focus:outline-none focus:border-white w-full uppercase transition-colors"
-                        value={promoCode}
-                        onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
-                      />
-                      <button
-                        type="button"
-                        onClick={handleApplyPromo}
-                        disabled={isApplyingPromo || !promoCode}
-                        className="bg-background text-foreground px-4 text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors disabled:opacity-50"
-                      >
-                        {isApplyingPromo ? "..." : "OK"}
-                      </button>
-                    </div>
-                    {promoError && <p className="text-red-400 text-xs mt-1">{promoError}</p>}
-                    {promoSuccess && <p className="text-green-400 text-xs mt-1">{promoSuccess}</p>}
+                {/* Promo code */}
+                <div className="border-t border-white/10 pt-6 mb-6">
+                  <label className="text-[9px] uppercase tracking-[0.3em] opacity-50 mb-3 block">
+                    Code promotionnel
+                  </label>
+                  <div className="flex gap-0">
+                    <input
+                      type="text"
+                      placeholder="ASTRANI10"
+                      className="flex-1 bg-white/5 border border-white/15 border-r-0 py-3 px-4 text-xs uppercase tracking-widest focus:outline-none focus:border-white/40 transition-colors placeholder:text-white/25"
+                      value={promoCode}
+                      onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+                      onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleApplyPromo())}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleApplyPromo}
+                      disabled={isApplyingPromo || !promoCode}
+                      className="bg-white/10 hover:bg-white/20 border border-white/15 px-5 text-[9px] uppercase tracking-[0.2em] font-bold transition-colors disabled:opacity-30"
+                    >
+                      {isApplyingPromo ? "…" : "Appliquer"}
+                    </button>
                   </div>
+                  {promoError && <p className="text-red-400 text-[10px] mt-2">{promoError}</p>}
+                  {promoSuccess && <p className="text-green-400 text-[10px] mt-2">{promoSuccess}</p>}
+                </div>
 
-                  <div className="flex justify-between items-end">
-                    <span className="text-xs uppercase tracking-[0.2em] text-white/60">{t('cart.total', 'Sous-total')}</span>
-                    <span className="font-sans text-xl tracking-wide">{formatPrice(totalPrice())}</span>
+                {/* Totals */}
+                <div className="space-y-3 border-t border-white/10 pt-6">
+                  <div className="flex justify-between items-center">
+                    <span className="text-[10px] uppercase tracking-[0.2em] opacity-50">Sous-total</span>
+                    <span className="text-sm tracking-wide">{formatPrice(totalPrice())}</span>
                   </div>
                   {discountAmount > 0 && (
-                    <div className="flex justify-between items-end text-accent">
-                      <span className="text-xs uppercase tracking-[0.2em]">Réduction ({validPromoCode})</span>
-                      <span className="font-sans text-xl tracking-wide">- {formatPrice(discountAmount)}</span>
+                    <div className="flex justify-between items-center text-accent">
+                      <span className="text-[10px] uppercase tracking-[0.2em]">
+                        Réduction ({validPromoCode})
+                      </span>
+                      <span className="text-sm tracking-wide">− {formatPrice(discountAmount)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between items-end mt-4 pt-4 border-t border-white/20">
-                    <span className="text-xs uppercase tracking-[0.2em] font-medium">Total à payer</span>
-                    <span className="font-sans text-3xl font-bold tracking-wide">{formatPrice(finalTotal)}</span>
+                  <div className="flex justify-between items-end pt-4 border-t border-white/10 mt-4">
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-medium">Total à payer</span>
+                    <span className="font-serif text-3xl tracking-wide">{formatPrice(finalTotal)}</span>
                   </div>
                 </div>
 
+                {/* CTA */}
                 <button
                   type="submit"
                   form="checkout-form"
                   disabled={loading}
-                  className="mt-10 w-full bg-background text-foreground py-5 text-xs uppercase tracking-[0.25em] font-bold hover:bg-accent transition-colors disabled:opacity-50"
+                  className="mt-8 w-full bg-background text-foreground py-5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-accent hover:text-primary transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed relative overflow-hidden group"
                 >
-                  {loading ? "Redirection..." : "Continuer vers le paiement"}
+                  <span className="relative z-10">
+                    {loading ? (
+                      <span className="flex items-center justify-center gap-3">
+                        <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                        </svg>
+                        Redirection en cours…
+                      </span>
+                    ) : (
+                      "Continuer vers le paiement →"
+                    )}
+                  </span>
                 </button>
-                <div className="flex items-center justify-center gap-2 mt-6">
-                  <svg className="w-4 h-4 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                  <p className="text-[10px] text-white/50 uppercase tracking-widest">
-                    Paiement sécurisé via Stripe
-                  </p>
+
+                {/* Security badge */}
+                <div className="flex items-center justify-center gap-2 mt-5 opacity-35">
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <p className="text-[9px] uppercase tracking-[0.2em]">Paiement sécurisé via Stripe</p>
                 </div>
+
               </div>
             </div>
 

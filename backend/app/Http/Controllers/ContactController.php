@@ -2,28 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ContactRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Validator;
 use App\Mail\ContactMessageMail;
 
 class ContactController extends Controller
 {
-    public function send(Request $request)
+    public function send(ContactRequest $request)
     {
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'subject' => 'required|string|max:255',
-            'message' => 'required|string',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'message' => 'Veuillez remplir correctement tous les champs obligatoires.',
-                'errors' => $validator->errors()
-            ], 422);
-        }
 
         try {
             Mail::to('contact@group-astrani.com')->send(new ContactMessageMail($request->all()));

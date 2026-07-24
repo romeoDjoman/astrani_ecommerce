@@ -11,7 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        DB::statement('ALTER TABLE users MODIFY remember_token VARCHAR(100) NULL;');
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('remember_token', 100)->nullable()->change();
+        });
         Schema::table('users', function (Blueprint $table) {
             if (!Schema::hasColumn('users', 'updated_at')) {
                 $table->timestamp('updated_at')->nullable();
@@ -27,7 +29,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::statement('ALTER TABLE users MODIFY remember_token VARCHAR(100) NOT NULL;');
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('remember_token', 100)->nullable(false)->change();
+        });
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn(['updated_at', 'email_verified_at']);
         });

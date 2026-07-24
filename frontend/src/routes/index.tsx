@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Helmet } from "react-helmet-async";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -15,12 +16,12 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  useEffect(() => {
-    document.title = "Astrani | Accueil";
-  }, []);
-
   return (
     <div className="bg-background text-foreground">
+      <Helmet>
+        <title>ASTRANI | Le Luxe Ivoirien à l'État Pur</title>
+        <meta name="description" content="Découvrez ASTRANI, la maison de luxe qui réinvente l'élégance ivoirienne. Collections exclusives de chaussures et accessoires." />
+      </Helmet>
       <Hero />
       <Marquee />
       <FlashPromo />

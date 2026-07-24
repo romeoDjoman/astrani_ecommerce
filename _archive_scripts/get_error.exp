@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn ssh astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "astranig@" {
+    send "grep -C 2 \"production.ERROR\" /home/astranig/astrani_backend/storage/logs/laravel.log | tail -n 10\r"
+    expect "astranig@"
+    send "exit\r"
+  }
+}

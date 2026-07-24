@@ -3,11 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Order extends Model
 {
+    use SoftDeletes;
+
     public $timestamps = false;
-    protected $guarded = [];
+    protected $fillable = [
+        'tracking_number', 'session_id', 'user_id', 'order_date',
+        'billing_name', 'billing_prenom', 'billing_email', 'billing_phone',
+        'shipping_address', 'delivery_point_id', 'payment_method', 'payment_details',
+        'mobile_number', 'order_subtotal', 'order_discount', 'discount_amount',
+        'shipping_cost', 'order_total', 'promo_code', 'status',
+        'currency', 'exchange_rate', 'locale',
+    ];
 
     protected function casts(): array
     {
@@ -21,31 +31,18 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function statusHistories()
     {
         return $this->hasMany(OrderStatusHistory::class);
     }
 
-    protected static function booted()
+    public function orderReturn()
     {
-        static::updated(function ($order) {
-            if ($order->isDirty('status')) {
-                $order->statusHistories()->create([
-                    'status' => $order->status->value,
-                ]);
-
-                // Send premium email to customer when status changes
-                if ($order->status !== \App\Enums\OrderStatus::Pending) {
-                    \Illuminate\Support\Facades\Mail::to($order->billing_email)
-                        ->send(new \App\Mail\OrderStatusChangedMail($order));
-                }
-            }
-        });
-        
-        static::created(function ($order) {
-            $order->statusHistories()->create([
-                'status' => $order->status ? $order->status->value : 'pending',
-            ]);
-        });
+        return $this->hasOne(OrderReturn::class);
     }
 }

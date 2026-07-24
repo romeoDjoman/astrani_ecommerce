@@ -1,0 +1,10 @@
+#!/usr/bin/expect -f
+set timeout 30
+spawn ssh -o StrictHostKeyChecking=no astranig@91.204.209.25 "find /home/astranig -name 'index.html' 2>/dev/null | head -20"
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  eof
+}

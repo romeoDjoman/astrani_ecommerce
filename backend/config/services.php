@@ -41,4 +41,14 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', 'http://localhost:8000/api/auth/google/callback'),
     ],
 
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET_KEY'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+    ],
+
+    'astrani' => [
+        'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
+        'admin_email' => env('ADMIN_EMAIL', 'admin@astrani.com'),
+    ],
+
 ];

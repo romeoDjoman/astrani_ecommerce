@@ -5,6 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
 import { useConfigStore } from "@/store/config";
 import { Truck, ShieldCheck, Headphones, Star, Heart, CheckCircle, Package, RefreshCcw, ChevronLeft, ChevronRight } from "lucide-react";
+import RichTextBlock from "@/components/blocks/RichTextBlock";
+import { sanitizeHtml } from "@/lib/sanitize";
 
 // Block Interfaces
 interface Block {
@@ -67,7 +69,7 @@ function HeroBlock({ data }: { data: any }) {
           {slides.map((slide: any, index: number) => (
             <div key={`content-${index}`} className={`col-start-1 row-start-1 transition-all duration-1000 ease-in-out ${index === currentSlideIndex ? "opacity-100 translate-y-0 z-10 pointer-events-auto" : "opacity-0 translate-y-4 -z-10 pointer-events-none"}`}>
               {slide.subtitle && <p className="text-xs uppercase tracking-[0.35em] text-foreground/70 mb-6">{slide.subtitle}</p>}
-              {slide.title && <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-5xl [&>em]:text-accent" dangerouslySetInnerHTML={{ __html: slide.title }} />}
+              {slide.title && <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-5xl [&>em]:text-accent" dangerouslySetInnerHTML={{ __html: sanitizeHtml(slide.title) }} />}
               <div className="mt-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
                 {slide.description && <p className="max-w-md text-base text-foreground/80 leading-relaxed">{slide.description}</p>}
                 {slide.cta_label && slide.cta_url && (
@@ -201,8 +203,8 @@ function TextMediaSplitBlock({ data }: { data: any }) {
         
         <FadeIn direction="up" delay={200} className={`flex flex-col justify-center ${hasImage && isRight ? 'order-2 md:order-1' : 'order-2'}`}>
           {data.subtitle && <p className={`text-xs uppercase tracking-[0.35em] text-accent mb-6 ${!hasImage && 'text-center'}`}>{data.subtitle}</p>}
-          {data.title && <h2 className={`font-serif text-4xl md:text-5xl leading-[1.05] mb-8 ${!hasImage && 'text-center'}`} dangerouslySetInnerHTML={{ __html: data.title }} />}
-          {data.content && <div className={`text-base leading-relaxed text-foreground/80 mb-8 prose prose-neutral ${!hasImage && 'max-w-none'}`} dangerouslySetInnerHTML={{ __html: data.content }} />}
+          {data.title && <h2 className={`font-serif text-4xl md:text-5xl leading-[1.05] mb-8 ${!hasImage && 'text-center'}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.title) }} />}
+          {data.content && <div className={`text-base leading-relaxed text-foreground/80 mb-8 prose prose-neutral ${!hasImage && 'max-w-none'}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.content) }} />}
           
           {data.quote && (
             <blockquote className="border-l-2 border-accent pl-6 py-2 my-8 italic text-lg text-foreground/90">
@@ -328,6 +330,9 @@ function ValuesListBlock({ data }: { data: any }) {
   );
 }
 
+// 10. Rich Text Block (used for legal pages: CGV, Mentions Légales, etc.)
+
+
 // Main PageBuilder Component
 export function PageBuilder({ content }: { content: Block[] }) {
   if (!content || !Array.isArray(content)) {
@@ -356,6 +361,8 @@ export function PageBuilder({ content }: { content: Block[] }) {
             return <PartnersLogoBlock key={index} data={block.data} />;
           case 'values_list':
             return <ValuesListBlock key={index} data={block.data} />;
+          case 'rich_text':
+            return <RichTextBlock key={index} data={block.data} />;
           default:
             return <div key={index} className="p-4 border border-red-500 text-red-500">Bloc inconnu: {block.type}</div>;
         }

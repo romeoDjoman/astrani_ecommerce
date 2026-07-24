@@ -1,0 +1,42 @@
+#!/usr/bin/expect -f
+set timeout 300
+
+spawn sftp astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "sftp>" {
+    send "put import_legal.php /home/astranig/import_legal.php\r"
+    expect "sftp>"
+    send "mkdir /home/astranig/docs_legal\r"
+    expect "sftp>"
+    send "put /tmp/mentions-legales.txt /home/astranig/docs_legal/mentions-legales.txt\r"
+    expect "sftp>"
+    send "put /tmp/cgv.txt /home/astranig/docs_legal/cgv.txt\r"
+    expect "sftp>"
+    send "put /tmp/cookies.txt /home/astranig/docs_legal/cookies.txt\r"
+    expect "sftp>"
+    send "put /tmp/politique.txt /home/astranig/docs_legal/politique.txt\r"
+    expect "sftp>"
+    send "exit\r"
+  }
+}
+
+spawn ssh astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "astranig@" {
+    send "cp /home/astranig/import_legal.php /home/astranig/astrani_backend/import_legal.php\r"
+    expect "astranig@"
+    send "cd /home/astranig/astrani_backend && /opt/alt/php84/usr/bin/php import_legal.php\r"
+    expect "astranig@"
+    send "rm -f import_legal.php && /opt/alt/php84/usr/bin/php artisan cache:clear\r"
+    expect "astranig@"
+    send "exit\r"
+  }
+}

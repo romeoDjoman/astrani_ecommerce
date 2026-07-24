@@ -1,0 +1,34 @@
+#!/usr/bin/expect -f
+set timeout 120
+
+# Upload all changed backend files
+spawn sftp astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "sftp>" {
+    send "put backend/app/Http/Controllers/CheckoutController.php /home/astranig/astrani_backend/app/Http/Controllers/CheckoutController.php\r"
+    expect "sftp>"
+    send "put backend/app/Filament/Resources/PageResource.php /home/astranig/astrani_backend/app/Filament/Resources/PageResource.php\r"
+    expect "sftp>"
+    send "put backend/app/Models/User.php /home/astranig/astrani_backend/app/Models/User.php\r"
+    expect "sftp>"
+    send "exit\r"
+  }
+}
+
+# Clear Laravel cache on remote
+spawn ssh astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "astranig@" {
+    send "cd /home/astranig/astrani_backend && /opt/alt/php84/usr/bin/php artisan config:clear && /opt/alt/php84/usr/bin/php artisan cache:clear && /opt/alt/php84/usr/bin/php artisan route:clear\r"
+    expect "astranig@"
+    send "exit\r"
+  }
+}

@@ -3,6 +3,9 @@ import { useState, useEffect } from "react";
 import { MessageCircle } from "lucide-react";
 import * as Icons from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
+import { ProductReviews } from "@/components/ProductReviews";
+import { SizeGuideModal } from "@/components/SizeGuideModal";
+import { Helmet } from "react-helmet-async";
 import { getProductBySlug, getProducts, type Product } from "@/lib/collection";
 import { useQuery } from "@tanstack/react-query";
 import { useConfigStore } from "@/store/config";
@@ -55,14 +58,14 @@ function ProductNotFound() {
 function ProductPage() {
   const { product } = Route.useLoaderData() as { product: Product };
   
-  useEffect(() => {
-    document.title = `${product.name} — Mocassin · ASTRANI`;
-  }, [product.name]);
+  const title = `${product.name} — Mocassin · ASTRANI`;
+  const description = product.description;
 
   const { formatPrice } = useConfigStore();
   
   const [selectedColor, setSelectedColor] = useState(product.couleurs?.[0] ?? null);
   const [size, setSize] = useState<string | null>(null);
+  const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [activeImage, setActiveImage] = useState(product.packshot_url);
   const { addItem } = useCartStore();
 
@@ -85,6 +88,7 @@ function ProductPage() {
   ];
 
   const handleAddToCart = () => {
+    if (product.stock === 0) return;
     if (!size) {
       alert("Veuillez sélectionner une pointure avant d'ajouter au panier.");
       return;
@@ -110,6 +114,15 @@ function ProductPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={`${product.name} — ASTRANI`} />
+        <meta property="og:description" content={description} />
+        {product.packshot_url && <meta property="og:image" content={product.packshot_url} />}
+        {product.packshot_url && <meta name="twitter:image" content={product.packshot_url} />}
+      </Helmet>
+      
       <SiteNav />
 
       <section className="pt-32 pb-24 lg:pb-32 px-6 md:px-10">
@@ -160,6 +173,18 @@ function ProductPage() {
               <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">{product.tagline}</p>
               <h1 className="font-serif text-5xl md:text-6xl leading-[1] mb-6">{product.name}</h1>
               <p className="font-serif text-3xl mb-8">{formatPrice(product.price)}</p>
+              {/* Stock indicator */}
+              {product.stock !== null && product.stock !== undefined && (
+                <p className={`text-xs uppercase tracking-[0.25em] mt-2 ${
+                  product.stock > 5 ? 'text-green-700' : product.stock > 0 ? 'text-amber-600' : 'text-red-600'
+                }`}>
+                  {product.stock > 5
+                    ? 'En stock'
+                    : product.stock > 0
+                      ? `Plus que ${product.stock} en stock`
+                      : 'Rupture de stock'}
+                </p>
+              )}
               <p className="text-base text-muted-foreground leading-relaxed max-w-md whitespace-pre-line">
                 {product.description}
               </p>
@@ -199,7 +224,12 @@ function ProductPage() {
                 <div className="mt-12">
                   <div className="flex items-baseline justify-between mb-5">
                     <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Pointure</p>
-                    <a href="#" className="text-[11px] uppercase tracking-[0.25em] text-accent hover:underline">Guide des tailles →</a>
+                    <button 
+                      onClick={(e) => { e.preventDefault(); setShowSizeGuide(true); }}
+                      className="text-[11px] uppercase tracking-[0.25em] text-accent hover:underline"
+                    >
+                      Guide des tailles →
+                    </button>
                   </div>
                   <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
                     {product.tailles.map((s) => (
@@ -223,9 +253,18 @@ function ProductPage() {
               <div className="mt-12 flex flex-col gap-3">
                 <button
                   onClick={handleAddToCart}
-                  className="w-full py-4 bg-primary text-primary-foreground text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors"
+                  disabled={product.stock === 0}
+                  className={`w-full py-4 text-xs uppercase tracking-[0.3em] transition-colors ${
+                    product.stock === 0
+                      ? 'bg-muted text-muted-foreground cursor-not-allowed'
+                      : 'bg-primary text-primary-foreground hover:bg-[#4A3320]'
+                  }`}
                 >
-                  {size ? `Ajouter au panier — ${formatPrice(product.price)}` : "Ajouter au panier (choisir pointure)"}
+                  {product.stock === 0
+                    ? 'Rupture de stock'
+                    : size
+                      ? `Ajouter au panier — ${formatPrice(product.price)}`
+                      : 'Ajouter au panier (choisir pointure)'}
                 </button>
                 <a
                   href={`https://wa.me/22500000000?text=${encodeURIComponent(
@@ -253,6 +292,10 @@ function ProductPage() {
                 })}
               </div>
             </div>
+          </div>
+
+          <div className="mt-24">
+            <ProductReviews articleId={product.id} />
           </div>
         </div>
       </section>
@@ -284,6 +327,12 @@ function ProductPage() {
           </div>
         </section>
       )}
+      
+      <SizeGuideModal 
+        categoryId={product.category_id} 
+        isOpen={showSizeGuide} 
+        onClose={() => setShowSizeGuide(false)} 
+      />
     </div>
   );
 }

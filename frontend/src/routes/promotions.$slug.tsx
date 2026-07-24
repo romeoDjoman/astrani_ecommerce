@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+import { sanitizeHtml } from '@/lib/sanitize';
 
 export const Route = createFileRoute('/promotions/$slug')({
   component: PromotionDetail,
@@ -19,9 +20,9 @@ interface Promotion {
   is_active: boolean;
 }
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
-
 import { useConfigStore } from '@/store/config';
+import { API_URL } from '../lib/api';
+
 
 const getLocalizedText = (text: any, lang: string) => {
   if (!text) return '';
@@ -92,7 +93,7 @@ function PromotionDetail() {
         {promo.description && (
           <div 
             className="prose prose-sm md:prose-base lg:prose-lg mx-auto text-foreground/80 leading-relaxed max-w-none prose-headings:font-serif prose-headings:font-normal prose-a:text-accent hover:prose-a:text-foreground prose-strong:font-normal"
-            dangerouslySetInnerHTML={{ __html: getLocalizedText(promo.description, language) }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(getLocalizedText(promo.description, language)) }}
           />
         )}
         

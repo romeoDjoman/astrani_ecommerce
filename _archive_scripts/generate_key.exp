@@ -1,0 +1,18 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn ssh astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "astranig@" {
+    send "cd /home/astranig/astrani_backend && php artisan key:generate\r"
+    expect "astranig@"
+    send "php artisan config:cache\r"
+    expect "astranig@"
+    send "php artisan route:cache\r"
+    expect "astranig@"
+    send "exit\r"
+  }
+}

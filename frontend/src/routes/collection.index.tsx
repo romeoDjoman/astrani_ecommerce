@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useMemo } from "react";
+import { Helmet } from "react-helmet-async";
 import { useConfigStore } from "@/store/config";
 import { getProducts, type Product } from "@/lib/collection";
 import { FadeIn } from "@/components/FadeIn";
+import { SlidersHorizontal, X } from "lucide-react";
 
 type CollectionSearch = {
   category?: string;
@@ -24,22 +26,25 @@ export const Route = createFileRoute("/collection/")({
 function CollectionPage() {
   const { category: navCategory } = Route.useSearch();
   
-  useEffect(() => {
-    document.title = "Astrani | Collection";
-  }, []);
+  const title = `ASTRANI | Collection ${navCategory ? navCategory : ''}`;
+  const description = `Découvrez notre collection ${navCategory ? navCategory : ''} de chaussures de luxe ASTRANI.`;
 
   const { products } = Route.useLoaderData();
   const { formatPrice } = useConfigStore();
 
-  // "Homme" | "Femme" | "Tous"
   const initialGender = navCategory 
     ? (navCategory.toLowerCase() === "homme" ? "Homme" : navCategory.toLowerCase() === "femme" ? "Femme" : "Tous")
     : "Tous";
 
   const [activeGender, setActiveGender] = useState<string>(initialGender);
   const [activeType, setActiveType] = useState<string>("Tous");
+  
+  const [showFilters, setShowFilters] = useState(false);
+  const [minPrice, setMinPrice] = useState<string>("");
+  const [maxPrice, setMaxPrice] = useState<string>("");
+  const [selectedSize, setSelectedSize] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<string>("");
 
-  // Dynamic types based on selected gender
   const availableTypes = useMemo(() => {
     let subset = products;
     if (activeGender !== "Tous") {
@@ -53,7 +58,22 @@ function CollectionPage() {
     return ["Tous", ...Array.from(types)];
   }, [products, activeGender]);
 
-  // Ensure activeType is valid when gender changes
+  const allSizes = useMemo(() => {
+    const sizes = new Set<string>();
+    products.forEach(p => {
+      if (p.tailles) p.tailles.forEach((s: string) => sizes.add(s));
+    });
+    return Array.from(sizes).sort((a, b) => a.localeCompare(b));
+  }, [products]);
+
+  const allColors = useMemo(() => {
+    const colors = new Set<string>();
+    products.forEach(p => {
+      if (p.couleurs) p.couleurs.forEach((c: string) => colors.add(c));
+    });
+    return Array.from(colors).sort();
+  }, [products]);
+
   useEffect(() => {
     if (!availableTypes.includes(activeType)) {
       setActiveType("Tous");
@@ -62,32 +82,44 @@ function CollectionPage() {
 
   const filteredProducts = useMemo(() => {
     return products.filter(p => {
-      // Filter Gender
       if (activeGender !== "Tous" && p.parent_category?.toLowerCase() !== activeGender.toLowerCase()) {
         return false;
       }
-      // Filter Type
       if (activeType !== "Tous") {
         const pType = p.sub_category || p.category;
         if (pType !== activeType) return false;
       }
+      if (minPrice && p.price < Number(minPrice)) return false;
+      if (maxPrice && p.price > Number(maxPrice)) return false;
+      if (selectedSize && p.tailles && !p.tailles.includes(selectedSize)) return false;
+      if (selectedColor && p.couleurs && !p.couleurs.includes(selectedColor)) return false;
       return true;
     });
-  }, [products, activeGender, activeType]);
+  }, [products, activeGender, activeType, minPrice, maxPrice, selectedSize, selectedColor]);
+
+  const resetFilters = () => {
+    setActiveGender("Tous");
+    setActiveType("Tous");
+    setMinPrice("");
+    setMaxPrice("");
+    setSelectedSize("");
+    setSelectedColor("");
+  };
 
   return (
     <div className="min-h-screen bg-[#F9F8F6] text-foreground pt-32 pb-24">
-
-      {/* HEADER & FILTERS */}
-      <section className="px-6 text-center max-w-4xl mx-auto mb-20">
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+      </Helmet>
+      <section className="px-6 text-center max-w-4xl mx-auto mb-10">
         <FadeIn direction="up">
           <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">Explorez la collection</p>
           <h1 className="font-serif text-4xl md:text-6xl uppercase tracking-widest mb-12 text-[#2A221C]">
-            Sélection Exclusives
+            Sélections Exclusives
           </h1>
           
           <div className="flex flex-col items-center gap-8">
-            {/* Main Gender Filter */}
             <div className="flex bg-white/50 p-1 rounded-full border border-gray-200">
               {["Tous", "Femme", "Homme"].map((gender) => (
                 <button
@@ -104,7 +136,6 @@ function CollectionPage() {
               ))}
             </div>
 
-            {/* Type Sub Filter */}
             {availableTypes.length > 1 && (
               <div className="flex flex-wrap justify-center gap-8 md:gap-12 mt-4">
                 {availableTypes.map((type) => (
@@ -126,13 +157,86 @@ function CollectionPage() {
         </FadeIn>
       </section>
 
+      {/* FILTERS TOGGLE */}
+      <section className="px-6 max-w-[1400px] mx-auto mb-10">
+        <div className="flex justify-between items-center border-b border-border pb-4">
+          <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{filteredProducts.length} Modèles</span>
+          <button 
+            onClick={() => setShowFilters(!showFilters)}
+            className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] hover:text-accent transition-colors"
+          >
+            <SlidersHorizontal size={16} />
+            Filtres
+          </button>
+        </div>
+
+        {/* ADVANCED FILTERS PANEL */}
+        {showFilters && (
+          <FadeIn className="py-8 grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-border bg-white/30 p-6 mt-4">
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">Prix Minimum</label>
+              <input 
+                type="number" 
+                placeholder="0"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">Prix Maximum</label>
+              <input 
+                type="number" 
+                placeholder="1000000"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">Pointure</label>
+              <select 
+                value={selectedSize}
+                onChange={(e) => setSelectedSize(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors appearance-none cursor-pointer"
+              >
+                <option value="">Toutes</option>
+                {allSizes.map(s => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">Couleur</label>
+              <select 
+                value={selectedColor}
+                onChange={(e) => setSelectedColor(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors appearance-none cursor-pointer"
+              >
+                <option value="">Toutes</option>
+                {allColors.map(c => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div className="md:col-span-4 flex justify-end">
+              {(minPrice || maxPrice || selectedSize || selectedColor) && (
+                <button 
+                  onClick={resetFilters}
+                  className="text-[11px] uppercase tracking-[0.2em] flex items-center gap-2 hover:text-accent"
+                >
+                  <X size={14} />
+                  Effacer les filtres
+                </button>
+              )}
+            </div>
+          </FadeIn>
+        )}
+      </section>
+
       {/* LUXURY GRID */}
       <section className="w-full px-6 md:px-10 max-w-[1400px] mx-auto">
         {filteredProducts.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-sm text-gray-500 uppercase tracking-widest">Aucun modèle ne correspond à vos critères.</p>
             <button 
-              onClick={() => { setActiveGender("Tous"); setActiveType("Tous"); }}
+              onClick={resetFilters}
               className="mt-6 border-b border-black pb-1 text-xs uppercase tracking-widest"
             >
               Réinitialiser les filtres
@@ -147,7 +251,6 @@ function CollectionPage() {
                   params={{ slug: product.slug }}
                   className="block h-full"
                 >
-                  {/* Image Container with subtle zoom & secondary image reveal */}
                   <div className="relative aspect-[4/5] overflow-hidden bg-white mb-6">
                     <img 
                       src={product.packshot_url} 
@@ -161,7 +264,6 @@ function CollectionPage() {
                         className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                     )}
-                    {/* Hover Overlay Button */}
                     <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 flex items-center justify-center">
                       <span className="bg-white/90 backdrop-blur-sm text-black px-6 py-3 text-[10px] uppercase tracking-[0.2em] transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
                         Découvrir
@@ -169,7 +271,6 @@ function CollectionPage() {
                     </div>
                   </div>
 
-                  {/* Info */}
                   <div className="text-center">
                     <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-2">
                       {product.sub_category || product.category || product.parent_category}

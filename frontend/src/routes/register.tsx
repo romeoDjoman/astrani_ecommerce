@@ -5,6 +5,8 @@ import { useAuthStore } from "@/store/auth";
 
 import 'react-phone-number-input/style.css'
 import PhoneInput, { isPossiblePhoneNumber } from 'react-phone-number-input'
+import { API_URL } from '../lib/api';
+
 
 export const Route = createFileRoute("/register")({
   component: Register,
@@ -44,7 +46,6 @@ function Register() {
     setLoading(true);
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
       const res = await fetch(`${API_URL}/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -174,7 +175,6 @@ function Register() {
 
           <button
             onClick={async () => {
-              const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
               const res = await fetch(`${API_URL}/auth/google/redirect`);
               const data = await res.json();
               if (data.url) window.location.href = data.url;

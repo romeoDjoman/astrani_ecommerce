@@ -16,10 +16,12 @@ use App\Http\Controllers\Api\ContactSettingsController;
 
 Route::get('/pages/{slug}', [PageController::class, 'show']);
 
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/forgot-password', [\App\Http\Controllers\PasswordResetController::class, 'sendResetLink']);
-Route::post('/reset-password', [\App\Http\Controllers\PasswordResetController::class, 'reset']);
+Route::middleware('throttle:5,1')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/forgot-password', [\App\Http\Controllers\PasswordResetController::class, 'sendResetLink']);
+    Route::post('/reset-password', [\App\Http\Controllers\PasswordResetController::class, 'reset']);
+});
 
 Route::get('/auth/google/redirect', [\App\Http\Controllers\SocialAuthController::class, 'redirectToGoogle']);
 Route::get('/auth/google/callback', [\App\Http\Controllers\SocialAuthController::class, 'handleGoogleCallback']);
@@ -42,20 +44,36 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders/{id}', [\App\Http\Controllers\OrderController::class, 'show']);
     Route::get('/orders/{id}/invoice', [\App\Http\Controllers\OrderController::class, 'invoice']);
 
+    // Favorites Management
+    Route::get('/favorites', [\App\Http\Controllers\FavoriteController::class, 'index']);
+    Route::post('/favorites', [\App\Http\Controllers\FavoriteController::class, 'store']);
+    Route::delete('/favorites/{id}', [\App\Http\Controllers\FavoriteController::class, 'destroy']);
+
+    // Returns Management
+    Route::post('/returns', [\App\Http\Controllers\OrderReturnController::class, 'store']);
+
+    // Reviews Management
+    Route::post('/articles/{articleId}/reviews', [\App\Http\Controllers\ReviewController::class, 'store']);
+
     Route::post('/checkout', [CheckoutController::class, 'createSession']);
 });
 
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{slug}', [ProductController::class, 'show']);
+Route::get('/articles/{articleId}/reviews', [\App\Http\Controllers\ReviewController::class, 'index']);
+
+Route::get('/size-guides/category/{categoryId}', [\App\Http\Controllers\SizeGuideController::class, 'getByCategory']);
 
 Route::get('/promotions', [\App\Http\Controllers\Api\PromotionController::class, 'index']);
 Route::get('/promotions/{slug}', [\App\Http\Controllers\Api\PromotionController::class, 'show']);
 
-Route::post('/track-order', [OrderTrackingController::class, 'track']);
+Route::middleware('throttle:10,1')->group(function () {
+    Route::post('/track-order', [OrderTrackingController::class, 'track']);
+    Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'send']);
+    Route::post('/newsletter', [\App\Http\Controllers\NewsletterController::class, 'subscribe']);
+});
 Route::get('/track-order/invoice', [OrderTrackingController::class, 'downloadInvoice']);
 Route::post('/track-order/email-invoice', [OrderTrackingController::class, 'emailInvoice']);
-Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'send']);
-Route::post('/newsletter', [\App\Http\Controllers\NewsletterController::class, 'subscribe']);
 
 Route::post('/promo-codes/validate', [\App\Http\Controllers\Api\PromoCodeController::class, 'validateCode']);
 
@@ -76,27 +94,3 @@ Route::get('/config', function () {
     ]);
 });
 
-Route::get('/fix-pages', function () {
-    $pages = \App\Models\Page::all();
-    foreach ($pages as $page) {
-        $content = $page->getTranslation('content', 'fr', false);
-        if (is_string($content) && !empty($content)) {
-            $newContent = [
-                [
-                    'type' => 'text_media_split',
-                    'data' => [
-                        'content' => $content,
-                        'image_position' => 'left'
-                    ]
-                ]
-            ];
-            $page->setTranslation('content', 'fr', $newContent);
-            $page->is_published = true;
-            $page->save();
-        } elseif (is_array($content)) {
-            $page->is_published = true;
-            $page->save();
-        }
-    }
-    return 'Done';
-});

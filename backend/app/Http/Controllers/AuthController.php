@@ -2,26 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\WelcomeEmail;
 
 class AuthController extends Controller
 {
-    public function register(Request $request)
+    public function register(RegisterRequest $request)
     {
-        $request->validate([
-            'firstname' => 'required|string|max:255',
-            'lastname' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-            'phone' => 'nullable|string|max:20',
-            'address' => 'nullable|string|max:255',
-            'city' => 'nullable|string|max:255',
-            'country' => 'nullable|string|max:255',
-            'postal_code' => 'nullable|string|max:20',
-        ]);
 
         $user = User::create([
             'firstname' => $request->firstname,
@@ -37,8 +30,9 @@ class AuthController extends Controller
 
         try {
             event(new \Illuminate\Auth\Events\Registered($user));
+            Mail::to($user->email)->send(new WelcomeEmail($user));
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error('Error sending verification email: ' . $e->getMessage());
+            \Illuminate\Support\Facades\Log::error('Error sending emails: ' . $e->getMessage());
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -50,12 +44,8 @@ class AuthController extends Controller
         ], 201);
     }
 
-    public function login(Request $request)
+    public function login(LoginRequest $request)
     {
-        $request->validate([
-            'email' => 'required|string|email',
-            'password' => 'required|string',
-        ]);
 
         $user = User::where('email', $request->email)->first();
 

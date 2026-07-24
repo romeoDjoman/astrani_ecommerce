@@ -7,5 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class NewsletterSubscriber extends Model
 {
     public $timestamps = false;
-    protected $guarded = [];
+    protected $fillable = [
+        'email', 'first_name', 'last_name', 'is_active', 'source',
+    ];
 }

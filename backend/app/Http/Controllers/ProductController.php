@@ -18,10 +18,38 @@ class ProductController extends Controller
             $q = $request->q;
             $query->where(function($builder) use ($q) {
                 $builder->where('nom', 'LIKE', "%{$q}%")
-                      ->orWhere('categorie_nom', 'LIKE', "%{$q}%")
+                      ->orWhereHas('categorie', function ($catQuery) use ($q) {
+                          $catQuery->where('categorie', 'LIKE', "%{$q}%");
+                      })
                       ->orWhere('marque', 'LIKE', "%{$q}%")
                       ->orWhere('description', 'LIKE', "%{$q}%");
             });
+        }
+
+        // Advanced Filters
+        if ($request->has('category') && !empty($request->category)) {
+            $category = $request->category;
+            $query->whereHas('categorie', function ($catQuery) use ($category) {
+                $catQuery->where('categorie', 'LIKE', "%{$category}%");
+            });
+        }
+
+        if ($request->has('min_price') && is_numeric($request->min_price)) {
+            $query->where('prix', '>=', $request->min_price);
+        }
+
+        if ($request->has('max_price') && is_numeric($request->max_price)) {
+            $query->where('prix', '<=', $request->max_price);
+        }
+
+        if ($request->has('size') && !empty($request->size)) {
+            $size = $request->size;
+            $query->where('tailles', 'LIKE', "%{$size}%");
+        }
+
+        if ($request->has('color') && !empty($request->color)) {
+            $color = $request->color;
+            $query->where('couleurs', 'LIKE', "%{$color}%");
         }
 
         $articles = $query->get();
@@ -54,13 +82,14 @@ class ProductController extends Controller
                 'desc' => $article->description,
                 'story' => "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
                 'price' => $article->prix,
+                'stock' => $article->stock,
                 'mainImage' => $mainImg,
                 'pictures' => $mappedPictures,
                 'tailles' => $article->tailles ?? [],
                 'couleurs' => $article->couleurs ?? [],
                 'parent_category' => $article->categorie ? $article->categorie->categorie : null,
                 'sub_category' => $article->sousCategorie ? $article->sousCategorie->sous_categorie : null,
-                'category' => $article->categorie_nom, // keep backward compatibility
+                'category' => $article->categorie ? $article->categorie->categorie : null, // keep backward compatibility
                 'perks_data' => $article->perks_data ?? [],
             ];
         });
@@ -108,13 +137,14 @@ class ProductController extends Controller
             'desc' => $article->description,
             'story' => "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
             'price' => $article->prix,
+            'stock' => $article->stock,
             'mainImage' => $mainImg,
             'pictures' => $mappedPictures,
             'tailles' => $article->tailles ?? [],
             'couleurs' => $article->couleurs ?? [],
             'parent_category' => $article->categorie ? $article->categorie->categorie : null,
             'sub_category' => $article->sousCategorie ? $article->sousCategorie->sous_categorie : null,
-            'category' => $article->categorie_nom,
+            'category' => $article->categorie ? $article->categorie->categorie : null,
             'perks_data' => $article->perks_data ?? [],
         ]);
     }

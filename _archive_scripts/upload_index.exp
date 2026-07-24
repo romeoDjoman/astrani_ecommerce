@@ -1,0 +1,10 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn scp -o StrictHostKeyChecking=no frontend/dist/index.html astranig@91.204.209.25:/home/astranig/astrani_frontend/index.html
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  eof
+}

@@ -23,7 +23,7 @@ class CheckoutController extends Controller
         }
 
         // Set Stripe API key
-        Stripe::setApiKey(env('STRIPE_SECRET_KEY'));
+        Stripe::setApiKey(config('services.stripe.secret'));
 
         $lineItems = [];
         $orderItemsMetadata = []; // We will pass this to Stripe metadata
@@ -35,40 +35,30 @@ class CheckoutController extends Controller
         $locale = $request->input('locale', 'fr');
 
         if ($currency !== 'FCFA') {
-            try {
-                // Fetch real-time global exchange rate
-                $response = \Illuminate\Support\Facades\Http::timeout(5)->get('https://api.exchangerate-api.com/v4/latest/XOF');
-                if ($response->successful()) {
-                    $rates = $response->json()['rates'] ?? [];
-                    if (isset($rates[$currency])) {
-                        $exchange_rate = $rates[$currency];
-                    }
-                }
-            } catch (\Exception $e) {
-                \Illuminate\Support\Facades\Log::warning('Exchange rate API failed, falling back to local DB.', ['error' => $e->getMessage()]);
-            }
+            $exchangeRateService = new \App\Services\ExchangeRateService();
+            $exchange_rate = $exchangeRateService->getRate($currency);
+        }
 
-            // Fallback to local DB or hardcoded rates if API fails
-            if ($exchange_rate === 1) {
-                $rateRecord = \App\Models\CurrencyRate::where('code', $currency)->first();
-                if ($rateRecord) {
-                    $exchange_rate = $rateRecord->rate;
-                } else {
-                    if ($currency === 'EUR') {
-                        $exchange_rate = 1 / 655.957;
-                    } elseif ($currency === 'USD') {
-                        $exchange_rate = 1 / 600;
-                    }
-                }
+        $productIds = array_column($items, 'product_id');
+        $articles = Article::whereIn('id', $productIds)->get()->keyBy('id');
+
+        // Verify stock for all items before processing
+        foreach ($items as $item) {
+            $article = $articles->get($item['product_id']);
+            if (!$article) {
+                return response()->json(['error' => "Produit introuvable : {$item['product_id']}"], 404);
+            }
+            if ($article->stock !== null && $article->stock < $item['quantity']) {
+                return response()->json([
+                    'error' => "Stock insuffisant pour \"" . $article->nom . "\". Disponible : {$article->stock}, demandé : {$item['quantity']}",
+                    'product_id' => $article->id,
+                    'available_stock' => $article->stock,
+                ], 422);
             }
         }
 
         foreach ($items as $item) {
-            $article = Article::find($item['product_id']);
-            
-            if (!$article) {
-                return response()->json(['error' => "Product not found: {$item['product_id']}"], 404);
-            }
+            $article = $articles->get($item['product_id']);
 
             $item_price_converted = round($article->prix * $exchange_rate, 2);
             $subtotal += $item_price_converted * $item['quantity'];
@@ -95,6 +85,7 @@ class CheckoutController extends Controller
                 'item_price' => $item_price_converted,
                 'item_size' => $item['size'] ?? null,
                 'item_color' => $item['color'] ?? null,
+                'item_name' => $article->nom,
             ];
         }
 
@@ -199,12 +190,12 @@ class CheckoutController extends Controller
                 OrderItem::create(array_merge($oi, ['order_id' => $order->id]));
             }
 
-            $stripeKey = env('STRIPE_SECRET_KEY');
+            $stripeKey = config('services.stripe.secret');
             if (empty($stripeKey) || str_contains($stripeKey, 'placeholder')) {
                 // You can update the order status to paid here
                 $order->status = \App\Enums\OrderStatus::Paid->value;
                 $order->save();
-                return response()->json(['url' => env('FRONTEND_URL', 'http://localhost:3000') . '/success?session_id=local_bypass_' . $order->id]);
+                return response()->json(['url' => config('services.astrani.frontend_url') . '/success?session_id=local_bypass_' . $order->id]);
             }
 
             $sessionData = [
@@ -213,8 +204,8 @@ class CheckoutController extends Controller
                 'line_items' => $lineItems,
                 'mode' => 'payment',
                 'customer_email' => $user->email,
-                'success_url' => env('FRONTEND_URL', 'http://localhost:3000') . '/success?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => env('FRONTEND_URL', 'http://localhost:3000') . '/cart',
+                'success_url' => config('services.astrani.frontend_url') . '/success?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => config('services.astrani.frontend_url') . '/cart',
                 'metadata' => [
                     'order_id' => $order->id,
                 ],
@@ -237,7 +228,7 @@ class CheckoutController extends Controller
     {
         $payload = $request->getContent();
         $sigHeader = $request->header('Stripe-Signature');
-        $endpointSecret = env('STRIPE_WEBHOOK_SECRET');
+        $endpointSecret = config('services.stripe.webhook_secret');
 
         try {
             $event = \Stripe\Webhook::constructEvent(
@@ -271,15 +262,33 @@ class CheckoutController extends Controller
                         }
                     }
 
+                    // Decrement stock for each ordered item
+                    foreach ($order->items as $orderItem) {
+                        $product = Article::find($orderItem->product_id);
+                        if ($product && $product->stock !== null) {
+                            $product->stock = max(0, $product->stock - $orderItem->quantity);
+                            $product->save();
+                        }
+                    }
+
                     $order->save();
                     Log::info("Order {$orderId} marked as paid.");
+
+                    // Task 3.5: Generate permanent PDF Invoice
+                    try {
+                        $order->load(['items', 'statusHistories']);
+                        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('invoices.order', ['order' => $order]);
+                        \Illuminate\Support\Facades\Storage::disk('public')->put("invoices/order_{$order->id}.pdf", $pdf->output());
+                    } catch (\Exception $e) {
+                        Log::error("Failed to generate PDF for order {$order->id}: " . $e->getMessage());
+                    }
 
                     // Send confirmation email to customer
                     \Illuminate\Support\Facades\Mail::to($order->billing_email)
                         ->send(new \App\Mail\OrderConfirmation($order));
                         
                     // Send notification email to admin
-                    $adminEmail = env('ADMIN_EMAIL', 'admin@astrani.com');
+                    $adminEmail = config('services.astrani.admin_email');
                     \Illuminate\Support\Facades\Mail::to($adminEmail)
                         ->send(new \App\Mail\AdminNewOrder($order));
                 }

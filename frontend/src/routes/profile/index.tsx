@@ -4,6 +4,8 @@ import { useAuthStore } from '@/store/auth'
 import { Loader2 } from 'lucide-react'
 import 'react-phone-number-input/style.css'
 import PhoneInput, { isPossiblePhoneNumber } from 'react-phone-number-input'
+import { API_URL } from '../../lib/api';
+
 
 export const Route = createFileRoute('/profile/')({
   component: ProfileInfo,
@@ -43,7 +45,6 @@ function ProfileInfo() {
     }
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api"
       const token = useAuthStore.getState().token
 
       const res = await fetch(`${API_URL}/user/profile`, {

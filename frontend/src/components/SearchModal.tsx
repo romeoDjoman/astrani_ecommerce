@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Search, X, Loader2 } from 'lucide-react';
+import { useState, useEffect, useMemo } from 'react';
+import { Search, X, Loader2, SlidersHorizontal } from 'lucide-react';
 import { useNavigate } from '@tanstack/react-router';
+import { API_URL } from '../lib/api';
 
 export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
   const [query, setQuery] = useState('');
@@ -8,15 +9,28 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
+  const [showFilters, setShowFilters] = useState(false);
+  const [minPrice, setMinPrice] = useState<string>("");
+  const [maxPrice, setMaxPrice] = useState<string>("");
+  const [selectedSize, setSelectedSize] = useState<string>("");
+  const [selectedColor, setSelectedColor] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
+
   useEffect(() => {
     if (!isOpen) {
       setQuery('');
       setResults([]);
+      setShowFilters(false);
+      setMinPrice("");
+      setMaxPrice("");
+      setSelectedSize("");
+      setSelectedColor("");
+      setSelectedCategory("");
     }
   }, [isOpen]);
 
   useEffect(() => {
-    if (query.trim().length < 2) {
+    if (query.trim().length < 2 && !showFilters) {
       setResults([]);
       return;
     }
@@ -24,26 +38,87 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
-        const res = await fetch(`${API_URL}/products?q=${encodeURIComponent(query)}`);
-        const data = await res.json();
-        setResults(data);
+        let url = `${API_URL}/products`;
+        if (query.trim().length >= 2) {
+          url += `?q=${encodeURIComponent(query)}`;
+        }
+        const res = await fetch(url);
+        let data = await res.json();
+        // Fallback for wrapped data
+        if (!Array.isArray(data) && data.data) {
+           data = data.data;
+        }
+        
+        // Ensure data is array
+        if (Array.isArray(data)) {
+            setResults(data);
+        } else {
+            setResults([]);
+        }
       } catch (err) {
         console.error(err);
+        setResults([]);
       } finally {
         setLoading(false);
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, showFilters]);
+
+  const filteredResults = useMemo(() => {
+    return results.filter((p) => {
+      if (minPrice && Number(p.price) < Number(minPrice)) return false;
+      if (maxPrice && Number(p.price) > Number(maxPrice)) return false;
+      if (selectedSize && p.tailles) {
+        const t = typeof p.tailles === "string" ? p.tailles.split(",").map((s:string)=>s.trim()) : p.tailles;
+        if (!t.includes(selectedSize)) return false;
+      }
+      if (selectedColor && p.couleurs) {
+        const c = typeof p.couleurs === "string" ? p.couleurs.split(",").map((s:string)=>s.trim()) : p.couleurs;
+        if (!c.includes(selectedColor)) return false;
+      }
+      if (selectedCategory) {
+        const cat = (p.parent_category || p.category || p.sub_category || "").toLowerCase();
+        if (cat !== selectedCategory.toLowerCase()) return false;
+      }
+      return true;
+    });
+  }, [results, minPrice, maxPrice, selectedSize, selectedColor, selectedCategory]);
+
+  const allSizes = useMemo(() => {
+    const sizes = new Set<string>();
+    results.forEach(p => {
+      const t = typeof p.tailles === "string" ? p.tailles.split(",").map((s:string)=>s.trim()) : (p.tailles || []);
+      t.forEach((s:string) => sizes.add(s));
+    });
+    return Array.from(sizes).sort((a, b) => a.localeCompare(b));
+  }, [results]);
+
+  const allColors = useMemo(() => {
+    const colors = new Set<string>();
+    results.forEach(p => {
+      const c = typeof p.couleurs === "string" ? p.couleurs.split(",").map((s:string)=>s.trim()) : (p.couleurs || []);
+      c.forEach((s:string) => colors.add(s));
+    });
+    return Array.from(colors).sort();
+  }, [results]);
+
+  const allCategories = useMemo(() => {
+    const cats = new Set<string>();
+    results.forEach(p => {
+      if (p.parent_category) cats.add(p.parent_category);
+    });
+    return Array.from(cats);
+  }, [results]);
+
 
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col bg-background/95 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="flex items-center justify-between px-6 py-6 border-b border-border/40">
-        <div className="flex items-center w-full max-w-3xl mx-auto gap-4">
+      <div className="flex flex-col px-6 py-6 border-b border-border/40">
+        <div className="flex items-center w-full max-w-4xl mx-auto gap-4 mb-4">
           <Search className="text-muted-foreground w-6 h-6" />
           <input
             type="text"
@@ -54,24 +129,89 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
             onChange={(e) => setQuery(e.target.value)}
           />
           {loading && <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />}
-          <button onClick={onClose} className="p-2 hover:bg-muted rounded-full transition-colors ml-auto">
+          <button 
+            onClick={() => setShowFilters(!showFilters)}
+            className={`p-2 rounded-full transition-colors flex items-center gap-2 text-xs uppercase tracking-widest ${showFilters ? 'bg-foreground text-background' : 'hover:bg-muted text-foreground'}`}
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+            <span className="hidden md:inline">Filtres</span>
+          </button>
+          <button onClick={onClose} className="p-2 hover:bg-muted rounded-full transition-colors ml-2">
             <X className="w-6 h-6 text-foreground" />
           </button>
         </div>
+
+        {showFilters && (
+          <div className="max-w-4xl mx-auto w-full grid grid-cols-2 md:grid-cols-5 gap-4 pt-4 border-t border-border/40">
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Catégorie</label>
+              <select 
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+              >
+                <option value="">Toutes</option>
+                {allCategories.map(c => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Prix Min</label>
+              <input 
+                type="number" 
+                placeholder="0"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Prix Max</label>
+              <input 
+                type="number" 
+                placeholder="1000000"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+              />
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Pointure</label>
+              <select 
+                value={selectedSize}
+                onChange={(e) => setSelectedSize(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+              >
+                <option value="">Toutes</option>
+                {allSizes.map(s => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Couleur</label>
+              <select 
+                value={selectedColor}
+                onChange={(e) => setSelectedColor(e.target.value)}
+                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+              >
+                <option value="">Toutes</option>
+                {allColors.map(c => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="flex-1 overflow-y-auto py-8 px-6">
-        <div className="max-w-3xl mx-auto">
-          {query.trim().length >= 2 && !loading && results.length === 0 && (
+        <div className="max-w-4xl mx-auto">
+          {((query.trim().length >= 2) || showFilters) && !loading && filteredResults.length === 0 && (
             <div className="text-center py-20">
-              <p className="text-xl text-muted-foreground">Aucun résultat trouvé pour "{query}"</p>
-              <p className="mt-2 text-sm text-muted-foreground">Essayez d'autres mots-clés ou naviguez dans nos collections.</p>
+              <p className="text-xl text-muted-foreground">Aucun résultat trouvé.</p>
+              <p className="mt-2 text-sm text-muted-foreground">Essayez d'autres mots-clés ou modifiez vos filtres.</p>
             </div>
           )}
 
-          {results.length > 0 && (
+          {filteredResults.length > 0 && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {results.map((product) => (
+              {filteredResults.map((product) => (
                 <div 
                   key={product.id} 
                   className="group cursor-pointer"
@@ -82,13 +222,13 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
                 >
                   <div className="aspect-[3/4] overflow-hidden bg-muted mb-4 rounded-md">
                     <img
-                      src={product.mainImage}
+                      src={product.mainImage || product.packshot_url}
                       alt={product.name}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                   <h3 className="text-sm font-medium uppercase tracking-widest truncate">{product.name}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">{product.price.toLocaleString('fr-FR')} FCFA</p>
+                  <p className="text-sm text-muted-foreground mt-1">{Number(product.price).toLocaleString('fr-FR')} FCFA</p>
                 </div>
               ))}
             </div>

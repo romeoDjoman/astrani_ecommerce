@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Translatable\HasTranslations;
 
 class Article extends Model
 {
-    use HasTranslations;
+    use HasTranslations, SoftDeletes;
 
     public $translatable = ['nom', 'description', 'perks_data'];
 
@@ -22,7 +23,6 @@ class Article extends Model
         'prix_solde',
         'stock',
         'poids',
-        'categorie_nom',
         'categorie_id',
         'sous_categorie_id',
         'tailles',
@@ -53,5 +53,15 @@ class Article extends Model
     public function sousCategorie()
     {
         return $this->belongsTo(SousCategorie::class, 'sous_categorie_id');
+    }
+
+    public function favoritedBy()
+    {
+        return $this->hasMany(Favorite::class, 'article_id');
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class, 'article_id');
     }
 }

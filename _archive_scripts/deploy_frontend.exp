@@ -1,0 +1,10 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn rsync -avz -e "ssh -o StrictHostKeyChecking=no" frontend/dist/ astranig@91.204.209.25:/home/astranig/astrani_frontend/
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  eof
+}

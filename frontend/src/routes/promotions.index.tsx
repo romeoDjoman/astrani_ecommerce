@@ -19,10 +19,10 @@ interface Promotion {
   is_active: boolean;
 }
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
-
 import { FlashPromo } from '@/components/FlashPromo';
 import { useConfigStore } from '@/store/config';
+import { API_URL } from '../lib/api';
+
 
 const getLocalizedText = (text: any, lang: string) => {
   if (!text) return '';

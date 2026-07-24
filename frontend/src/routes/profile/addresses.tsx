@@ -2,6 +2,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { Loader2 } from 'lucide-react'
+import { API_URL } from '../../lib/api';
+
 
 export const Route = createFileRoute('/profile/addresses')({
   component: ProfileAddresses,
@@ -38,7 +40,6 @@ function ProfileAddresses() {
     setSuccess('')
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api"
       const token = useAuthStore.getState().token
 
       const res = await fetch(`${API_URL}/user/addresses`, {

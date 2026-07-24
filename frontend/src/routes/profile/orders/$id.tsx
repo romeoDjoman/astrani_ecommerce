@@ -2,6 +2,8 @@ import { createFileRoute, Link, useParams } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { Loader2, ArrowLeft, Package, CheckCircle, Clock, Truck } from 'lucide-react'
+import { API_URL } from '../../../lib/api';
+
 
 export const Route = createFileRoute('/profile/orders/$id')({
   component: OrderDetails,
@@ -23,7 +25,6 @@ function OrderDetails() {
   useEffect(() => {
     const fetchOrder = async () => {
       try {
-        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api"
         const token = useAuthStore.getState().token
 
         const res = await fetch(`${API_URL}/orders/${id}`, {
@@ -82,7 +83,6 @@ function OrderDetails() {
         
         <button 
           onClick={async () => {
-            const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
             const token = useAuthStore.getState().token;
             try {
               const res = await fetch(`${API_URL}/orders/${order.id}/invoice`, {
@@ -172,7 +172,6 @@ function OrderDetails() {
               {order.items.map((item: any) => {
                 const article = item.article || {};
                 const picture = article.pictures?.[0]?.filename;
-                const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
                 const imageUrl = picture 
                   ? (picture.startsWith('http') ? picture : `${API_URL.replace('/api', '')}/storage/${picture}`)
                   : 'https://via.placeholder.com/80x100?text=Image';

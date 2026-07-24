@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn sftp astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "sftp>" {
+    send "put backend/app/Filament/Resources/PageResource.php /home/astranig/astrani_backend/app/Filament/Resources/PageResource.php\r"
+    expect "sftp>"
+    send "put backend/app/Filament/Resources/PromotionResource.php /home/astranig/astrani_backend/app/Filament/Resources/PromotionResource.php\r"
+    expect "sftp>"
+    send "exit\r"
+  }
+}

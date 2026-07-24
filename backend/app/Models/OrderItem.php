@@ -8,7 +8,9 @@ class OrderItem extends Model
 {
     public $timestamps = false;
     protected $table = 'order_items';
-    protected $guarded = [];
+    protected $fillable = [
+        'order_id', 'product_id', 'item_name', 'quantity', 'item_price', 'item_size', 'item_color',
+    ];
 
     public function order()
     {

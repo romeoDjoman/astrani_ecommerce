@@ -4,12 +4,13 @@ import { useQuery } from '@tanstack/react-query';
 import { FadeIn } from '@/components/FadeIn';
 import heroImgDefault from '@/assets/craft.jpg';
 import { ArrowDown } from 'lucide-react';
+import { sanitizeHtml } from '@/lib/sanitize';
+import { API_URL } from '../lib/api';
+
 
 export const Route = createFileRoute('/la-marque')({
   component: LaMarque,
 });
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
 const fetchBrandSettings = async () => {
   const res = await fetch(`${API_URL}/settings/brand`);
@@ -71,7 +72,7 @@ function LaMarque() {
             <FadeIn direction="up" delay={0.4}>
               <h1 
                 className="font-serif text-5xl md:text-7xl lg:text-[6rem] text-white leading-[1.1] tracking-tight"
-                dangerouslySetInnerHTML={{ __html: heroBlock.title }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(heroBlock.title) }}
               />
             </FadeIn>
           </div>
@@ -114,14 +115,14 @@ function LaMarque() {
                       
                       <h2 
                         className="font-serif text-4xl md:text-5xl lg:text-6xl mb-10 leading-[1.15] text-foreground"
-                        dangerouslySetInnerHTML={{ __html: title }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(title) }}
                       />
                       
                       <div 
                         className="prose prose-sm md:prose-base prose-p:text-foreground/70 prose-p:leading-[1.8] prose-p:font-light 
                                    [&>p:first-child]:first-letter:text-6xl [&>p:first-child]:first-letter:font-serif [&>p:first-child]:first-letter:float-left 
                                    [&>p:first-child]:first-letter:pr-4 [&>p:first-child]:first-letter:pt-2 [&>p:first-child]:first-letter:text-foreground"
-                        dangerouslySetInnerHTML={{ __html: content }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
                       />
                       
                       {quote && (

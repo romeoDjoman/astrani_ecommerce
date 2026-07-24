@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PageBuilder } from './PageBuilder';
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
+import { API_URL } from '../lib/api';
 
 export function DynamicPage({ slug }: { slug: string }) {
   const [page, setPage] = useState<{title: string, content: any[]} | null>(null);

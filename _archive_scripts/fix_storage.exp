@@ -1,0 +1,26 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn ssh astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "astranig@" {
+    send "mkdir -p /home/astranig/astrani_backend/storage/framework/cache/data\r"
+    expect "astranig@"
+    send "mkdir -p /home/astranig/astrani_backend/storage/framework/sessions\r"
+    expect "astranig@"
+    send "mkdir -p /home/astranig/astrani_backend/storage/framework/views\r"
+    expect "astranig@"
+    send "mkdir -p /home/astranig/astrani_backend/storage/logs\r"
+    expect "astranig@"
+    send "chmod -R 775 /home/astranig/astrani_backend/storage\r"
+    expect "astranig@"
+    send "php artisan cache:clear\r"
+    expect "astranig@"
+    send "php artisan view:clear\r"
+    expect "astranig@"
+    send "exit\r"
+  }
+}

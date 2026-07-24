@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn ssh astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "astranig@" {
+    send "uapi LangPHP php_set_vhost_versions version=alt-php84 vhost=api.group-astrani.com\r"
+    expect "astranig@"
+    send "exit\r"
+  }
+}

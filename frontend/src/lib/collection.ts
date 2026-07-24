@@ -11,6 +11,7 @@ export interface Product {
   tagline?: string;
   story?: string;
   tailles?: string[];
+  stock?: number | null;
   couleurs?: string[];
   category?: string; // fallback / backward compatibility
   parent_category?: string | null;
@@ -49,6 +50,7 @@ function formatProduct(p: any): Product {
     parent_category: p.parent_category || null,
     sub_category: p.sub_category || null,
     pictures: p.pictures || [],
+    stock: p.stock ?? null,
     perks_data: p.perks_data || [],
   };
 }

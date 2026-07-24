@@ -2,6 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState, useEffect } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { Loader2, ArrowRight } from 'lucide-react'
+import { API_URL } from '../../../lib/api';
+
 
 export const Route = createFileRoute('/profile/orders/')({
   component: ProfileOrders,
@@ -22,7 +24,6 @@ function ProfileOrders() {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api"
         const token = useAuthStore.getState().token
 
         const res = await fetch(`${API_URL}/orders`, {
@@ -83,7 +84,6 @@ function ProfileOrders() {
                   {order.items?.map((item: any) => {
                     const article = item.article || {};
                     const picture = article.pictures?.[0]?.filename;
-                    const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
                     const imageUrl = picture 
                       ? (picture.startsWith('http') ? picture : `${API_URL.replace('/api', '')}/storage/${picture}`)
                       : 'https://via.placeholder.com/80x100?text=Image';

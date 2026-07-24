@@ -2,13 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { FadeIn } from "@/components/FadeIn";
+import { sanitizeHtml } from "@/lib/sanitize";
+import { API_URL } from '../lib/api';
+
 
 export const Route = createFileRoute("/partenaires")({
   component: Partenaires,
 });
 
 const fetchPartnerSettings = async () => {
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
   const response = await fetch(`${API_URL}/settings/partners`);
   if (!response.ok) {
     throw new Error('Network response was not ok');
@@ -56,7 +58,7 @@ function Partenaires() {
                          prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-8
                          prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-8
                          prose-blockquote:border-l-accent prose-blockquote:italic prose-blockquote:pl-6 prose-blockquote:font-serif prose-blockquote:text-2xl"
-              dangerouslySetInnerHTML={{ __html: settings.page_content }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(settings.page_content) }}
             />
           </FadeIn>
         )}

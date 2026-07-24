@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { SiteNav } from '@/components/site-nav'
+import { API_URL } from '../lib/api';
+
 
 export const Route = createFileRoute('/forgot-password')({
   component: ForgotPassword,
@@ -19,7 +21,6 @@ function ForgotPassword() {
     setError('')
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
       const res = await fetch(`${API_URL}/forgot-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },

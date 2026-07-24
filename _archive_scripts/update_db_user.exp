@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn ssh astranig@91.204.209.25
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  "astranig@" {
+    send "sed -i 's/DB_USERNAME=astranig_admin/DB_USERNAME=astranig_dev/g' /home/astranig/astrani_backend/.env\r"
+    expect "astranig@"
+    send "exit\r"
+  }
+}

@@ -1,0 +1,10 @@
+#!/usr/bin/expect -f
+set timeout -1
+spawn rsync -avz --progress -e "ssh -p 22" ./backend/vendor/ astranig@91.204.209.25:/home/astranig/astrani_backend/vendor/
+expect {
+  "password:" {
+    send "1phk7CYm95\r"
+    exp_continue
+  }
+  eof
+}

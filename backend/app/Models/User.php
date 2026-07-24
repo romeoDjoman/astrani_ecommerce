@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Filament\Models\Contracts\HasName;
@@ -15,16 +16,22 @@ use Filament\Panel;
 
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'firstname', 'lastname', 'email', 'password', 'phone', 'address', 'city', 'country', 'postal_code', 'profile_picture', 'addresses'])]
+#[Fillable(['name', 'firstname', 'lastname', 'email', 'password', 'phone', 'address', 'city', 'country', 'postal_code', 'profile_picture', 'addresses', 'is_admin'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements HasName, MustVerifyEmail, FilamentUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
+
+    protected $fillable = [
+        'name', 'firstname', 'lastname', 'email', 'password', 'phone', 
+        'address', 'city', 'country', 'postal_code', 'profile_picture', 
+        'addresses', 'is_admin'
+    ];
 
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        return (bool) $this->is_admin;
     }
 
     const UPDATED_AT = null;
@@ -40,11 +47,27 @@ class User extends Authenticatable implements HasName, MustVerifyEmail, Filament
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'addresses' => 'array',
+            'is_admin' => 'boolean',
         ];
     }
 
     public function getFilamentName(): string
     {
         return trim("{$this->firstname} {$this->lastname}") ?: $this->email;
+    }
+
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function orderReturns()
+    {
+        return $this->hasMany(OrderReturn::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
     }
 }
