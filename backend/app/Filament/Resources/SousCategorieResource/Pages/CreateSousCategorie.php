@@ -8,5 +8,14 @@ use Filament\Resources\Pages\CreateRecord;
 
 class CreateSousCategorie extends CreateRecord
 {
+    use CreateRecord\Concerns\Translatable;
+
     protected static string $resource = SousCategorieResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            \Filament\Actions\LocaleSwitcher::make(),
+        ];
+    }
 }
