@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class SousCategorie extends Model
 {
+    use HasTranslations;
+
     protected $table = 'sous_categorie';
     public $timestamps = false;
-    protected $fillable = [
-        'sous_categorie', 'categorie_parente', 'description_sc', 'image_sc', 'sort_order_sc',
-    ];
+    protected $guarded = [];
+
+    public $translatable = ['sous_categorie'];
 }

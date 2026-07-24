@@ -35,11 +35,14 @@ const fetchFooterSettings = async () => {
   return response.json();
 };
 
+import { useTranslation } from "react-i18next";
+
 export function Footer() {
   const { toggleCart } = useCartStore();
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+  const { t } = useTranslation();
 
   const { data: settings, isLoading, isError } = useQuery({
     queryKey: ['footerSettings'],
