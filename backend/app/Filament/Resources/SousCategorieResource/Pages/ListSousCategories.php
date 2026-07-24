@@ -8,11 +8,14 @@ use Filament\Resources\Pages\ListRecords;
 
 class ListSousCategories extends ListRecords
 {
+    use ListRecords\Concerns\Translatable;
+
     protected static string $resource = SousCategorieResource::class;
 
     protected function getHeaderActions(): array
     {
         return [
+            \Filament\Actions\LocaleSwitcher::make(),
             Actions\CreateAction::make(),
         ];
     }

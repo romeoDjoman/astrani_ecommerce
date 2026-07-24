@@ -36,11 +36,18 @@ class PageResource extends Resource
                                     ->label('Titre')
                                     ->required()
                                     ->live(onBlur: true)
-                                    ->afterStateUpdated(fn (string $operation, $state, Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
+                                    ->afterStateUpdated(function (string $operation, $state, Forms\Set $set) {
+                                        if ($operation !== 'create') {
+                                            return;
+                                        }
+                                        $set('slug', \Illuminate\Support\Str::slug($state));
+                                    }),
                                 Forms\Components\TextInput::make('slug')
                                     ->label('Slug')
                                     ->required()
-                                    ->unique(ignoreRecord: true),
+                                    ->readOnly()
+                                    ->dehydrated()
+                                    ->unique(Page::class, 'slug', ignoreRecord: true),
                                 Forms\Components\Toggle::make('is_published')
                                     ->label('Publié')
                                     ->default(false),

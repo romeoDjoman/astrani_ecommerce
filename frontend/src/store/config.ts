@@ -15,9 +15,11 @@ interface ConfigState {
   language: Language;
   currency: Currency;
   rates: CurrencyRate[];
+  autoDetected: boolean;
   setLanguage: (lang: Language) => void;
   setCurrency: (cur: Currency) => void;
   setRates: (rates: CurrencyRate[]) => void;
+  setAutoDetected: (val: boolean) => void;
   formatPrice: (priceStr: string | number) => string;
 }
 
@@ -34,9 +36,11 @@ export const useConfigStore = create<ConfigState>()(
       language: getDefaultLanguage(),
       currency: 'FCFA',
       rates: [],
+      autoDetected: false,
       setLanguage: (language) => set({ language }),
-      setCurrency: (currency) => set({ currency }),
+      setCurrency: (currency) => set({ currency, autoDetected: true }),
       setRates: (rates) => set({ rates }),
+      setAutoDetected: (autoDetected) => set({ autoDetected }),
       formatPrice: (priceStr: string | number) => {
         const { currency, rates } = get();
         const numericPrice = typeof priceStr === "string" ? parseFloat(priceStr) : priceStr;

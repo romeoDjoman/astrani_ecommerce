@@ -125,6 +125,7 @@ import { apiFetch } from "@/lib/api";
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const setRates = useConfigStore(state => state.setRates);
+  const { autoDetected, setCurrency, setAutoDetected } = useConfigStore();
 
   useEffect(() => {
     // Fetch global config on app load
@@ -136,7 +137,35 @@ function RootComponent() {
          }
       })
       .catch(console.error);
-  }, []);
+
+    // Auto-detect currency based on location if not already detected
+    if (!autoDetected) {
+      fetch('https://get.geojs.io/v1/ip/country.json')
+        .then(res => res.json())
+        .then(data => {
+          if (data && data.country) {
+            const country = data.country.toUpperCase();
+            // European countries using Euro
+            const euroCountries = ['FR', 'DE', 'IT', 'ES', 'PT', 'BE', 'NL', 'AT', 'IE', 'FI', 'GR', 'CY', 'MT', 'LU', 'SI', 'SK', 'EE', 'LV', 'LT'];
+            // North America
+            const usdCountries = ['US', 'CA', 'GB'];
+
+            if (euroCountries.includes(country)) {
+              setCurrency('EUR');
+            } else if (usdCountries.includes(country)) {
+              setCurrency('USD');
+            } else {
+              // Default to FCFA for Africa and others
+              setCurrency('FCFA');
+            }
+            setAutoDetected(true);
+          }
+        })
+        .catch(err => {
+          console.error('Failed to detect location for currency', err);
+        });
+    }
+  }, [autoDetected, setCurrency, setAutoDetected, setRates]);
 
   return (
     <QueryClientProvider client={queryClient}>

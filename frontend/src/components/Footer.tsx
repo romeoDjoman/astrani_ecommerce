@@ -35,11 +35,14 @@ const fetchFooterSettings = async () => {
   return response.json();
 };
 
+import { useTranslation } from "react-i18next";
+
 export function Footer() {
   const { toggleCart } = useCartStore();
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+  const { t } = useTranslation();
 
   const { data: settings, isLoading, isError } = useQuery({
     queryKey: ['footerSettings'],
@@ -92,9 +95,9 @@ export function Footer() {
   ];
 
   const defaultSocials = [
-    { platform: "Instagram", url: "https://instagram.com/astranishoes" },
-    { platform: "Facebook", url: "https://facebook.com/astranishoes" },
-    { platform: "Linkedin", url: "https://linkedin.com/company/astranigroup" },
+    { platform: "Instagram", url: "https://www.instagram.com/astranishoes?igsh=MTFlczdpZ2hoeTdzZA==" },
+    { platform: "Facebook", url: "https://www.facebook.com/share/1GQ6yhrtCD/?mibextid=wwXIfr" },
+    { platform: "Linkedin", url: "https://www.linkedin.com/company/astranigroup/" },
   ];
 
   const defaultBottomLinks = [

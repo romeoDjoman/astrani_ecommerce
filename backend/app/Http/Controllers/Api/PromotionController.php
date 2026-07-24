@@ -10,13 +10,21 @@ class PromotionController extends Controller
 {
     public function index(): JsonResponse
     {
-        $promotions = Promotion::orderBy('start_date', 'desc')->get();
+        $promotions = Promotion::orderBy('start_date', 'desc')->get()->map(function ($promo) {
+            $data = $promo->toArray();
+            $data['title'] = $promo->title;
+            $data['description'] = $promo->description;
+            return $data;
+        });
         return response()->json($promotions);
     }
 
     public function show($slug): JsonResponse
     {
         $promotion = Promotion::where('slug', $slug)->firstOrFail();
-        return response()->json($promotion);
+        $data = $promotion->toArray();
+        $data['title'] = $promotion->title;
+        $data['description'] = $promotion->description;
+        return response()->json($data);
     }
 }

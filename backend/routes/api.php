@@ -75,3 +75,28 @@ Route::get('/config', function () {
         'currency_rates' => \App\Models\CurrencyRate::all()
     ]);
 });
+
+Route::get('/fix-pages', function () {
+    $pages = \App\Models\Page::all();
+    foreach ($pages as $page) {
+        $content = $page->getTranslation('content', 'fr', false);
+        if (is_string($content) && !empty($content)) {
+            $newContent = [
+                [
+                    'type' => 'text_media_split',
+                    'data' => [
+                        'content' => $content,
+                        'image_position' => 'left'
+                    ]
+                ]
+            ];
+            $page->setTranslation('content', 'fr', $newContent);
+            $page->is_published = true;
+            $page->save();
+        } elseif (is_array($content)) {
+            $page->is_published = true;
+            $page->save();
+        }
+    }
+    return 'Done';
+});

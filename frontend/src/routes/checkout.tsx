@@ -147,17 +147,17 @@ function Checkout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F8F6] text-[#2A221C] flex flex-col font-sans">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       <SiteNav />
       <main className="flex-grow pt-32 pb-24 px-6 md:px-10 max-w-7xl mx-auto w-full">
         <FadeIn direction="up">
           <div className="mb-12 text-center md:text-left">
-            <h1 className="text-4xl md:text-5xl font-serif tracking-wide text-[#2A221C]">Finaliser la commande</h1>
-            <p className="text-sm mt-4 text-gray-500 uppercase tracking-widest">Informations de livraison et de facturation</p>
+            <h1 className="text-4xl md:text-5xl font-serif tracking-wide text-foreground">Finaliser la commande</h1>
+            <p className="text-sm mt-4 text-muted-foreground uppercase tracking-widest">Informations de livraison et de facturation</p>
           </div>
           
           {error && (
-            <div className="bg-red-50 text-red-700 p-4 mb-8 text-sm text-center border border-red-200">
+            <div className="bg-red-50 text-red-500 p-4 mb-8 text-sm text-center border border-red-200">
               {error}
             </div>
           )}
@@ -167,34 +167,34 @@ function Checkout() {
             <div className="lg:col-span-7">
               <form id="checkout-form" onSubmit={handleSubmit} className="flex flex-col gap-10">
                 {/* Facturation */}
-                <div className="bg-white p-8 md:p-10 shadow-sm border border-[#E5E5E5]">
-                  <h2 className="text-xs uppercase tracking-[0.2em] font-medium text-[#2A221C] mb-8 pb-4 border-b border-[#E5E5E5]">
+                <div className="bg-secondary/30 p-8 md:p-10 shadow-sm border border-border">
+                  <h2 className="text-xs uppercase tracking-[0.3em] font-medium text-foreground mb-8 pb-4 border-b border-border">
                     Adresse de facturation
                   </h2>
                   <div className="grid grid-cols-1 gap-8">
                     <div className="flex flex-col gap-2">
-                      <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Adresse postale</label>
+                      <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Adresse postale</label>
                       <input
                         type="text" required
-                        className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full"
+                        className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
                         value={billingAddress} onChange={(e) => setBillingAddress(e.target.value)}
                       />
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="flex flex-col gap-2">
-                        <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Code postal</label>
+                        <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Code postal</label>
                         <input
                           type="text" required
-                          className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full"
+                          className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
                           value={billingPostalCode} onChange={(e) => setBillingPostalCode(e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-2">
-                        <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Ville</label>
+                        <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Ville</label>
                         <input
                           type="text" required
-                          className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full"
+                          className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
                           value={billingCity} onChange={(e) => setBillingCity(e.target.value)}
                         />
                       </div>
@@ -202,18 +202,18 @@ function Checkout() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       <div className="flex flex-col gap-2">
-                        <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Pays (ex: FR, CI)</label>
+                        <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Pays (ex: FR, CI)</label>
                         <input
                           type="text" required maxLength={2}
-                          className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full uppercase"
+                          className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full uppercase"
                           value={billingCountry} onChange={(e) => setBillingCountry(e.target.value.toUpperCase())}
                         />
                       </div>
                       <div className="flex flex-col gap-2">
-                        <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Téléphone</label>
+                        <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Téléphone</label>
                         <input
                           type="tel" required
-                          className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full"
+                          className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
                           value={billingPhone} onChange={(e) => setBillingPhone(e.target.value)}
                         />
                       </div>
@@ -222,20 +222,20 @@ function Checkout() {
                 </div>
 
                 {/* Livraison */}
-                <div className="bg-white p-8 md:p-10 shadow-sm border border-[#E5E5E5]">
-                  <div className="flex items-center gap-4 mb-8 pb-4 border-b border-[#E5E5E5]">
-                    <h2 className="text-xs uppercase tracking-[0.2em] font-medium text-[#2A221C]">
+                <div className="bg-secondary/30 p-8 md:p-10 shadow-sm border border-border">
+                  <div className="flex items-center gap-4 mb-8 pb-4 border-b border-border">
+                    <h2 className="text-xs uppercase tracking-[0.2em] font-medium text-foreground">
                       Adresse de livraison
                     </h2>
                     <div className="ml-auto flex items-center gap-3">
                       <input 
                         type="checkbox" 
                         id="sameAsBilling" 
-                        className="w-4 h-4 accent-[#2A221C]"
+                        className="w-4 h-4 accent-foreground"
                         checked={sameAsBilling} 
                         onChange={(e) => setSameAsBilling(e.target.checked)} 
                       />
-                      <label htmlFor="sameAsBilling" className="text-[10px] uppercase tracking-[0.1em] text-gray-500 cursor-pointer">
+                      <label htmlFor="sameAsBilling" className="text-[10px] uppercase tracking-[0.1em] text-muted-foreground cursor-pointer">
                         Identique à la facturation
                       </label>
                     </div>
@@ -245,38 +245,38 @@ function Checkout() {
                     <FadeIn>
                       <div className="grid grid-cols-1 gap-8">
                         <div className="flex flex-col gap-2">
-                          <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Adresse postale</label>
+                          <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Adresse postale</label>
                           <input
                             type="text" required={!sameAsBilling}
-                            className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full"
+                            className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
                             value={shippingAddress} onChange={(e) => setShippingAddress(e.target.value)}
                           />
                         </div>
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                           <div className="flex flex-col gap-2">
-                            <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Code postal</label>
+                            <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Code postal</label>
                             <input
                               type="text" required={!sameAsBilling}
-                              className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full"
+                              className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
                               value={shippingPostalCode} onChange={(e) => setShippingPostalCode(e.target.value)}
                             />
                           </div>
                           <div className="flex flex-col gap-2">
-                            <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Ville</label>
+                            <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Ville</label>
                             <input
                               type="text" required={!sameAsBilling}
-                              className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full"
+                              className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full"
                               value={shippingCity} onChange={(e) => setShippingCity(e.target.value)}
                             />
                           </div>
                         </div>
 
                         <div className="flex flex-col gap-2">
-                          <label className="text-[10px] uppercase tracking-[0.2em] text-gray-500">Pays (ex: FR, CI)</label>
+                          <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Pays (ex: FR, CI)</label>
                           <input
                             type="text" required={!sameAsBilling} maxLength={2}
-                            className="border-b border-gray-300 bg-transparent py-3 text-sm focus:outline-none focus:border-[#2A221C] transition-colors w-full uppercase"
+                            className="border-b border-border bg-transparent py-2 text-sm focus:outline-none focus:border-foreground transition-colors w-full uppercase"
                             value={shippingCountry} onChange={(e) => setShippingCountry(e.target.value.toUpperCase())}
                           />
                         </div>
@@ -290,7 +290,7 @@ function Checkout() {
 
             {/* Récapitulatif */}
             <div className="lg:col-span-5">
-              <div className="bg-[#2A221C] text-white p-8 md:p-10 sticky top-32">
+              <div className="bg-primary text-primary-foreground p-8 md:p-10 sticky top-32">
                 <h2 className="text-xs uppercase tracking-[0.2em] font-medium mb-8 pb-4 border-b border-white/20">
                   {t('cart.title', 'Votre Sélection')}
                 </h2>
@@ -329,7 +329,7 @@ function Checkout() {
                         type="button"
                         onClick={handleApplyPromo}
                         disabled={isApplyingPromo || !promoCode}
-                        className="bg-white text-[#2A221C] px-4 text-xs font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors disabled:opacity-50"
+                        className="bg-background text-foreground px-4 text-xs font-bold uppercase tracking-widest hover:bg-accent transition-colors disabled:opacity-50"
                       >
                         {isApplyingPromo ? "..." : "OK"}
                       </button>
@@ -358,7 +358,7 @@ function Checkout() {
                   type="submit"
                   form="checkout-form"
                   disabled={loading}
-                  className="mt-10 w-full bg-white text-[#2A221C] py-5 text-xs uppercase tracking-[0.25em] font-bold hover:bg-gray-100 transition-colors disabled:opacity-50"
+                  className="mt-10 w-full bg-background text-foreground py-5 text-xs uppercase tracking-[0.25em] font-bold hover:bg-accent transition-colors disabled:opacity-50"
                 >
                   {loading ? "Redirection..." : "Continuer vers le paiement"}
                 </button>

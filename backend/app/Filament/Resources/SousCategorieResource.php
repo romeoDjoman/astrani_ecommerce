@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class SousCategorieResource extends Resource
 {
+    use \Filament\Resources\Concerns\Translatable;
+
     protected static ?string $model = SousCategorie::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';

@@ -43,10 +43,7 @@ function Login() {
       setUser(data.user);
 
       if (search.redirect === "checkout") {
-        navigate({ to: "/" });
-        // The user will open the cart and click checkout again.
-        // Wait, better yet, we can redirect to the page they were on, 
-        // or just to home and let them open cart.
+        navigate({ to: "/checkout" });
       } else {
         navigate({ to: "/" });
       }
