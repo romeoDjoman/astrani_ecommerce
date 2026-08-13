@@ -275,32 +275,62 @@ function ReassuranceBlock({ data }: { data: any }) {
   );
 }
 
-// 8. Partners Logo
+// 8. Partners Logo Block
 function PartnersLogoBlock({ data }: { data: any }) {
   const logos = data.logos || [];
   if (!logos.length) return null;
 
   return (
-    <section className="w-full py-24 md:py-32 px-6 md:px-10 bg-background">
+    <section className="w-full py-24 md:py-32 px-6 md:px-10 bg-[#FAF7F2]">
       <div className="mx-auto max-w-[1400px]">
         <FadeIn>
           <div className="text-center mb-16">
-            {data.title && <h2 className="font-serif text-4xl md:text-5xl mb-6">{data.title}</h2>}
-            {data.cta_label && data.cta_url && (
-              <Link to={data.cta_url} className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">
-                {data.cta_label} →
-              </Link>
+            {data.subtitle && (
+              <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">
+                {data.subtitle}
+              </p>
+            )}
+            {data.title && (
+              <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-normal leading-tight">
+                {data.title}
+              </h2>
             )}
           </div>
         </FadeIn>
         
-        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20">
-          {logos.map((logo: any, i: number) => (
-            <FadeIn key={i} delay={i * 100} direction="up">
-              <img src={logo.logo} alt={logo.name || "Partenaire"} className="h-12 md:h-20 w-auto object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-500" />
-            </FadeIn>
-          ))}
+        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 mb-16">
+          {logos.map((logoItem: any, i: number) => {
+            const logoSrc = logoItem.image || logoItem.logo;
+            return (
+              <FadeIn key={i} delay={i * 100} direction="up">
+                <div className="flex flex-col items-center">
+                  <img 
+                    src={logoSrc} 
+                    alt={logoItem.name || "Partenaire"} 
+                    className="h-12 md:h-20 w-auto object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-500 cursor-pointer" 
+                  />
+                  {logoItem.name && (
+                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground mt-3 opacity-0 hover:opacity-100 transition-opacity">
+                      {logoItem.name}
+                    </span>
+                  )}
+                </div>
+              </FadeIn>
+            );
+          })}
         </div>
+
+        <FadeIn delay={300} direction="up">
+          <div className="text-center">
+            <Link 
+              to={data.cta_url || "/partenaires"} 
+              className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-foreground/80 hover:text-accent border-b border-foreground/30 hover:border-accent pb-1 transition-all duration-300 group"
+            >
+              {data.cta_label || "Découvrir notre réseau"}
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

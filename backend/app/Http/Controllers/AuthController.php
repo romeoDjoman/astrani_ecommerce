@@ -15,11 +15,15 @@ class AuthController extends Controller
 {
     public function register(RegisterRequest $request)
     {
+        $email = strtolower(trim($request->email));
+
+        // If a soft-deleted user exists with this email, force delete it to allow re-registration
+        User::onlyTrashed()->where('email', $email)->forceDelete();
 
         $user = User::create([
             'firstname' => $request->firstname,
             'lastname' => $request->lastname,
-            'email' => $request->email,
+            'email' => $email,
             'password' => Hash::make($request->password),
             'phone' => $request->phone,
             'address' => $request->address,
@@ -30,7 +34,6 @@ class AuthController extends Controller
 
         try {
             event(new \Illuminate\Auth\Events\Registered($user));
-            Mail::to($user->email)->send(new WelcomeEmail($user));
         } catch (\Exception $e) {
             \Illuminate\Support\Facades\Log::error('Error sending emails: ' . $e->getMessage());
         }
@@ -46,8 +49,9 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request)
     {
+        $email = strtolower(trim($request->email));
 
-        $user = User::where('email', $request->email)->first();
+        $user = User::where('email', $email)->first();
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([

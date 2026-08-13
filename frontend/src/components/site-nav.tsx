@@ -137,6 +137,13 @@ export function SiteNav() {
               {t('nav.la_marque')}
             </Link>
             <Link
+              to="/partenaires"
+              className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard transition-colors py-4"
+              activeProps={{ className: "text-mustard font-semibold" }}
+            >
+              {t('nav.partenaires', 'PARTENAIRES')}
+            </Link>
+            <Link
               to="/contact"
               className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard transition-colors py-4"
               activeProps={{ className: "text-mustard font-semibold" }}
@@ -288,6 +295,14 @@ export function SiteNav() {
             activeProps={{ className: "text-mustard" }}
           >
             {t('nav.la_marque')}
+          </Link>
+          <Link
+            to="/partenaires"
+            onClick={() => setMobileMenuOpen(false)}
+            className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard font-semibold"
+            activeProps={{ className: "text-mustard" }}
+          >
+            {t('nav.partenaires', 'PARTENAIRES')}
           </Link>
           <Link
             to="/contact"

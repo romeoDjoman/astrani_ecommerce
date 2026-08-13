@@ -52,7 +52,7 @@ function Register() {
         body: JSON.stringify({ 
           firstname, 
           lastname, 
-          email, 
+          email: email.trim().toLowerCase(), 
           phone,
           address,
           city,

@@ -1,0 +1,46 @@
+<IfModule LiteSpeed>
+    CacheDisable public /
+    RewriteOptions inherit
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Disable cache to ensure IP checking works
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    
+    # 1. FORCER LE HTTPS (La redirection magique)
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 1. AUTORISER VOTRE IP (IPv4) A VOIR LE SITE
+    RewriteCond %{REMOTE_ADDR} !^176\.173\.33\.249$
+    RewriteCond %{REMOTE_ADDR} !^178\.21\.179\.54$
+    RewriteCond %{REMOTE_ADDR} !^85\.170\.113\.155$
+    RewriteCond %{REMOTE_ADDR} !^89\.93\.70\.140$
+    
+    # 2. AUTORISER L'ACCÈS À LA PAGE DE MAINTENANCE
+    RewriteCond %{REQUEST_URI} !^/maintenance\.html$
+    
+    # 3. REDIRIGER TOUS LES AUTRES VERS LA MAINTENANCE
+    RewriteRule ^(.*)$ /maintenance.html [R=302,L]
+
+    # --- Règles normales de l'application (pour vous) ---
+    
+    # Rediriger l'API vers le backend
+    RewriteRule ^api/(.*)$ /api-backend/public/index.php?$1 [L,QSA]
+    RewriteRule ^admin(.*)$ /api-backend/public/index.php?$1 [L,QSA]
+    RewriteRule ^livewire/(.*)$ /api-backend/public/index.php?$1 [L,QSA]
+
+    # Rediriger le reste vers le Frontend React
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.html [QSA,L]
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “alt-php84” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php84 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

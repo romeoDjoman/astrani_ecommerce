@@ -34,9 +34,12 @@ class PageController extends Controller
                     }
                     // Partners Logo
                     if ($block['type'] === 'partners_logo' && isset($block['data']['logos'])) {
-                        foreach ($block['data']['logos'] as &$logo) {
-                            if (isset($logo['logo']) && !filter_var($logo['logo'], FILTER_VALIDATE_URL)) {
-                                $logo['logo'] = url('storage/' . $logo['logo']);
+                        foreach ($block['data']['logos'] as &$logoItem) {
+                            if (isset($logoItem['logo']) && !filter_var($logoItem['logo'], FILTER_VALIDATE_URL)) {
+                                $logoItem['logo'] = url('storage/' . $logoItem['logo']);
+                            }
+                            if (isset($logoItem['image']) && !filter_var($logoItem['image'], FILTER_VALIDATE_URL)) {
+                                $logoItem['image'] = url('storage/' . $logoItem['image']);
                             }
                         }
                     }

@@ -30,6 +30,8 @@ class CheckMaintenanceMode extends BaseMiddleware
         $allowedIps = [
             '85.170.113.155',
             '89.93.70.140',
+            '178.21.179.54', // Romy - accès maintenance
+            '176.191.78.144', // Bypass maintenance - ajouté le 25 juillet
             '127.0.0.1', // Autoriser le développement local IPv4
             '::1',       // Autoriser le développement local IPv6
         ];

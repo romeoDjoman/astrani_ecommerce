@@ -70,4 +70,20 @@ class User extends Authenticatable implements HasName, MustVerifyEmail, Filament
     {
         return $this->hasMany(Review::class);
     }
+
+    public function sendEmailVerificationNotification()
+    {
+        $verifyUrl = \Illuminate\Support\Facades\URL::temporarySignedRoute(
+            'verification.verify',
+            \Carbon\Carbon::now()->addMinutes(\Illuminate\Support\Facades\Config::get('auth.verification.expire', 60)),
+            [
+                'id' => $this->getKey(),
+                'hash' => sha1($this->getEmailForVerification()),
+            ]
+        );
+
+        $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000') . '/verify-email?token=' . urlencode($verifyUrl);
+
+        \Illuminate\Support\Facades\Mail::to($this)->send(new \App\Mail\WelcomeEmail($this, $frontendUrl));
+    }
 }

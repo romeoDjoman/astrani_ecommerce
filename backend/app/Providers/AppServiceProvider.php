@@ -29,25 +29,5 @@ class AppServiceProvider extends ServiceProvider
             return $frontendUrl . "/reset-password?token={$token}&email={$notifiable->getEmailForPasswordReset()}";
         });
 
-        VerifyEmail::createUrlUsing(function ($notifiable) {
-            $frontendUrl = env('FRONTEND_URL', 'http://localhost:5173');
-            
-            $verifyUrl = URL::temporarySignedRoute(
-                'verification.verify',
-                \Carbon\Carbon::now()->addMinutes(\Illuminate\Support\Facades\Config::get('auth.verification.expire', 60)),
-                [
-                    'id' => $notifiable->getKey(),
-                    'hash' => sha1($notifiable->getEmailForVerification()),
-                ]
-            );
-
-            return $frontendUrl . '/verify-email?token=' . urlencode($verifyUrl);
-        });
-
-        VerifyEmail::toMailUsing(function ($notifiable, $url) {
-            return (new \Illuminate\Notifications\Messages\MailMessage)
-                ->subject('Vérifiez votre adresse e-mail - Astrani')
-                ->view('emails.verify', ['url' => $url, 'user' => $notifiable]);
-        });
     }
 }

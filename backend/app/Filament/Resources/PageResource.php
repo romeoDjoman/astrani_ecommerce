@@ -205,12 +205,13 @@ class PageResource extends Resource
                                             ->icon('heroicon-m-user-group')
                                             ->schema([
                                                 Forms\Components\TextInput::make('title')->label('Titre')->default('Nos Partenaires'),
+                                                Forms\Components\TextInput::make('subtitle')->label('Sous-titre'),
                                                 Forms\Components\TextInput::make('cta_label')->label('Texte du lien'),
                                                 Forms\Components\TextInput::make('cta_url')->label('Lien'),
                                                 Forms\Components\Repeater::make('logos')
                                                     ->label('Logos')
                                                     ->schema([
-                                                        Forms\Components\FileUpload::make('logo')->label('Logo')->image()->required(),
+                                                        Forms\Components\FileUpload::make('image')->label('Logo')->directory('partners')->image()->required(),
                                                         Forms\Components\TextInput::make('name')->label('Nom du partenaire'),
                                                     ])
                                                     ->collapsible(),

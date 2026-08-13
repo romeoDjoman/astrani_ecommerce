@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             FooterSettingSeeder::class,
             BrandSettingSeeder::class,
             PageSeeder::class,
+            PartnerPageSeeder::class,
             ContactSettingSeeder::class,
         ]);
     }

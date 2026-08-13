@@ -432,42 +432,75 @@ const fetchPartnerSettings = async () => {
 };
 
 function PartnersSection() {
-  const { data: settings, isLoading } = useQuery({
+  const defaultPartnersList = [
+    {
+      name: "African Business Club",
+      logo: "https://via.placeholder.com/300x120?text=African+Business+Club"
+    }
+  ];
+
+  const { data: settings } = useQuery({
     queryKey: ["partnerSettings"],
     queryFn: fetchPartnerSettings,
   });
 
-  if (isLoading || !settings || !settings.partners_list || settings.partners_list.length === 0) {
-    return null;
-  }
+  const partnersList = (settings?.partners_list && settings.partners_list.length > 0)
+    ? settings.partners_list
+    : defaultPartnersList;
+
+  const title = settings?.homepage_title || "Nos Partenaires";
 
   return (
-    <section className="w-full py-32 md:py-40 px-6 md:px-10 bg-background border-t border-border/40">
+    <section className="w-full py-24 md:py-32 px-6 md:px-10 bg-[#FAF7F2] border-t border-border/40">
       <div className="mx-auto max-w-[1400px]">
         <FadeIn>
-          <div className="text-center mb-20">
-            <h2 className="font-serif text-4xl md:text-6xl mb-6">
-              {settings.homepage_title || "Nos Partenaires"}
+          <div className="text-center mb-16">
+            <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">
+              Réseau & Collaborations
+            </p>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-normal leading-tight">
+              {title}
             </h2>
-            <Link to="/partenaires" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">
-              Découvrir nos collaborations →
-            </Link>
           </div>
         </FadeIn>
         
-        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24">
-          {settings.partners_list.map((partner: any, i: number) => (
-            <FadeIn key={i} delay={i * 100} direction="up">
-              <Link to="/partenaires" className="block group">
-                <img 
-                  src={`${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${partner.logo}`} 
-                  alt={partner.name} 
-                  className="h-16 md:h-24 w-auto object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
-                />
-              </Link>
-            </FadeIn>
-          ))}
+        <div className="flex flex-wrap justify-center items-center gap-12 md:gap-24 mb-16">
+          {partnersList.map((partner: any, i: number) => {
+            const rawLogo = partner.logo || partner.image;
+            const fullSrc = rawLogo?.startsWith('http') 
+              ? rawLogo 
+              : `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${rawLogo}`;
+
+            return (
+              <FadeIn key={i} delay={i * 100} direction="up">
+                <Link to="/partenaires" className="block group flex flex-col items-center">
+                  <img 
+                    src={fullSrc} 
+                    alt={partner.name || "Partenaire"} 
+                    className="h-12 md:h-20 w-auto object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-500 cursor-pointer" 
+                  />
+                  {partner.name && (
+                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                      {partner.name}
+                    </span>
+                  )}
+                </Link>
+              </FadeIn>
+            );
+          })}
         </div>
+
+        <FadeIn delay={300} direction="up">
+          <div className="text-center">
+            <Link 
+              to="/partenaires" 
+              className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-foreground/80 hover:text-accent border-b border-foreground/30 hover:border-accent pb-1 transition-all duration-300 group"
+            >
+              Découvrir notre réseau
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

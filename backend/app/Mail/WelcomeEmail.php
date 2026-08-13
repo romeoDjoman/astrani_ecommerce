@@ -15,13 +15,15 @@ class WelcomeEmail extends Mailable
     use Queueable, SerializesModels;
 
     public $user;
+    public $verificationUrl;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(\App\Models\User $user)
+    public function __construct(\App\Models\User $user, string $verificationUrl = null)
     {
         $this->user = $user;
+        $this->verificationUrl = $verificationUrl;
     }
 
     /**
