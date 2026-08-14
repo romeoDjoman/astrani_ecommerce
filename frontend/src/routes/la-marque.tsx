@@ -143,7 +143,7 @@ function LaMarque() {
                   {/* IMAGE BLOCK */}
                   <div className={`lg:col-span-6 relative ${isRight ? 'lg:order-3' : 'lg:order-1'}`}>
                     <FadeIn direction={isRight ? "left" : "right"}>
-                      <div className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden group fade-borders">
+                      <div className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden group">
                         <div className="absolute inset-0 bg-secondary/20 transition-opacity duration-500 group-hover:opacity-0 z-10"></div>
                         <img 
                           src={image_url ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${image_url}` : heroImgDefault} 

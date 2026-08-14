@@ -681,10 +681,6 @@
   color: var(--muted-foreground);
 }
 
-.fade-borders {
-  -webkit-mask-image: radial-gradient(ellipse at center, black 70%, transparent 100%);
-  mask-image: radial-gradient(ellipse at center, black 70%, transparent 100%);
-}
 
 
 

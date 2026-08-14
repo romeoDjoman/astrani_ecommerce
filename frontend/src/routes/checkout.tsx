@@ -388,7 +388,7 @@ function Checkout() {
                 <div className="flex flex-col gap-6 mb-8 overflow-y-auto max-h-[35vh] pr-1 custom-scrollbar">
                   {items.map((item) => (
                     <div key={item.id} className="flex gap-4 group">
-                      <div className="w-16 h-20 bg-white/5 overflow-hidden flex-shrink-0 relative fade-borders">
+                      <div className="w-16 h-20 bg-white/5 overflow-hidden flex-shrink-0 relative">
                         {item.image && (
                           <img
                             src={item.image}

@@ -251,7 +251,7 @@ function CollectionPage() {
                   params={{ slug: product.slug }}
                   className="block h-full"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-white mb-6 fade-borders">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-white mb-6">
                     <img 
                       src={product.packshot_url} 
                       alt={product.name} 
