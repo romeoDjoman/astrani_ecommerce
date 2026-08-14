@@ -220,7 +220,7 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
                     onClose();
                   }}
                 >
-                  <div className="aspect-[3/4] overflow-hidden bg-muted mb-4 rounded-md">
+                  <div className="aspect-[3/4] overflow-hidden bg-muted mb-4 rounded-md fade-borders">
                     <img
                       src={product.mainImage || product.packshot_url}
                       alt={product.name}

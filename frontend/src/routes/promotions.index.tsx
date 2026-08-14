@@ -63,7 +63,7 @@ function PromotionsIndex() {
             {promotions.map((promo) => (
               <div key={promo.id} className={`group relative bg-secondary/30 overflow-hidden ${!promo.is_active ? 'opacity-60' : ''}`}>
                 {promo.image_url ? (
-                  <div className="aspect-[4/3] overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden fade-borders">
                     <img 
                       src={`${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${promo.image_url}`} 
                       alt={promo.title}

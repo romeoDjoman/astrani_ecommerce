@@ -263,7 +263,7 @@ function Collection() {
             {products.slice(0, 4).map((p, i) => (
               <FadeIn key={p.id} delay={i * 150} className={i % 2 === 1 ? "md:mt-24" : ""}>
                 <Link to="/collection/$slug" params={{ slug: p.slug }} className="group block">
-                  <div className="relative overflow-hidden bg-secondary aspect-[4/5] mb-6">
+                  <div className="relative overflow-hidden bg-secondary aspect-[4/5] mb-6 fade-borders">
                     {p.mainImage ? (
                       <img src={p.mainImage} alt={p.name} width={1000} height={1200} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                     ) : (

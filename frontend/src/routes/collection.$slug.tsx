@@ -310,7 +310,7 @@ function ProductPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {others.map((o) => (
                 <Link key={o.slug} to="/collection/$slug" params={{ slug: o.slug }} className="group">
-                  <div className="aspect-[4/5] bg-secondary overflow-hidden mb-4">
+                  <div className="aspect-[4/5] bg-secondary overflow-hidden mb-4 fade-borders">
                     {o.packshot_url ? (
                       <img src={o.packshot_url} alt={o.name} className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
                     ) : (
