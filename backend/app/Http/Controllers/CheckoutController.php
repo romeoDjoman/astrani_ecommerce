@@ -3,14 +3,18 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Stripe\Stripe;
-use Stripe\Checkout\Session as StripeSession;
 use App\Models\Article;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\PromoCode;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Carbon;
+use CinetPay\CinetPay;
+use CinetPay\Country;
+use CinetPay\Currency;
+use CinetPay\Language;
+use CinetPay\Request\CreatePaymentRequest;
 
 class CheckoutController extends Controller
 {
@@ -22,11 +26,8 @@ class CheckoutController extends Controller
             return response()->json(['error' => 'Cart is empty'], 400);
         }
 
-        // Set Stripe API key
-        Stripe::setApiKey(config('services.stripe.secret'));
-
         $lineItems = [];
-        $orderItemsMetadata = []; // We will pass this to Stripe metadata
+        $orderItemsMetadata = [];
 
         $subtotal = 0;
 
@@ -63,22 +64,6 @@ class CheckoutController extends Controller
             $item_price_converted = round($article->prix * $exchange_rate, 2);
             $subtotal += $item_price_converted * $item['quantity'];
 
-            $stripeCurrency = strtolower($currency === 'FCFA' ? 'xof' : $currency);
-            $isZeroDecimal = in_array($stripeCurrency, ['xof', 'xaf', 'jpy', 'gnf', 'rwf', 'vuv', 'xpf', 'bif', 'djf', 'kmf', 'krw', 'mga', 'pyg', 'ugx', 'vnd', 'clp']);
-            $unitAmount = $isZeroDecimal ? (int)round($item_price_converted) : (int)round($item_price_converted * 100);
-
-            $lineItems[] = [
-                'price_data' => [
-                    'currency' => $stripeCurrency,
-                    'product_data' => [
-                        'name' => $article->nom,
-                        'description' => "Taille: " . ($item['size'] ?? 'N/A') . " - Couleur: " . ($item['color'] ?? 'N/A'),
-                    ],
-                    'unit_amount' => $unitAmount,
-                ],
-                'quantity' => $item['quantity'],
-            ];
-
             $orderItemsMetadata[] = [
                 'product_id' => $article->id,
                 'quantity' => $item['quantity'],
@@ -90,14 +75,8 @@ class CheckoutController extends Controller
         }
 
         try {
-            // Encode metadata so we can read it in the webhook
-            $metadataPayload = json_encode($orderItemsMetadata);
-            // Stripe metadata has a 500 character limit per key. 
-            // Better approach: Create the Order in DB as "pending", and pass order_id in metadata.
-            // Handle Promo Code
             $discountAmount = 0;
             $appliedPromoCode = null;
-            $stripeCouponId = null;
 
             if ($request->filled('promo_code')) {
                 $codeStr = strtoupper(trim($request->promo_code));
@@ -115,25 +94,6 @@ class CheckoutController extends Controller
                         if ($discountAmount > $subtotal) {
                             $discountAmount = $subtotal;
                         }
-
-                        // Create Stripe Coupon dynamically
-                        if ($discountAmount > 0) {
-                            $stripeCurrency = strtolower($currency === 'FCFA' ? 'xof' : $currency);
-                            $isZeroDecimal = in_array($stripeCurrency, ['xof', 'xaf', 'jpy', 'gnf', 'rwf', 'vuv', 'xpf', 'bif', 'djf', 'kmf', 'krw', 'mga', 'pyg', 'ugx', 'vnd', 'clp']);
-                            $couponAmount = $isZeroDecimal ? (int)round($discountAmount) : (int)round($discountAmount * 100);
-                            
-                            try {
-                                $stripeCoupon = \Stripe\Coupon::create([
-                                    'amount_off' => $couponAmount,
-                                    'currency' => $stripeCurrency,
-                                    'duration' => 'once',
-                                    'name' => 'Promo: ' . $appliedPromoCode,
-                                ]);
-                                $stripeCouponId = $stripeCoupon->id;
-                            } catch (\Exception $e) {
-                                Log::error('Stripe Coupon Error: ' . $e->getMessage());
-                            }
-                        }
                     }
                 }
             }
@@ -141,13 +101,12 @@ class CheckoutController extends Controller
             $total = $subtotal - $discountAmount;
             
             $user = $request->user();
-            // Get billing and shipping from request
             $billingData = $request->input('billing_address', []);
             $shippingData = $request->input('shipping_address', []);
-            $billingPhone = $billingData['phone'] ?? ($user->phone ?? '000');
-            $trackingNumber = 'ASTR-' . strtoupper(\Illuminate\Support\Str::random(8));
+            $billingPhone = $billingData['phone'] ?? ($user->phone ?? '0000000000');
+            $trackingNumber = 'ASTR-' . strtoupper(\Illuminate\Support\Str::random(10)); // Used as CinetPay transaction_id
 
-            // Mettre à jour l'adresse de l'utilisateur pour ses prochains achats
+            // Update user addresses
             if ($user && !empty($billingData)) {
                 $user->address = $billingData['line1'] ?? $user->address;
                 $user->city = $billingData['city'] ?? $user->city;
@@ -155,11 +114,10 @@ class CheckoutController extends Controller
                 $user->country = $billingData['country'] ?? $user->country;
                 $user->phone = $billingData['phone'] ?? $user->phone;
                 
-                // On peut stocker l'adresse de livraison dans le champ JSON addresses si besoin
                 if (!empty($shippingData)) {
                     $existingAddresses = is_array($user->addresses) ? $user->addresses : json_decode($user->addresses ?? '[]', true);
                     $existingAddresses['last_shipping'] = $shippingData;
-                    $user->addresses = $existingAddresses; // Will be casted or saved as JSON
+                    $user->addresses = $existingAddresses; 
                 }
                 
                 $user->save();
@@ -174,7 +132,7 @@ class CheckoutController extends Controller
                 'billing_email' => $user->email ?? 'pending@example.com',
                 'billing_phone' => $billingPhone,
                 'shipping_address' => json_encode($shippingData),
-                'payment_method' => 'stripe',
+                'payment_method' => 'cinetpay',
                 'order_subtotal' => $subtotal,
                 'discount_amount' => $discountAmount,
                 'order_total' => $total,
@@ -190,78 +148,114 @@ class CheckoutController extends Controller
                 OrderItem::create(array_merge($oi, ['order_id' => $order->id]));
             }
 
-            $stripeKey = config('services.stripe.secret');
-            if (empty($stripeKey) || str_contains($stripeKey, 'placeholder')) {
-                // You can update the order status to paid here
+            $cinetpayApiKey = config('services.cinetpay.api_key');
+            $cinetpayApiPassword = config('services.cinetpay.api_password');
+            $isSandbox = config('services.cinetpay.sandbox');
+
+            // Bypass for local development if keys are not set
+            if (empty($cinetpayApiKey) || str_contains($cinetpayApiKey, 'YOUR_API_KEY') || empty($cinetpayApiPassword)) {
                 $order->status = \App\Enums\OrderStatus::Paid->value;
                 $order->save();
-                return response()->json(['url' => config('services.astrani.frontend_url') . '/success?session_id=local_bypass_' . $order->id]);
+                return response()->json(['url' => config('services.astrani.frontend_url') . '/success?session_id=' . $order->tracking_number]);
             }
 
-            $sessionData = [
-                // 'payment_method_types' => ['card'], // Removed: Now managed via Stripe Dashboard (Dynamic Payment Methods)
-                // This allows the user to disable "Link" directly from their Stripe Dashboard Settings.
-                'line_items' => $lineItems,
-                'mode' => 'payment',
-                'customer_email' => $user->email,
-                'success_url' => config('services.astrani.frontend_url') . '/success?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => config('services.astrani.frontend_url') . '/cart',
-                'metadata' => [
-                    'order_id' => $order->id,
-                ],
-            ];
+            $isEur = $currency === 'EUR';
+            $cinetpayCurrency = $isEur ? Currency::XOF : ($currency === 'FCFA' ? Currency::XOF : Currency::from($currency));
+            $unitAmount = $isEur ? (int)round($total * 655.957) : (int)round($total);
 
-            if ($stripeCouponId) {
-                $sessionData['discounts'] = [['coupon' => $stripeCouponId]];
-            }
+            // Initialize CinetPay SDK
+            $cinetpay = $isSandbox 
+                ? CinetPay::sandbox(apiKey: $cinetpayApiKey, apiPassword: $cinetpayApiPassword, country: Country::IvoryCoast)
+                : CinetPay::production(apiKey: $cinetpayApiKey, apiPassword: $cinetpayApiPassword, country: Country::IvoryCoast);
 
-            $checkoutSession = StripeSession::create($sessionData);
+            $paymentRequest = new CreatePaymentRequest(
+                currency: $cinetpayCurrency,
+                merchantTransactionId: $trackingNumber,
+                amount: $unitAmount,
+                successUrl: config('services.astrani.frontend_url') . '/success?session_id=' . $trackingNumber,
+                failedUrl: config('services.astrani.frontend_url') . '/cancel?session_id=' . $trackingNumber,
+                notifyUrl: url('/api/webhooks/cinetpay'),
+                language: Language::French,
+                designation: 'Achat sur ASTRANI',
+                clientFirstName: $user->firstname ?? 'Client',
+                clientLastName: $user->lastname ?? 'ASTRANI',
+                clientEmail: $user->email ?? null,
+                clientPhoneNumber: ($billingPhone && str_starts_with($billingPhone, '+225')) ? $billingPhone : null,
+                extra: $isEur ? ['alternative_currency' => 'EUR'] : [],
+            );
 
-            return response()->json(['url' => $checkoutSession->url]);
+            $payment = $cinetpay->payments()->create($paymentRequest);
+
+            return response()->json(['url' => $payment->paymentUrl]);
+
         } catch (\Exception $e) {
-            Log::error('Stripe Session Error: ' . $e->getMessage());
-            return response()->json(['error' => 'Erreur lors de la création de la session Stripe. Vérifiez vos clés API.'], 500);
+            Log::error('Checkout Session Error: ' . $e->getMessage());
+            return response()->json(['error' => 'Erreur lors de la création de la session: ' . $e->getMessage()], 500);
         }
     }
 
     public function webhook(Request $request)
     {
-        $payload = $request->getContent();
-        $sigHeader = $request->header('Stripe-Signature');
-        $endpointSecret = config('services.stripe.webhook_secret');
-
-        try {
-            $event = \Stripe\Webhook::constructEvent(
-                $payload, $sigHeader, $endpointSecret
-            );
-        } catch(\UnexpectedValueException $e) {
-            // Invalid payload
-            return response()->json(['error' => 'Invalid payload'], 400);
-        } catch(\Stripe\Exception\SignatureVerificationException $e) {
-            // Invalid signature
-            return response()->json(['error' => 'Invalid signature'], 400);
+        // CinetPay V3 sends a JSON payload. We extract the transaction ID.
+        $payload = $request->json()->all();
+        $merchantTransactionId = $payload['merchant_transaction_id'] ?? $payload['cpm_trans_id'] ?? null;
+        
+        if (!$merchantTransactionId) {
+            return response()->json(['error' => 'Missing merchant_transaction_id'], 400);
         }
 
-        // Handle the event
-        if ($event->type == 'checkout.session.completed') {
-            $session = $event->data->object;
+        $this->verifyCinetPayTransaction($merchantTransactionId);
 
-            $orderId = $session->metadata->order_id ?? null;
-            if ($orderId) {
-                $order = Order::find($orderId);
-                if ($order) {
+        // Always return success to acknowledge receipt to CinetPay
+        return response()->json(['status' => 'success'], 200);
+    }
+
+    public function verifyPayment(Request $request)
+    {
+        $trackingNumber = $request->input('session_id');
+        if (!$trackingNumber) {
+            return response()->json(['error' => 'Missing session_id'], 400);
+        }
+
+        $order = Order::where('tracking_number', $trackingNumber)->first();
+        if (!$order) {
+            return response()->json(['error' => 'Order not found'], 404);
+        }
+
+        if ($order->status === \App\Enums\OrderStatus::Paid->value) {
+            return response()->json(['status' => 'paid']);
+        }
+
+        $status = $this->verifyCinetPayTransaction($trackingNumber);
+
+        return response()->json(['status' => $status === 'ACCEPTED' ? 'paid' : 'pending']);
+    }
+
+    private function verifyCinetPayTransaction($transactionId)
+    {
+        $cinetpayApiKey = config('services.cinetpay.api_key');
+        $cinetpayApiPassword = config('services.cinetpay.api_password');
+        $isSandbox = config('services.cinetpay.sandbox');
+        
+        if (empty($cinetpayApiKey) || str_contains($cinetpayApiKey, 'YOUR_API_KEY') || empty($cinetpayApiPassword)) {
+            return 'PENDING';
+        }
+
+        try {
+            $cinetpay = $isSandbox 
+                ? CinetPay::sandbox(apiKey: $cinetpayApiKey, apiPassword: $cinetpayApiPassword, country: Country::IvoryCoast)
+                : CinetPay::production(apiKey: $cinetpayApiKey, apiPassword: $cinetpayApiPassword, country: Country::IvoryCoast);
+
+            // Fetch canonical payment status from CinetPay API
+            $payment = $cinetpay->payments()->find($transactionId);
+            $paymentStatus = $payment->status; // enum or string representation
+
+            if ($payment->isSuccessful()) {
+                $order = Order::where('tracking_number', $transactionId)->first();
+                
+                if ($order && $order->status !== \App\Enums\OrderStatus::Paid->value) {
                     $order->status = \App\Enums\OrderStatus::Paid->value;
                     
-                    // Extract customer details from Stripe Session
-                    $customerDetails = $session->customer_details;
-                    if ($customerDetails) {
-                        // Only update if missing, though we already set it earlier.
-                        // We will avoid overwriting shipping_address to keep the custom one safe.
-                        if (!isset($order->billing_name) || $order->billing_name === 'Pending') {
-                            $order->billing_name = $customerDetails->name ?? 'Unknown';
-                        }
-                    }
-
                     // Decrement stock for each ordered item
                     foreach ($order->items as $orderItem) {
                         $product = Article::find($orderItem->product_id);
@@ -272,9 +266,9 @@ class CheckoutController extends Controller
                     }
 
                     $order->save();
-                    Log::info("Order {$orderId} marked as paid.");
+                    Log::info("Order {$transactionId} marked as paid via CinetPay.");
 
-                    // Task 3.5: Generate permanent PDF Invoice
+                    // Generate permanent PDF Invoice
                     try {
                         $order->load(['items', 'statusHistories']);
                         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('invoices.order', ['order' => $order]);
@@ -292,9 +286,15 @@ class CheckoutController extends Controller
                     \Illuminate\Support\Facades\Mail::to($adminEmail)
                         ->send(new \App\Mail\AdminNewOrder($order));
                 }
+                return 'ACCEPTED';
+            } else {
+                Log::warning("Order {$transactionId} received CinetPay status: " . $paymentStatus);
+                return $paymentStatus;
             }
+        } catch (\Exception $e) {
+            Log::error("CinetPay Verify Exception: " . $e->getMessage());
         }
 
-        return response()->json(['status' => 'success'], 200);
+        return 'ERROR';
     }
 }

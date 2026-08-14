@@ -3,7 +3,9 @@
     "collection": "Collection",
     "promotion": "Promotion",
     "la_marque": "La marque",
-    "partenaires": "Partenaires"
+    "partenaires": "Partenaires",
+    "homme": "Homme",
+    "femme": "Femme"
   },
   "footer": {
     "conditions_generales": "Conditions générales",
@@ -11,7 +13,12 @@
     "suivi_commande": "Suivi de commande",
     "contact": "Contact",
     "partenaires": "Partenaires",
-    "tous_droits_reserves": "Tous droits réservés."
+    "tous_droits_reserves": "Tous droits réservés.",
+    "newsletter_placeholder": "Votre adresse e-mail",
+    "subscribe": "S'inscrire →",
+    "subscribe_success": "Inscription réussie !",
+    "subscribe_error": "Erreur lors de l'inscription.",
+    "network_error": "Erreur réseau. Veuillez réessayer."
   },
   "cart": {
     "title": "Panier",
@@ -29,6 +36,83 @@
     "login": "Connexion",
     "register": "Inscription",
     "logout": "Déconnexion",
-    "profile": "Profil"
+    "profile": "Profil",
+    "my_account": "Mon Compte",
+    "my_orders": "Mes Commandes",
+    "profile_of": "Profil de"
+  },
+  "home": {
+    "collection": {
+      "subtitle": "La Collection",
+      "title": "L'artisanat redéfini.",
+      "see_all": "Voir tout",
+      "loading": "Chargement de la collection...",
+      "error": "Erreur lors du chargement de la collection.",
+      "no_image": "Sans image",
+      "view_model": "Voir le modèle"
+    },
+    "craft": {
+      "subtitle": "La Maison",
+      "title": "L'excellence de <br/><em class=\"text-accent\">l'héritage.</em>",
+      "desc": "ASTRANI valorise l'artisanat et le savoir-faire africain, à travers des créations authentiques qui marient l'élégance intemporelle à notre héritage culturel.",
+      "discover": "Découvrir la Marque"
+    },
+    "heritage": {
+      "subtitle": "La Promesse ASTRANI",
+      "quote": "« Nous offrons plus que des produits raffinés : une histoire, une émotion et l’occasion d’incarner l'excellence. »",
+      "author": "— Paul & André, fondateurs"
+    },
+    "hero": {
+      "subtitle": "L'Héritage Astrani",
+      "title": "L'incarnation du <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
+      "desc": "Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain, façonnées pour sublimer votre parcours.",
+      "cta": "Découvrir la collection"
+    },
+    "hero2": {
+      "subtitle": "Savoir-Faire Unique",
+      "title": "L'art de la <br class='hidden md:block'/><em class='text-accent'>Matière</em>.",
+      "desc": "Un cuir rigoureusement sélectionné et travaillé à la main par nos maîtres artisans pour garantir confort et durabilité absolue.",
+      "cta": "Voir l'artisanat"
+    }
+  },
+  "product": {
+    "not_found": "Introuvable",
+    "not_exist": "Ce modèle n'existe pas.",
+    "back_collection": "Retour à la collection →",
+    "select_size_warning": "Veuillez sélectionner une pointure avant d'ajouter au panier.",
+    "home": "Maison",
+    "collection": "Collection",
+    "in_stock": "En stock",
+    "low_stock": "Plus que {{count}} en stock",
+    "out_of_stock": "Rupture de stock",
+    "color": "Couleur",
+    "size": "Pointure",
+    "size_guide": "Guide des tailles →",
+    "add_to_cart_price": "Ajouter au panier — {{price}}",
+    "add_to_cart_no_size": "Ajouter au panier (choisir pointure)",
+    "order_whatsapp": "Commander via WhatsApp",
+    "whatsapp_message": "Bonjour, je souhaite commander le modèle {{name}} (Taille {{size}}) au prix de {{price}}.",
+    "size_unspecified": "non précisée",
+    "other_silhouettes": "Autres silhouettes",
+    "all_collection": "Toute la collection →"
+  },
+  "collection_index": {
+    "explore": "Explorez la collection",
+    "title": "Sélections Exclusives",
+    "all": "Tous",
+    "women": "Femme",
+    "men": "Homme",
+    "filters": "Filtres",
+    "min_price": "Prix Minimum",
+    "max_price": "Prix Maximum",
+    "size": "Pointure",
+    "color": "Couleur",
+    "all_feminine": "Toutes",
+    "clear_filters": "Effacer les filtres",
+    "no_results": "Aucun modèle ne correspond à vos critères.",
+    "reset_filters": "Réinitialiser les filtres",
+    "discover": "Découvrir",
+    "models_count": "{{count}} Modèles",
+    "model_count": "{{count}} Modèle"
   }
 }

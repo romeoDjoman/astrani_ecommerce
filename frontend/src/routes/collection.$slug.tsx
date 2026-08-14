@@ -10,6 +10,7 @@ import { getProductBySlug, getProducts, type Product } from "@/lib/collection";
 import { useQuery } from "@tanstack/react-query";
 import { useConfigStore } from "@/store/config";
 import { useCartStore } from "@/store/cart";
+import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/collection/$slug")({
   loader: async ({ params }) => {
@@ -41,14 +42,15 @@ export const Route = createFileRoute("/collection/$slug")({
 });
 
 function ProductNotFound() {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav />
       <div className="pt-40 px-6 md:px-10 mx-auto max-w-2xl text-center">
-        <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">Introuvable</p>
-        <h1 className="font-serif text-5xl mb-6">Ce modèle n'existe pas.</h1>
+        <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">{t('product.not_found')}</p>
+        <h1 className="font-serif text-5xl mb-6">{t('product.not_exist')}</h1>
         <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent">
-          Retour à la collection →
+          {t('product.back_collection')}
         </Link>
       </div>
     </div>
@@ -56,6 +58,7 @@ function ProductNotFound() {
 }
 
 function ProductPage() {
+  const { t } = useTranslation();
   const { product } = Route.useLoaderData() as { product: Product };
   
   const title = `${product.name} — Mocassin · ASTRANI`;
@@ -90,7 +93,7 @@ function ProductPage() {
   const handleAddToCart = () => {
     if (product.stock === 0) return;
     if (!size) {
-      alert("Veuillez sélectionner une pointure avant d'ajouter au panier.");
+      alert(t('product.select_size_warning'));
       return;
     }
     addItem({
@@ -128,9 +131,9 @@ function ProductPage() {
       <section className="pt-32 pb-24 lg:pb-32 px-6 md:px-10">
         <div className="mx-auto max-w-[1400px]">
           <nav className="mb-10 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-            <Link to="/" className="hover:text-accent">Maison</Link>
+            <Link to="/" className="hover:text-accent">{t('product.home')}</Link>
             <span className="mx-2">/</span>
-            <Link to="/collection" className="hover:text-accent">Collection</Link>
+            <Link to="/collection" className="hover:text-accent">{t('product.collection')}</Link>
             <span className="mx-2">/</span>
             <span className="text-foreground">{product.name}</span>
           </nav>
@@ -179,10 +182,10 @@ function ProductPage() {
                   product.stock > 5 ? 'text-green-700' : product.stock > 0 ? 'text-amber-600' : 'text-red-600'
                 }`}>
                   {product.stock > 5
-                    ? 'En stock'
+                    ? t('product.in_stock')
                     : product.stock > 0
-                      ? `Plus que ${product.stock} en stock`
-                      : 'Rupture de stock'}
+                      ? t('product.low_stock', { count: product.stock })
+                      : t('product.out_of_stock')}
                 </p>
               )}
               <p className="text-base text-muted-foreground leading-relaxed max-w-md whitespace-pre-line">
@@ -197,7 +200,7 @@ function ProductPage() {
               {product.couleurs && product.couleurs.length > 0 && (
                 <div className="mt-12">
                   <div className="flex items-baseline justify-between mb-5">
-                    <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Couleur</p>
+                    <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">{t('product.color')}</p>
                     {selectedColor && <p className="text-sm font-serif italic">{selectedColor}</p>}
                   </div>
                   <div className="flex flex-wrap gap-3">
@@ -223,12 +226,12 @@ function ProductPage() {
               {product.tailles && product.tailles.length > 0 && (
                 <div className="mt-12">
                   <div className="flex items-baseline justify-between mb-5">
-                    <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Pointure</p>
+                    <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">{t('product.size')}</p>
                     <button 
                       onClick={(e) => { e.preventDefault(); setShowSizeGuide(true); }}
                       className="text-[11px] uppercase tracking-[0.25em] text-accent hover:underline"
                     >
-                      Guide des tailles →
+                      {t('product.size_guide')}
                     </button>
                   </div>
                   <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
@@ -261,21 +264,21 @@ function ProductPage() {
                   }`}
                 >
                   {product.stock === 0
-                    ? 'Rupture de stock'
+                    ? t('product.out_of_stock')
                     : size
-                      ? `Ajouter au panier — ${formatPrice(product.price)}`
-                      : 'Ajouter au panier (choisir pointure)'}
+                      ? t('product.add_to_cart_price', { price: formatPrice(product.price) })
+                      : t('product.add_to_cart_no_size')}
                 </button>
                 <a
                   href={`https://wa.me/22500000000?text=${encodeURIComponent(
-                    `Bonjour, je souhaite commander le modèle ${product.name} (Taille ${size || "non précisée"}) au prix de ${formatPrice(product.price)}.`
+                    t('product.whatsapp_message', { name: product.name, size: size || t('product.size_unspecified'), price: formatPrice(product.price) })
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-4 border border-gray-400 text-gray-800 text-xs uppercase tracking-[0.3em] flex items-center justify-center gap-3 hover:bg-gray-50 transition-colors"
                 >
                   <MessageCircle size={16} strokeWidth={1} />
-                  Commander via WhatsApp
+                  {t('product.order_whatsapp')}
                 </a>
               </div>
 
@@ -304,8 +307,8 @@ function ProductPage() {
         <section className="border-t border-border py-24 px-6 md:px-10">
           <div className="mx-auto max-w-[1400px]">
             <div className="flex items-end justify-between mb-12">
-              <h2 className="font-serif text-3xl md:text-5xl">Autres silhouettes</h2>
-              <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent">Toute la collection →</Link>
+              <h2 className="font-serif text-3xl md:text-5xl">{t('product.other_silhouettes')}</h2>
+              <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent">{t('product.all_collection')}</Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {others.map((o) => (

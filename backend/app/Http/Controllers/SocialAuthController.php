@@ -38,7 +38,7 @@ class SocialAuthController extends Controller
                 $user = User::create([
                     'firstname' => $firstname,
                     'lastname' => $lastname,
-                    'email' => $googleUser->email,
+                    'email' => $googleUser->email ?? $googleUser->id . '@google.com',
                     'google_id' => $googleUser->id,
                     'password' => null, // Password can be null for social login
                     // 'profile_picture' => $googleUser->avatar

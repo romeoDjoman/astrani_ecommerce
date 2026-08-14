@@ -3,15 +3,22 @@
     "collection": "Collection",
     "promotion": "Sale",
     "la_marque": "The Brand",
-    "partenaires": "Partners"
+    "partenaires": "Partners",
+    "homme": "Men",
+    "femme": "Women"
   },
   "footer": {
-    "conditions_generales": "Terms & Conditions",
+    "conditions_generales": "Terms and Conditions",
     "politique_confidentialite": "Privacy Policy",
     "suivi_commande": "Order Tracking",
     "contact": "Contact",
     "partenaires": "Partners",
-    "tous_droits_reserves": "All rights reserved."
+    "tous_droits_reserves": "All rights reserved.",
+    "newsletter_placeholder": "Your email address",
+    "subscribe": "Subscribe →",
+    "subscribe_success": "Successfully subscribed!",
+    "subscribe_error": "Error during subscription.",
+    "network_error": "Network error. Please try again."
   },
   "cart": {
     "title": "Cart",
@@ -26,9 +33,86 @@
     "search": "Search",
     "language": "Language",
     "currency": "Currency",
-    "login": "Login",
-    "register": "Register",
-    "logout": "Logout",
-    "profile": "Profile"
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "profile": "Profile",
+    "my_account": "My Account",
+    "my_orders": "My Orders",
+    "profile_of": "Profile of"
+  },
+  "home": {
+    "collection": {
+      "subtitle": "The Collection",
+      "title": "Craftsmanship redefined.",
+      "see_all": "View all",
+      "loading": "Loading collection...",
+      "error": "Error loading collection.",
+      "no_image": "No image",
+      "view_model": "View model"
+    },
+    "craft": {
+      "subtitle": "The House",
+      "title": "The excellence of <br/><em class=\"text-accent\">heritage.</em>",
+      "desc": "ASTRANI values African craftsmanship and know-how, through authentic creations that blend timeless elegance with our cultural heritage.",
+      "discover": "Discover the Brand"
+    },
+    "heritage": {
+      "subtitle": "The ASTRANI Promise",
+      "quote": "« We offer more than refined products: a history, an emotion, and the opportunity to embody excellence. »",
+      "author": "— Paul & André, founders"
+    },
+    "hero": {
+      "subtitle": "The Astrani Heritage",
+      "title": "The embodiment of <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
+      "desc": "Authentic creations that blend timeless elegance with African cultural heritage, crafted to sublimate your journey.",
+      "cta": "Discover the collection"
+    },
+    "hero2": {
+      "subtitle": "Unique Know-How",
+      "title": "The art of <br class='hidden md:block'/><em class='text-accent'>Material</em>.",
+      "desc": "Leather rigorously selected and handcrafted by our master artisans to ensure absolute comfort and durability.",
+      "cta": "See craftsmanship"
+    }
+  },
+  "product": {
+    "not_found": "Not Found",
+    "not_exist": "This model does not exist.",
+    "back_collection": "Back to collection →",
+    "select_size_warning": "Please select a size before adding to cart.",
+    "home": "Home",
+    "collection": "Collection",
+    "in_stock": "In stock",
+    "low_stock": "Only {{count}} left in stock",
+    "out_of_stock": "Out of stock",
+    "color": "Color",
+    "size": "Size",
+    "size_guide": "Size guide →",
+    "add_to_cart_price": "Add to cart — {{price}}",
+    "add_to_cart_no_size": "Add to cart (choose size)",
+    "order_whatsapp": "Order via WhatsApp",
+    "whatsapp_message": "Hello, I would like to order the model {{name}} (Size {{size}}) at the price of {{price}}.",
+    "size_unspecified": "unspecified",
+    "other_silhouettes": "Other silhouettes",
+    "all_collection": "All collection →"
+  },
+  "collection_index": {
+    "explore": "Explore the collection",
+    "title": "Exclusive Selections",
+    "all": "All",
+    "women": "Women",
+    "men": "Men",
+    "filters": "Filters",
+    "min_price": "Minimum Price",
+    "max_price": "Maximum Price",
+    "size": "Size",
+    "color": "Color",
+    "all_feminine": "All",
+    "clear_filters": "Clear filters",
+    "no_results": "No models match your criteria.",
+    "reset_filters": "Reset filters",
+    "discover": "Discover",
+    "models_count": "{{count}} Models",
+    "model_count": "{{count}} Model"
   }
 }

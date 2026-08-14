@@ -56,6 +56,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/articles/{articleId}/reviews', [\App\Http\Controllers\ReviewController::class, 'store']);
 
     Route::post('/checkout', [CheckoutController::class, 'createSession']);
+    Route::post('/checkout/verify', [CheckoutController::class, 'verifyPayment']);
 });
 
 Route::get('/products', [ProductController::class, 'index']);
@@ -86,7 +87,7 @@ Route::get('/settings/contact', [ContactSettingsController::class, 'index']);
 Route::get('/settings/home-collection', [App\Http\Controllers\Api\HomeCollectionSettingController::class, 'index']);
 Route::get('/settings/partners', [App\Http\Controllers\Api\PartnerSettingController::class, 'index']);
 Route::get('/settings/brand', [\App\Http\Controllers\Api\BrandSettingsController::class, 'index']);
-Route::post('/webhooks/stripe', [CheckoutController::class, 'webhook']);
+Route::post('/webhooks/cinetpay', [CheckoutController::class, 'webhook']);
 
 Route::get('/config', function () {
     return response()->json([

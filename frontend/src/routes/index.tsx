@@ -10,6 +10,7 @@ import craftImg from "@/assets/craft.jpg";
 import { Truck, ShieldCheck, Headphones, Star, Heart, CheckCircle, Package, RefreshCcw, ChevronLeft, ChevronRight } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
 import { FlashPromo } from "@/components/FlashPromo";
+import { useTranslation } from "react-i18next";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -46,23 +47,25 @@ const fetchHeroSettings = async () => {
 };
 
 function Hero() {
+  const { t } = useTranslation();
+  
   const defaultSlides = [
     {
       type: "image",
       media_url: heroImg,
-      subtitle: "L'Héritage Astrani",
-      title: "L'incarnation du <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
-      description: "Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain, façonnées pour sublimer votre parcours.",
-      cta_label: "Découvrir la collection",
+      subtitle: t('home.hero.subtitle'),
+      title: t('home.hero.title'),
+      description: t('home.hero.desc'),
+      cta_label: t('home.hero.cta'),
       cta_url: "/collection"
     },
     {
       type: "image",
       media_url: heroImg2,
-      subtitle: "Savoir-Faire Unique",
-      title: "L'art de la <br class='hidden md:block'/><em class='text-accent'>Matière</em>.",
-      description: "Un cuir rigoureusement sélectionné et travaillé à la main par nos maîtres artisans pour garantir confort et durabilité absolue.",
-      cta_label: "Voir l'artisanat",
+      subtitle: t('home.hero2.subtitle'),
+      title: t('home.hero2.title'),
+      description: t('home.hero2.desc'),
+      cta_label: t('home.hero2.cta'),
       cta_url: "/savoir-faire"
     }
   ];
@@ -231,6 +234,7 @@ const fetchHomeCollection = async () => {
 };
 
 function Collection() {
+  const { t } = useTranslation();
   const { data, isLoading, isError } = useQuery({
     queryKey: ["homeCollection"],
     queryFn: fetchHomeCollection,
@@ -246,16 +250,16 @@ function Collection() {
         <FadeIn>
           <div className="flex items-end justify-between mb-20 flex-wrap gap-6">
             <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">La Collection</p>
-              <h2 className="font-serif text-5xl md:text-7xl max-w-3xl leading-[1]">L'artisanat redéfini.</h2>
+              <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">{t('home.collection.subtitle')}</p>
+              <h2 className="font-serif text-5xl md:text-7xl max-w-3xl leading-[1]">{t('home.collection.title')}</h2>
             </div>
             <p className="max-w-md text-foreground/70">{setting.description}</p>
-            <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">Voir tout →</Link>
+            <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">{t('home.collection.see_all')} →</Link>
           </div>
         </FadeIn>
 
-        {isLoading && <p>Chargement de la collection...</p>}
-        {isError && <p>Erreur lors du chargement de la collection.</p>}
+        {isLoading && <p>{t('home.collection.loading')}</p>}
+        {isError && <p>{t('home.collection.error')}</p>}
 
         {products && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20">
@@ -266,7 +270,7 @@ function Collection() {
                     {p.mainImage ? (
                       <img src={p.mainImage} alt={p.name} width={1000} height={1200} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                     ) : (
-                      <div className="h-full w-full bg-muted flex items-center justify-center">Sans image</div>
+                      <div className="h-full w-full bg-muted flex items-center justify-center">{t('home.collection.no_image')}</div>
                     )}
                     <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-background/80 backdrop-blur px-3 py-1.5">Nº 0{i+1}</span>
                   </div>
@@ -280,7 +284,7 @@ function Collection() {
                     <div className="mt-6 flex items-center justify-between border-t border-border/40 pt-4">
                       <p className="font-serif text-2xl">{formatPrice(p.price)}</p>
                       <span className="px-5 py-2.5 text-[10px] uppercase tracking-[0.2em] bg-[#D4AF37] text-white hover:bg-[#b5952f] transition-colors">
-                        Voir le modèle
+                        {t('home.collection.view_model')}
                       </span>
                     </div>
                   </div>
@@ -295,20 +299,17 @@ function Collection() {
 }
 
 function Craft() {
+  const { t } = useTranslation();
   return (
     <section id="savoir-faire" className="w-full py-32 md:py-40 px-6 md:px-10">
       <div className="mx-auto max-w-[1400px] grid md:grid-cols-2 gap-16 md:gap-24 items-center">
         
         <FadeIn direction="up" delay={200} className="order-2 md:order-1 flex flex-col justify-center">
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">La Maison</p>
-          <h2 className="font-serif text-5xl md:text-6xl leading-[1.05] mb-8">
-            L'excellence de <br/>
-            <em className="text-accent">l'héritage.</em>
-          </h2>
+          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">{t('home.craft.subtitle')}</p>
+          <h2 className="font-serif text-5xl md:text-6xl leading-[1.05] mb-8" dangerouslySetInnerHTML={{ __html: t('home.craft.title') }} />
           
           <p className="text-base leading-relaxed text-foreground/80 mb-10 max-w-lg">
-            ASTRANI valorise l'artisanat et le savoir-faire africain, à travers des créations 
-            authentiques qui marient l'élégance intemporelle à notre héritage culturel.
+            {t('home.craft.desc')}
           </p>
           
           <div>
@@ -316,7 +317,7 @@ function Craft() {
               to="/la-marque" 
               className="inline-flex items-center gap-4 border-b border-foreground/40 pb-2 text-xs uppercase tracking-[0.25em] hover:text-accent hover:border-accent transition-colors group"
             >
-              Découvrir la Marque
+              {t('home.craft.discover')}
               <span className="transition-transform group-hover:translate-x-2">→</span>
             </Link>
           </div>
@@ -339,16 +340,16 @@ function Craft() {
 }
 
 function Heritage() {
+  const { t } = useTranslation();
   return (
     <section id="heritage" className="w-full py-32 md:py-40 px-6 md:px-10 bg-bone">
       <div className="mx-auto max-w-4xl text-center">
         <FadeIn>
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-8">La Promesse ASTRANI</p>
+          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-8">{t('home.heritage.subtitle')}</p>
           <blockquote className="font-serif text-3xl md:text-5xl leading-[1.15] italic">
-            « Nous offrons plus que des produits raffinés : une histoire, une émotion 
-            et l’occasion d’incarner l'excellence. »
+            {t('home.heritage.quote')}
           </blockquote>
-          <p className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">— Paul & André, fondateurs</p>
+          <p className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">{t('home.heritage.author')}</p>
         </FadeIn>
       </div>
     </section>

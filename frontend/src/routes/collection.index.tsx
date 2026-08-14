@@ -5,6 +5,7 @@ import { useConfigStore } from "@/store/config";
 import { getProducts, type Product } from "@/lib/collection";
 import { FadeIn } from "@/components/FadeIn";
 import { SlidersHorizontal, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 type CollectionSearch = {
   category?: string;
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/collection/")({
 });
 
 function CollectionPage() {
+  const { t } = useTranslation();
   const { category: navCategory } = Route.useSearch();
   
   const title = `ASTRANI | Collection ${navCategory ? navCategory : ''}`;
@@ -114,24 +116,24 @@ function CollectionPage() {
       </Helmet>
       <section className="px-6 text-center max-w-4xl mx-auto mb-10">
         <FadeIn direction="up">
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">Explorez la collection</p>
+          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">{t('collection_index.explore')}</p>
           <h1 className="font-serif text-4xl md:text-6xl uppercase tracking-widest mb-12 text-[#2A221C]">
-            Sélections Exclusives
+            {t('collection_index.title')}
           </h1>
           
           <div className="flex flex-col items-center gap-8">
             <div className="flex bg-white/50 p-1 rounded-full border border-gray-200">
-              {["Tous", "Femme", "Homme"].map((gender) => (
+              {[{ key: "Tous", label: t('collection_index.all') }, { key: "Femme", label: t('collection_index.women') }, { key: "Homme", label: t('collection_index.men') }].map((gender) => (
                 <button
-                  key={gender}
-                  onClick={() => setActiveGender(gender)}
+                  key={gender.key}
+                  onClick={() => setActiveGender(gender.key)}
                   className={`px-8 py-2.5 rounded-full text-xs uppercase tracking-[0.2em] transition-all duration-300 ${
-                    activeGender === gender 
+                    activeGender === gender.key 
                       ? "bg-[#2A221C] text-white shadow-md" 
                       : "text-gray-500 hover:text-gray-900"
                   }`}
                 >
-                  {gender}
+                  {gender.label}
                 </button>
               ))}
             </div>
@@ -160,13 +162,13 @@ function CollectionPage() {
       {/* FILTERS TOGGLE */}
       <section className="px-6 max-w-[1400px] mx-auto mb-10">
         <div className="flex justify-between items-center border-b border-border pb-4">
-          <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{filteredProducts.length} Modèles</span>
+          <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{filteredProducts.length === 1 ? t('collection_index.model_count', { count: filteredProducts.length }) : t('collection_index.models_count', { count: filteredProducts.length })}</span>
           <button 
             onClick={() => setShowFilters(!showFilters)}
             className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] hover:text-accent transition-colors"
           >
             <SlidersHorizontal size={16} />
-            Filtres
+            {t('collection_index.filters')}
           </button>
         </div>
 
@@ -174,7 +176,7 @@ function CollectionPage() {
         {showFilters && (
           <FadeIn className="py-8 grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-border bg-white/30 p-6 mt-4">
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">Prix Minimum</label>
+              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">{t('collection_index.min_price')}</label>
               <input 
                 type="number" 
                 placeholder="0"
@@ -184,7 +186,7 @@ function CollectionPage() {
               />
             </div>
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">Prix Maximum</label>
+              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">{t('collection_index.max_price')}</label>
               <input 
                 type="number" 
                 placeholder="1000000"
@@ -194,24 +196,24 @@ function CollectionPage() {
               />
             </div>
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">Pointure</label>
+              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">{t('collection_index.size')}</label>
               <select 
                 value={selectedSize}
                 onChange={(e) => setSelectedSize(e.target.value)}
                 className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors appearance-none cursor-pointer"
               >
-                <option value="">Toutes</option>
+                <option value="">{t('collection_index.all_feminine')}</option>
                 {allSizes.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">Couleur</label>
+              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">{t('collection_index.color')}</label>
               <select 
                 value={selectedColor}
                 onChange={(e) => setSelectedColor(e.target.value)}
                 className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors appearance-none cursor-pointer"
               >
-                <option value="">Toutes</option>
+                <option value="">{t('collection_index.all_feminine')}</option>
                 {allColors.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
@@ -222,7 +224,7 @@ function CollectionPage() {
                   className="text-[11px] uppercase tracking-[0.2em] flex items-center gap-2 hover:text-accent"
                 >
                   <X size={14} />
-                  Effacer les filtres
+                  {t('collection_index.clear_filters')}
                 </button>
               )}
             </div>
@@ -234,12 +236,12 @@ function CollectionPage() {
       <section className="w-full px-6 md:px-10 max-w-[1400px] mx-auto">
         {filteredProducts.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-sm text-gray-500 uppercase tracking-widest">Aucun modèle ne correspond à vos critères.</p>
+            <p className="text-sm text-gray-500 uppercase tracking-widest">{t('collection_index.no_results')}</p>
             <button 
               onClick={resetFilters}
               className="mt-6 border-b border-black pb-1 text-xs uppercase tracking-widest"
             >
-              Réinitialiser les filtres
+              {t('collection_index.reset_filters')}
             </button>
           </div>
         ) : (
@@ -266,7 +268,7 @@ function CollectionPage() {
                     )}
                     <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 flex items-center justify-center">
                       <span className="bg-white/90 backdrop-blur-sm text-black px-6 py-3 text-[10px] uppercase tracking-[0.2em] transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
-                        Découvrir
+                        {t('collection_index.discover')}
                       </span>
                     </div>
                   </div>

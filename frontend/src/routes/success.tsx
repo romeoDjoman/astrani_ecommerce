@@ -2,6 +2,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteNav } from '@/components/site-nav'
 import { useEffect } from 'react'
 import { useCartStore } from '@/store/cart'
+import { useAuthStore } from '@/store/auth'
+import { API_URL } from '@/lib/api'
 
 export const Route = createFileRoute('/success')({
   component: SuccessPage,
@@ -9,12 +11,28 @@ export const Route = createFileRoute('/success')({
 
 function SuccessPage() {
   const clearCart = useCartStore(state => state.clearCart)
+  const token = useAuthStore(state => state.token)
+  const search: any = Route.useSearch()
+  const sessionId = search.session_id
 
   useEffect(() => {
     document.title = "Astrani | Paiement Réussi";
     // Clear the cart on successful checkout
     clearCart()
-  }, [clearCart])
+    
+    if (sessionId && token) {
+      // Force status verification in case webhooks are delayed or unreachable (local dev)
+      fetch(`${API_URL}/checkout/verify`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ session_id: sessionId })
+      }).catch(console.error);
+    }
+  }, [clearCart, sessionId, token])
 
   return (
     <div className="min-h-screen bg-background text-foreground">

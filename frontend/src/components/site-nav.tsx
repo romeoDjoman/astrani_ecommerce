@@ -102,7 +102,7 @@ export function SiteNav() {
                     className="py-3 px-4 hover:bg-black/5 hover:text-mustard text-gray-800 transition-colors relative group"
                   >
                     <span className="relative inline-block">
-                      Homme
+                      {t('nav.homme')}
                       <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-mustard transition-all duration-300 group-hover:w-full"></span>
                     </span>
                   </Link>
@@ -112,7 +112,7 @@ export function SiteNav() {
                     className="py-3 px-4 hover:bg-black/5 hover:text-mustard text-gray-800 transition-colors relative group"
                   >
                     <span className="relative inline-block">
-                      Femme
+                      {t('nav.femme')}
                       <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-mustard transition-all duration-300 group-hover:w-full"></span>
                     </span>
                   </Link>
@@ -204,7 +204,7 @@ export function SiteNav() {
                     to="/profile/orders"
                     className="text-xs text-center uppercase tracking-[0.1em] text-gray-800 hover:text-black py-2 hover:bg-gray-50"
                   >
-                    Mes Commandes
+                    {t('common.my_orders')}
                   </Link>
                   <button
                     onClick={logout}
@@ -266,7 +266,7 @@ export function SiteNav() {
                 className="text-lg tracking-widest uppercase text-gray-800 hover:text-mustard"
                 activeProps={{ className: "text-mustard font-semibold" }}
               >
-                Homme
+                {t('nav.homme')}
               </Link>
               <Link
                 to="/collection"
@@ -275,7 +275,7 @@ export function SiteNav() {
                 className="text-lg tracking-widest uppercase text-gray-800 hover:text-mustard"
                 activeProps={{ className: "text-mustard font-semibold" }}
               >
-                Femme
+                {t('nav.femme')}
               </Link>
               <Link
                 to="/promotions"
@@ -317,21 +317,21 @@ export function SiteNav() {
           
           {user ? (
             <div className="flex flex-col gap-4">
-              <span className="text-sm tracking-[0.15em] uppercase text-gray-500 font-semibold">Mon Compte</span>
+              <span className="text-sm tracking-[0.15em] uppercase text-gray-500 font-semibold">{t('common.my_account')}</span>
               <div className="flex flex-col gap-4 pl-4 border-l border-border/40">
                 <Link
                   to="/profile"
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-lg tracking-widest uppercase text-gray-800 hover:text-black"
                 >
-                  Profil de {user.firstname}
+                  {t('common.profile_of')} {user.firstname}
                 </Link>
                 <Link
                   to="/profile/orders"
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-lg tracking-widest uppercase text-gray-800 hover:text-black"
                 >
-                  Mes Commandes
+                  {t('common.my_orders')}
                 </Link>
                 <button
                   onClick={() => {

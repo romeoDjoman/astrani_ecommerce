@@ -65,13 +65,13 @@ export function Footer() {
       const data = await response.json();
 
       if (response.ok) {
-        setStatus({ type: 'success', message: data.message || "Inscription réussie !" });
+        setStatus({ type: 'success', message: data.message || t('footer.subscribe_success') });
         setEmail('');
       } else {
-        setStatus({ type: 'error', message: data.message || "Erreur lors de l'inscription." });
+        setStatus({ type: 'error', message: data.message || t('footer.subscribe_error') });
       }
     } catch (error) {
-      setStatus({ type: 'error', message: "Erreur réseau. Veuillez réessayer." });
+      setStatus({ type: 'error', message: t('footer.network_error') });
     } finally {
       setIsSubmitting(false);
     }
@@ -133,7 +133,7 @@ export function Footer() {
             <form onSubmit={handleNewsletterSubmit} className="mt-8 flex border-b border-primary-foreground/30 max-w-md relative">
               <input 
                 type="email" 
-                placeholder="Votre adresse e-mail" 
+                placeholder={t('footer.newsletter_placeholder')} 
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -144,7 +144,7 @@ export function Footer() {
                 disabled={isSubmitting}
                 className="text-xs uppercase tracking-[0.25em] px-4 hover:text-accent disabled:opacity-50"
               >
-                {isSubmitting ? '...' : 'S\'inscrire →'}
+                {isSubmitting ? '...' : t('footer.subscribe')}
               </button>
             </form>
             {status && (

@@ -88,7 +88,9 @@ class ProductController extends Controller
                 'name' => $article->nom,
                 'tagline' => $article->marque,
                 'desc' => $article->description,
-                'story' => "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
+                'story' => app()->getLocale() === 'en' 
+                    ? "Added on " . $article->date_ajout?->format('m/d/Y')
+                    : "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
                 'price' => $article->prix,
                 'stock' => $article->stock,
                 'mainImage' => $packshotUrl,
@@ -153,7 +155,9 @@ class ProductController extends Controller
             'name' => $article->nom,
             'tagline' => $article->marque,
             'desc' => $article->description,
-            'story' => "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
+            'story' => app()->getLocale() === 'en' 
+                ? "Added on " . $article->date_ajout?->format('m/d/Y')
+                : "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
             'price' => $article->prix,
             'stock' => $article->stock,
             'mainImage' => $packshotUrl,
