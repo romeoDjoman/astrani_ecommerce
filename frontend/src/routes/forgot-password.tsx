@@ -41,25 +41,25 @@ function ForgotPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <SiteNav />
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
-        <div className="w-full max-w-md bg-secondary/30 p-10 md:p-14">
-          <h1 className="text-3xl font-serif text-center mb-4">Mot de passe oublié</h1>
-          <p className="text-center text-muted-foreground mb-10 text-xs tracking-widest leading-relaxed">
+        <div className="w-full max-w-md bg-cream p-10 md:p-14 border border-espresso/10">
+          <h1 className="text-3xl font-serif text-center mb-4 text-espresso">Mot de passe oublié</h1>
+          <p className="text-center text-espresso/60 mb-10 text-xs tracking-widest leading-relaxed">
             Entrez votre adresse e-mail pour recevoir un lien de réinitialisation.
           </p>
           
-          {error && <div className="bg-red-50 text-red-500 p-4 mb-6 text-sm text-center">{error}</div>}
-          {message && <div className="bg-green-50 text-green-600 p-4 mb-6 text-sm text-center">{message}</div>}
+          {error && <div className="bg-red-50/50 text-red-500 border border-red-200 p-4 mb-6 text-sm text-center">{error}</div>}
+          {message && <div className="bg-green-50/50 text-green-600 border border-green-200 p-4 mb-6 text-sm text-center">{message}</div>}
           
           <form onSubmit={handleSubmit} className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Email</label>
+              <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Email</label>
               <input
                 type="email"
                 required
-                className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -67,13 +67,13 @@ function ForgotPassword() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-4 bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50 w-full"
+              className="mt-4 bg-espresso text-cream py-4 text-xs font-medium uppercase tracking-[0.3em] hover:bg-cognac transition-colors disabled:opacity-50 w-full rounded-none"
             >
               {loading ? 'Envoi en cours...' : 'Envoyer le lien'}
             </button>
           </form>
-          <div className="mt-10 text-center text-xs tracking-widest text-muted-foreground">
-            <Link to="/login" className="text-foreground hover:text-accent transition-colors underline underline-offset-4">
+          <div className="mt-10 text-center text-xs tracking-widest text-espresso/60">
+            <Link to="/login" className="text-espresso hover:text-cognac transition-colors underline underline-offset-4 font-medium">
               Retour à la connexion
             </Link>
           </div>

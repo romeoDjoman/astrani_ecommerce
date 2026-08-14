@@ -34,25 +34,25 @@ function Partenaires() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex flex-col justify-center items-center">
+      <div className="min-h-screen bg-cream flex flex-col justify-center items-center">
         <SiteNav />
-        <p className="text-xs uppercase tracking-[0.3em] text-foreground/50">Chargement...</p>
+        <p className="text-[10px] uppercase tracking-[0.3em] text-espresso/50">Chargement...</p>
       </div>
     );
   }
 
   if (error || !page) {
     return (
-      <div className="min-h-screen bg-background flex flex-col justify-center items-center pt-32 px-6">
+      <div className="min-h-screen bg-cream flex flex-col justify-center items-center pt-32 px-6">
         <SiteNav />
-        <h1 className="font-serif text-3xl mb-4">Partenaires</h1>
-        <p className="text-sm text-muted-foreground">La page partenaires est actuellement indisponible.</p>
+        <h1 className="font-serif text-3xl mb-4 text-espresso">Partenaires</h1>
+        <p className="text-sm text-espresso/50">La page partenaires est actuellement indisponible.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col">
+    <div className="min-h-screen bg-cream text-espresso flex flex-col">
       <SiteNav />
       <main className="flex-grow pt-24">
         <PageBuilder content={page.content} />

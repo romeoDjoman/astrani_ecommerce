@@ -63,61 +63,61 @@ function ProfileSecurity() {
 
   return (
     <div>
-      <h2 className="text-2xl font-serif mb-6">Sécurité</h2>
+      <h2 className="text-2xl font-serif mb-6 text-espresso">Sécurité</h2>
       
       {success && (
-        <div className="bg-green-50 text-green-700 p-4 rounded-md mb-6 text-sm">
+        <div className="bg-green-50/50 text-green-700 border border-green-200 p-4 rounded-none mb-6 text-sm">
           {success}
         </div>
       )}
       
       {error && (
-        <div className="bg-red-50 text-red-700 p-4 rounded-md mb-6 text-sm">
+        <div className="bg-red-50/50 text-red-700 border border-red-200 p-4 rounded-none mb-6 text-sm">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
-        <div>
-          <label className="block text-sm font-medium mb-2">Mot de passe actuel</label>
+        <div className="flex flex-col gap-2">
+          <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Mot de passe actuel</label>
           <input
             type="password"
             name="current_password"
             value={formData.current_password}
             onChange={handleChange}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+            className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-2">Nouveau mot de passe</label>
+        <div className="flex flex-col gap-2">
+          <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Nouveau mot de passe</label>
           <input
             type="password"
             name="password"
             value={formData.password}
             onChange={handleChange}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+            className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-2">Confirmer le nouveau mot de passe</label>
+        <div className="flex flex-col gap-2">
+          <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Confirmer le nouveau mot de passe</label>
           <input
             type="password"
             name="password_confirmation"
             value={formData.password_confirmation}
             onChange={handleChange}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+            className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="bg-black text-white px-6 py-3 rounded-md hover:bg-gray-800 transition-colors disabled:opacity-50 flex items-center gap-2"
+          className="bg-espresso text-cream px-6 py-4 rounded-none hover:bg-cognac transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-xs font-medium uppercase tracking-[0.3em] w-full mt-8"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           Modifier le mot de passe

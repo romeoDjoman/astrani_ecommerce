@@ -117,73 +117,73 @@ function ContactPage() {
     }));
   };
 
-  if (!settings) return <div className="min-h-screen bg-background text-foreground pt-32 pb-24 px-6 md:px-10 flex items-center justify-center">Chargement...</div>;
+  if (!settings) return <div className="min-h-screen bg-cream text-espresso pt-32 pb-24 px-6 md:px-10 flex items-center justify-center">Chargement...</div>;
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-32 pb-24 px-6 md:px-10">
+    <div className="min-h-screen bg-cream text-espresso pt-32 pb-24 px-6 md:px-10">
       <div className="mx-auto max-w-[1200px]">
         {/* Header de la page */}
         <div className="text-center mb-16 md:mb-24">
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">{settings.header_data.subtitle}</p>
-          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight">
-            {settings.header_data.title_start}<br/><em className="text-accent">{settings.header_data.title_italic}</em>
+          <p className="text-[10px] uppercase tracking-[0.35em] text-cognac mb-6 font-medium">{settings.header_data.subtitle}</p>
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight text-espresso">
+            {settings.header_data.title_start}<br/><em className="text-cognac font-serif italic">{settings.header_data.title_italic}</em>
           </h1>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* Formulaire de Contact */}
-          <div className="order-2 lg:order-1 bg-secondary/30 p-8 md:p-12">
+          <div className="order-2 lg:order-1 bg-bone p-8 md:p-12">
             <h2 className="font-serif text-3xl mb-8">{settings.form_data.title}</h2>
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{settings.form_data.name_label}</label>
+                  <label htmlFor="name" className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">{settings.form_data.name_label}</label>
                   <input 
                     type="text" 
                     id="name" 
                     required 
                     value={formData.name}
                     onChange={handleChange}
-                    className="border-b border-border bg-transparent py-3 focus:outline-none focus:border-foreground transition-colors"
+                    className="border-b border-espresso/20 bg-transparent py-3 focus:outline-none focus:border-espresso transition-colors rounded-none"
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="email" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{settings.form_data.email_label}</label>
+                  <label htmlFor="email" className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">{settings.form_data.email_label}</label>
                   <input 
                     type="email" 
                     id="email" 
                     required 
                     value={formData.email}
                     onChange={handleChange}
-                    className="border-b border-border bg-transparent py-3 focus:outline-none focus:border-foreground transition-colors"
+                    className="border-b border-espresso/20 bg-transparent py-4 text-espresso focus:outline-none focus:border-espresso transition-colors rounded-none"
                   />
                 </div>
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="subject" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{settings.form_data.subject_label}</label>
+                <label htmlFor="subject" className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">{settings.form_data.subject_label}</label>
                 <input 
                   type="text" 
                   id="subject" 
                   required 
                   value={formData.subject}
                   onChange={handleChange}
-                  className="border-b border-border bg-transparent py-3 focus:outline-none focus:border-foreground transition-colors"
+                  className="border-b border-espresso/20 bg-transparent py-4 text-espresso focus:outline-none focus:border-espresso transition-colors rounded-none"
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{settings.form_data.message_label}</label>
+                <label htmlFor="message" className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">{settings.form_data.message_label}</label>
                 <textarea 
                   id="message" 
                   required 
                   rows={5}
                   value={formData.message}
                   onChange={handleChange}
-                  className="border-b border-border bg-transparent py-3 focus:outline-none focus:border-foreground transition-colors resize-none"
+                  className="border-b border-espresso/20 bg-transparent py-4 text-espresso focus:outline-none focus:border-espresso transition-colors resize-none rounded-none"
                 />
               </div>
               
               {status && (
-                <div className={`text-sm p-4 border ${status.type === 'success' ? 'bg-green-50 text-green-800 border-green-200' : 'bg-red-50 text-red-800 border-red-200'}`}>
+                <div className={`text-[10px] p-4 border rounded-none uppercase tracking-widest font-medium ${status.type === 'success' ? 'bg-green-50 text-green-800 border-green-200' : 'bg-red-50 text-red-800 border-red-200'}`}>
                   {status.message}
                 </div>
               )}
@@ -191,7 +191,7 @@ function ContactPage() {
               <button 
                 type="submit" 
                 disabled={isSubmitting}
-                className="mt-4 bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50"
+                className="mt-6 bg-espresso text-cream py-5 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-cognac transition-colors disabled:opacity-50 rounded-none w-full md:w-auto md:px-12"
               >
                 {isSubmitting ? 'Envoi en cours...' : settings.form_data.button_text}
               </button>
@@ -201,51 +201,51 @@ function ContactPage() {
           {/* Coordonnées */}
           <div className="order-1 lg:order-2 flex flex-col gap-12 lg:pt-8">
             <div>
-              <p className="text-base text-foreground/80 leading-relaxed mb-8 max-w-md">
+              <p className="text-xs uppercase tracking-widest leading-relaxed mb-8 max-w-md text-espresso/80">
                 {settings.contact_details.description}
               </p>
             </div>
             
             <div className="flex flex-col gap-8">
               <div className="flex items-start gap-6 group">
-                <div className="w-12 h-12 flex items-center justify-center border border-border group-hover:border-accent transition-colors shrink-0">
-                  <Phone strokeWidth={1} size={20} className="text-foreground group-hover:text-accent transition-colors" />
+                <div className="w-12 h-12 flex items-center justify-center border border-espresso/20 group-hover:border-cognac transition-colors shrink-0 rounded-none bg-cream">
+                  <Phone strokeWidth={1} size={18} className="text-espresso group-hover:text-cognac transition-colors" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl mb-2">{settings.contact_details.phone_title}</h3>
-                  <p className="text-sm text-muted-foreground">{settings.contact_details.phone_number}</p>
+                  <h3 className="font-serif text-xl mb-2 text-espresso">{settings.contact_details.phone_title}</h3>
+                  <p className="text-[10px] uppercase tracking-widest text-espresso/60">{settings.contact_details.phone_number}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-6 group">
-                <div className="w-12 h-12 flex items-center justify-center border border-border group-hover:border-accent transition-colors shrink-0">
-                  <Mail strokeWidth={1} size={20} className="text-foreground group-hover:text-accent transition-colors" />
+                <div className="w-12 h-12 flex items-center justify-center border border-espresso/20 group-hover:border-cognac transition-colors shrink-0 rounded-none bg-cream">
+                  <Mail strokeWidth={1} size={18} className="text-espresso group-hover:text-cognac transition-colors" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl mb-2">{settings.contact_details.email_title}</h3>
-                  <a href={`mailto:${settings.contact_details.email_address}`} className="text-sm text-muted-foreground hover:text-accent transition-colors">{settings.contact_details.email_address}</a>
+                  <h3 className="font-serif text-xl mb-2 text-espresso">{settings.contact_details.email_title}</h3>
+                  <a href={`mailto:${settings.contact_details.email_address}`} className="text-[10px] uppercase tracking-widest text-espresso/60 hover:text-cognac transition-colors">{settings.contact_details.email_address}</a>
                 </div>
               </div>
 
               <div className="flex items-start gap-6 group">
-                <div className="w-12 h-12 flex items-center justify-center border border-border group-hover:border-accent transition-colors shrink-0">
-                  <MapPin strokeWidth={1} size={20} className="text-foreground group-hover:text-accent transition-colors" />
+                <div className="w-12 h-12 flex items-center justify-center border border-espresso/20 group-hover:border-cognac transition-colors shrink-0 rounded-none bg-cream">
+                  <MapPin strokeWidth={1} size={18} className="text-espresso group-hover:text-cognac transition-colors" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl mb-2">{settings.contact_details.address_title}</h3>
-                  <p className="text-sm text-muted-foreground whitespace-pre-line">{settings.contact_details.address_text}</p>
+                  <h3 className="font-serif text-xl mb-2 text-espresso">{settings.contact_details.address_title}</h3>
+                  <p className="text-[10px] uppercase tracking-widest text-espresso/60 whitespace-pre-line leading-relaxed">{settings.contact_details.address_text}</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-6 mt-4">
-                <a href="https://www.instagram.com/astranishoes?igsh=MTFlczdpZ2hoeTdzZA==" target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center border border-border hover:border-accent hover:text-accent transition-colors">
-                  <Instagram strokeWidth={1} size={20} />
+              <div className="flex items-start gap-4 mt-8">
+                <a href="https://www.instagram.com/astranishoes?igsh=MTFlczdpZ2hoeTdzZA==" target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors rounded-none bg-cream">
+                  <Instagram strokeWidth={1} size={18} />
                 </a>
-                <a href="https://www.facebook.com/share/1GQ6yhrtCD/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center border border-border hover:border-accent hover:text-accent transition-colors">
-                  <Facebook strokeWidth={1} size={20} />
+                <a href="https://www.facebook.com/share/1GQ6yhrtCD/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors rounded-none bg-cream">
+                  <Facebook strokeWidth={1} size={18} />
                 </a>
-                <a href="https://www.linkedin.com/company/astranigroup/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center border border-border hover:border-accent hover:text-accent transition-colors">
-                  <Linkedin strokeWidth={1} size={20} />
+                <a href="https://www.linkedin.com/company/astranigroup/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors rounded-none bg-cream">
+                  <Linkedin strokeWidth={1} size={18} />
                 </a>
               </div>
             </div>

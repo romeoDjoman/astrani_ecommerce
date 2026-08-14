@@ -116,81 +116,81 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col bg-background/95 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="flex flex-col px-6 py-6 border-b border-border/40">
+    <div className="fixed inset-0 z-[100] flex flex-col bg-cream/95 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="flex flex-col px-6 py-6 border-b border-espresso/10">
         <div className="flex items-center w-full max-w-4xl mx-auto gap-4 mb-4">
-          <Search className="text-muted-foreground w-6 h-6" />
+          <Search className="text-espresso/40 w-6 h-6" />
           <input
             type="text"
             autoFocus
             placeholder="Rechercher un produit, une catégorie..."
-            className="w-full bg-transparent border-none outline-none text-2xl font-serif placeholder:text-muted-foreground/50"
+            className="w-full bg-transparent border-none outline-none text-2xl font-serif text-espresso placeholder:text-espresso/30"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          {loading && <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />}
+          {loading && <Loader2 className="w-6 h-6 animate-spin text-espresso/40" />}
           <button 
             onClick={() => setShowFilters(!showFilters)}
-            className={`p-2 rounded-full transition-colors flex items-center gap-2 text-xs uppercase tracking-widest ${showFilters ? 'bg-foreground text-background' : 'hover:bg-muted text-foreground'}`}
+            className={`px-4 py-2 rounded-none transition-colors flex items-center gap-2 text-[10px] uppercase tracking-widest ${showFilters ? 'bg-espresso text-cream' : 'border border-espresso/20 hover:border-cognac text-espresso'}`}
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span className="hidden md:inline">Filtres</span>
           </button>
-          <button onClick={onClose} className="p-2 hover:bg-muted rounded-full transition-colors ml-2">
-            <X className="w-6 h-6 text-foreground" />
+          <button onClick={onClose} className="p-2 hover:bg-espresso/5 rounded-none transition-colors ml-2">
+            <X className="w-6 h-6 text-espresso" />
           </button>
         </div>
 
         {showFilters && (
-          <div className="max-w-4xl mx-auto w-full grid grid-cols-2 md:grid-cols-5 gap-4 pt-4 border-t border-border/40">
+          <div className="max-w-4xl mx-auto w-full grid grid-cols-2 md:grid-cols-5 gap-4 pt-4 border-t border-espresso/10">
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Catégorie</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Catégorie</label>
               <select 
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+                className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] uppercase tracking-widest text-espresso focus:border-cognac rounded-none"
               >
                 <option value="">Toutes</option>
                 {allCategories.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Prix Min</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Prix Min</label>
               <input 
                 type="number" 
                 placeholder="0"
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+                className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] tracking-widest text-espresso focus:border-cognac rounded-none"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Prix Max</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Prix Max</label>
               <input 
                 type="number" 
                 placeholder="1000000"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+                className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] tracking-widest text-espresso focus:border-cognac rounded-none"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Pointure</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Pointure</label>
               <select 
                 value={selectedSize}
                 onChange={(e) => setSelectedSize(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+                className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] uppercase tracking-widest text-espresso focus:border-cognac rounded-none"
               >
                 <option value="">Toutes</option>
                 {allSizes.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-muted-foreground">Couleur</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Couleur</label>
               <select 
                 value={selectedColor}
                 onChange={(e) => setSelectedColor(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-1 outline-none text-sm focus:border-foreground"
+                className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] uppercase tracking-widest text-espresso focus:border-cognac rounded-none"
               >
                 <option value="">Toutes</option>
                 {allColors.map(c => <option key={c} value={c}>{c}</option>)}
@@ -204,8 +204,8 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
         <div className="max-w-4xl mx-auto">
           {((query.trim().length >= 2) || showFilters) && !loading && filteredResults.length === 0 && (
             <div className="text-center py-20">
-              <p className="text-xl text-muted-foreground">Aucun résultat trouvé.</p>
-              <p className="mt-2 text-sm text-muted-foreground">Essayez d'autres mots-clés ou modifiez vos filtres.</p>
+              <p className="font-serif text-2xl text-espresso">Aucun résultat trouvé.</p>
+              <p className="mt-4 text-[10px] uppercase tracking-widest text-espresso/60">Essayez d'autres mots-clés ou modifiez vos filtres.</p>
             </div>
           )}
 
@@ -220,15 +220,15 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
                     onClose();
                   }}
                 >
-                  <div className="aspect-[3/4] overflow-hidden bg-muted mb-4 rounded-md">
+                  <div className="aspect-[3/4] overflow-hidden bg-cream mb-4 rounded-none">
                     <img
                       src={product.mainImage || product.packshot_url}
                       alt={product.name}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
-                  <h3 className="text-sm font-medium uppercase tracking-widest truncate">{product.name}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">{Number(product.price).toLocaleString('fr-FR')} FCFA</p>
+                  <h3 className="text-sm font-medium uppercase tracking-widest truncate text-espresso">{product.name}</h3>
+                  <p className="text-[10px] tracking-widest text-espresso/70 mt-1">{Number(product.price).toLocaleString('fr-FR')} FCFA</p>
                 </div>
               ))}
             </div>

@@ -73,63 +73,63 @@ function ProfileInfo() {
 
   return (
     <div>
-      <h2 className="text-2xl font-serif mb-6">Informations Personnelles</h2>
+      <h2 className="text-2xl font-serif mb-6 text-espresso">Informations Personnelles</h2>
       
       {success && (
-        <div className="bg-green-50 text-green-700 p-4 rounded-md mb-6 text-sm">
+        <div className="bg-green-50/50 text-green-700 border border-green-200 p-4 rounded-none mb-6 text-sm">
           {success}
         </div>
       )}
       
       {error && (
-        <div className="bg-red-50 text-red-700 p-4 rounded-md mb-6 text-sm">
+        <div className="bg-red-50/50 text-red-700 border border-red-200 p-4 rounded-none mb-6 text-sm">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
         <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium mb-2">Prénom</label>
+          <div className="flex flex-col gap-2">
+            <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Prénom</label>
             <input
               type="text"
               name="firstname"
               value={formData.firstname}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+              className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
             />
           </div>
-          <div>
-            <label className="block text-sm font-medium mb-2">Nom</label>
+          <div className="flex flex-col gap-2">
+            <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Nom</label>
             <input
               type="text"
               name="lastname"
               value={formData.lastname}
               onChange={handleChange}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+              className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
             />
           </div>
         </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-2">Email</label>
+        <div className="flex flex-col gap-2">
+          <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Email</label>
           <input
             type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+            className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-medium mb-2">Téléphone</label>
+        <div className="flex flex-col gap-2 relative phone-input-luxury">
+          <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Téléphone</label>
           <PhoneInput
             defaultCountry="CI"
             international
             countryCallingCodeEditable={false}
-            className="w-full"
+            className="w-full text-espresso"
             value={formData.phone}
             onChange={handlePhoneChange}
           />
@@ -138,7 +138,7 @@ function ProfileInfo() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-black text-white px-6 py-3 rounded-md hover:bg-gray-800 transition-colors disabled:opacity-50 flex items-center gap-2"
+          className="bg-espresso text-cream px-6 py-4 rounded-none hover:bg-cognac transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-xs font-medium uppercase tracking-[0.3em] w-full mt-8"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           Enregistrer les modifications

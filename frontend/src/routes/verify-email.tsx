@@ -48,27 +48,27 @@ function VerifyEmail() {
   }, [search.token])
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col text-espresso">
       <SiteNav />
       <main className="flex-grow flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-sm border border-border/40 text-center">
+        <div className="w-full max-w-md bg-background/50 p-8 md:p-12 border border-espresso/10 text-center rounded-none shadow-none">
           
           {status === 'loading' && (
             <div className="flex flex-col items-center">
-              <Loader2 className="w-12 h-12 animate-spin text-primary mb-4" />
-              <h1 className="text-xl font-serif mb-2">Vérification en cours...</h1>
-              <p className="text-xs uppercase tracking-widest text-muted-foreground mt-2">Veuillez patienter pendant que nous validons votre e-mail.</p>
+              <Loader2 className="w-12 h-12 animate-spin text-espresso mb-8" />
+              <h1 className="text-xl font-serif mb-4 text-espresso">Vérification en cours...</h1>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-espresso/60 leading-relaxed">Veuillez patienter pendant que nous validons votre e-mail.</p>
             </div>
           )}
 
           {status === 'success' && (
             <div className="flex flex-col items-center">
-              <CheckCircle className="w-16 h-16 text-green-500 mb-4" />
-              <h1 className="text-2xl font-serif mb-4 text-foreground">E-mail vérifié !</h1>
-              <p className="text-sm text-muted-foreground mb-8">{message}</p>
+              <CheckCircle className="w-12 h-12 text-espresso mb-8" />
+              <h1 className="text-2xl font-serif mb-4 text-espresso">E-mail vérifié !</h1>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-espresso/60 mb-10 leading-relaxed">{message}</p>
               <Link
                 to="/login"
-                className="bg-primary text-primary-foreground py-4 px-8 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors inline-block"
+                className="bg-espresso text-cream py-4 px-8 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-cognac transition-colors inline-block w-full rounded-none"
               >
                 Se connecter
               </Link>
@@ -77,12 +77,12 @@ function VerifyEmail() {
 
           {status === 'error' && (
             <div className="flex flex-col items-center">
-              <XCircle className="w-16 h-16 text-red-500 mb-4" />
-              <h1 className="text-2xl font-serif mb-4 text-foreground">Échec de la vérification</h1>
-              <p className="text-sm text-muted-foreground mb-8">{message}</p>
+              <XCircle className="w-12 h-12 text-red-700 mb-8" />
+              <h1 className="text-2xl font-serif mb-4 text-espresso">Échec de la vérification</h1>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-espresso/60 mb-10 leading-relaxed">{message}</p>
               <Link
                 to="/login"
-                className="border border-border text-foreground py-4 px-8 text-xs uppercase tracking-[0.3em] hover:border-foreground transition-colors inline-block"
+                className="bg-transparent border border-espresso text-espresso py-4 px-8 text-[10px] font-medium uppercase tracking-[0.3em] hover:bg-espresso/5 transition-colors inline-block w-full rounded-none"
               >
                 Retour à la connexion
               </Link>

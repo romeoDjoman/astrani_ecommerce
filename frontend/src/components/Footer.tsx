@@ -122,47 +122,47 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-primary text-primary-foreground px-6 md:px-10 pt-24 pb-10">
+    <footer className="w-full bg-espresso text-cream px-6 md:px-12 pt-32 pb-12">
       <div className="mx-auto max-w-[1400px]">
-        <div className="grid md:grid-cols-5 gap-12 pb-16 border-b border-primary-foreground/15">
+        <div className="grid md:grid-cols-5 gap-16 pb-20 border-b border-cream/10">
           <div className="md:col-span-2">
-            <div className="font-serif text-3xl tracking-widest mb-6">ASTRANI</div>
-            <p className="text-sm opacity-70 max-w-sm leading-relaxed">
+            <div className="font-serif text-4xl tracking-[0.2em] mb-8">ASTRANI</div>
+            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light">
               {description}
             </p>
-            <form onSubmit={handleNewsletterSubmit} className="mt-8 flex border-b border-primary-foreground/30 max-w-md relative">
+            <form onSubmit={handleNewsletterSubmit} className="mt-12 flex border-b border-cream/30 max-w-md relative transition-colors focus-within:border-cognac">
               <input 
                 type="email" 
                 placeholder={t('footer.newsletter_placeholder')} 
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 bg-transparent py-3 text-sm placeholder:text-primary-foreground/50 focus:outline-none" 
+                className="flex-1 bg-transparent py-4 text-sm placeholder:text-cream/50 focus:outline-none" 
               />
               <button 
                 type="submit" 
                 disabled={isSubmitting}
-                className="text-xs uppercase tracking-[0.25em] px-4 hover:text-accent disabled:opacity-50"
+                className="text-xs uppercase tracking-[0.25em] px-4 hover:text-cognac transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? '...' : t('footer.subscribe')}
               </button>
             </form>
             {status && (
-              <p className={`mt-2 text-xs ${status.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+              <p className={`mt-3 text-xs tracking-wide ${status.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
                 {status.message}
               </p>
             )}
           </div>
           {columns.map((c: any) => (
             <div key={c.title}>
-              <p className="text-xs uppercase tracking-[0.3em] mb-6 opacity-70">{c.title}</p>
-              <ul className="space-y-3 text-sm">
+              <p className="text-xs uppercase tracking-[0.3em] mb-8 text-cream/50 font-medium">{c.title}</p>
+              <ul className="space-y-4 text-sm font-light">
                 {c.links.map((x: any) => (
                   <li key={x.label}>
                     {x.url && x.url !== '#panier' ? (
-                      <Link to={x.url} className="hover:text-accent">{x.label}</Link>
+                      <Link to={x.url} className="hover:text-cognac transition-colors">{x.label}</Link>
                     ) : (
-                      <button onClick={toggleCart} className="hover:text-accent">{x.label}</button>
+                      <button onClick={toggleCart} className="hover:text-cognac transition-colors">{x.label}</button>
                     )}
                   </li>
                 ))}
@@ -170,18 +170,18 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 text-[11px] uppercase tracking-[0.25em] opacity-60">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 pt-10 text-[10px] uppercase tracking-[0.3em] text-cream/50">
           <p>{copyright}</p>
-          <div className="flex gap-6 items-center">
+          <div className="flex gap-8 items-center">
             {socials.map((s: any) => (
-              <a key={s.platform} href={s.url} className="hover:text-accent transition-colors" target="_blank" rel="noopener noreferrer">
+              <a key={s.platform} href={s.url} className="hover:text-cognac transition-colors" target="_blank" rel="noopener noreferrer">
                 {getSocialIcon(s.platform)}
               </a>
             ))}
           </div>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-6">
             {bottomLinks.map((bl: any) => (
-              <Link key={bl.label} to={bl.url} className="hover:text-accent transition-colors">
+              <Link key={bl.label} to={bl.url} className="hover:text-cognac transition-colors">
                 {bl.label}
               </Link>
             ))}

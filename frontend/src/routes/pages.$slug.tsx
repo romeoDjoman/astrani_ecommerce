@@ -33,18 +33,18 @@ function DynamicPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <p className="text-sm uppercase tracking-widest text-muted-foreground animate-pulse">Chargement...</p>
+      <div className="min-h-screen flex items-center justify-center bg-cream text-espresso">
+        <p className="text-[10px] uppercase tracking-[0.3em] font-medium animate-pulse">Chargement...</p>
       </div>
     );
   }
 
   if (error || !page) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background px-6">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-cream px-6 text-espresso">
         <h1 className="font-serif text-4xl mb-4 text-center">Page introuvable</h1>
-        <p className="text-muted-foreground text-center">La page "{slug}" n'existe pas ou a été supprimée.</p>
-        <button onClick={() => window.history.back()} className="mt-8 border-b border-foreground/50 pb-1 text-xs uppercase tracking-widest hover:text-accent hover:border-accent transition-colors">
+        <p className="text-espresso/60 text-xs tracking-widest leading-relaxed text-center">La page "{slug}" n'existe pas ou a été supprimée.</p>
+        <button onClick={() => window.history.back()} className="mt-8 bg-espresso text-cream px-8 py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-cognac transition-colors rounded-none">
           Retour
         </button>
       </div>
@@ -52,7 +52,7 @@ function DynamicPage() {
   }
 
   return (
-    <div className="bg-background text-foreground min-h-screen pt-24">
+    <div className="bg-cream text-espresso min-h-screen pt-24">
       <PageBuilder content={page.content} />
     </div>
   );

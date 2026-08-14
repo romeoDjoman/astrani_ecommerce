@@ -49,25 +49,25 @@ export function SizeGuideModal({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in p-4">
-      <div className="bg-background max-w-2xl w-full p-8 relative shadow-2xl overflow-y-auto max-h-[90vh]">
+      <div className="bg-cream text-espresso max-w-2xl w-full p-8 relative shadow-2xl overflow-y-auto max-h-[90vh] rounded-none border border-espresso/10">
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 hover:bg-muted rounded-full transition-colors"
+          className="absolute top-4 right-4 p-2 hover:bg-espresso/5 rounded-none transition-colors text-espresso"
         >
           <X size={24} />
         </button>
 
-        <h2 className="font-serif text-3xl mb-4">
+        <h2 className="font-serif text-3xl mb-4 text-espresso">
           {data?.name || "Guide des tailles"}
         </h2>
 
         {loading ? (
-          <div className="py-12 text-center text-muted-foreground">Chargement...</div>
+          <div className="py-12 text-center text-[10px] uppercase tracking-widest text-espresso/60">Chargement...</div>
         ) : error ? (
-          <div className="py-12 text-center text-red-500">{error}</div>
+          <div className="py-12 text-center text-red-800 text-xs tracking-widest uppercase">{error}</div>
         ) : data ? (
           <div>
-            <p className="text-sm text-muted-foreground mb-8">
+            <p className="text-[10px] uppercase tracking-widest text-espresso/60 mb-8 leading-relaxed">
               {data.description || "Trouvez la pointure idéale grâce à notre guide des mesures."}
             </p>
 
@@ -77,7 +77,7 @@ export function SizeGuideModal({
                   <thead>
                     <tr>
                       {Object.keys(data.guide_data[0]).map((key) => (
-                        <th key={key} className="border-b border-border py-3 px-4 text-xs uppercase tracking-widest text-muted-foreground font-medium">
+                        <th key={key} className="border-b border-espresso/20 py-3 px-4 text-[10px] uppercase tracking-[0.2em] text-espresso/60 font-medium">
                           {key}
                         </th>
                       ))}
@@ -85,9 +85,9 @@ export function SizeGuideModal({
                   </thead>
                   <tbody>
                     {data.guide_data.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-muted/50 transition-colors">
+                      <tr key={idx} className="hover:bg-espresso/5 transition-colors">
                         {Object.values(row).map((val, colIdx) => (
-                          <td key={colIdx} className="border-b border-border py-4 px-4 text-sm font-medium">
+                          <td key={colIdx} className="border-b border-espresso/10 py-4 px-4 text-xs font-medium text-espresso">
                             {val}
                           </td>
                         ))}
@@ -97,12 +97,12 @@ export function SizeGuideModal({
                 </table>
               </div>
             ) : (
-              <p className="text-muted-foreground">Aucune donnée disponible.</p>
+              <p className="text-espresso/60 text-xs">Aucune donnée disponible.</p>
             )}
 
-            <div className="mt-8 pt-8 border-t border-border">
-              <h4 className="font-serif text-xl mb-4">Comment mesurer ?</h4>
-              <ol className="list-decimal list-inside space-y-3 text-sm text-muted-foreground leading-relaxed">
+            <div className="mt-8 pt-8 border-t border-espresso/20">
+              <h4 className="font-serif text-xl mb-4 text-espresso">Comment mesurer ?</h4>
+              <ol className="list-decimal list-inside space-y-4 text-[11px] uppercase tracking-widest text-espresso/70 leading-relaxed">
                 <li>Placez votre pied nu sur une feuille de papier vierge.</li>
                 <li>Tracez un trait au niveau de votre talon et un autre au bout de votre orteil le plus long.</li>
                 <li>Mesurez la distance entre les deux traits en centimètres.</li>

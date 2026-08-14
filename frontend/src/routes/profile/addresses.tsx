@@ -68,16 +68,16 @@ function ProfileAddresses() {
 
   return (
     <div>
-      <h2 className="text-2xl font-serif mb-6">Carnet d'adresses</h2>
+      <h2 className="text-2xl font-serif mb-6 text-espresso">Carnet d'adresses</h2>
       
       {success && (
-        <div className="bg-green-50 text-green-700 p-4 rounded-md mb-6 text-sm">
+        <div className="bg-green-50/50 text-green-700 border border-green-200 p-4 rounded-none mb-6 text-sm">
           {success}
         </div>
       )}
       
       {error && (
-        <div className="bg-red-50 text-red-700 p-4 rounded-md mb-6 text-sm">
+        <div className="bg-red-50/50 text-red-700 border border-red-200 p-4 rounded-none mb-6 text-sm">
           {error}
         </div>
       )}
@@ -86,45 +86,45 @@ function ProfileAddresses() {
         
         {/* Billing Address */}
         <div>
-          <h3 className="text-lg font-medium mb-4 pb-2 border-b">Adresse de facturation</h3>
+          <h3 className="text-lg font-serif mb-4 pb-2 border-b border-espresso/10 text-espresso">Adresse de facturation</h3>
           <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium mb-2">Adresse</label>
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Adresse</label>
               <input
                 type="text"
                 value={addresses.billing?.line1 || ''}
                 onChange={(e) => handleAddressChange('billing', 'line1', e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso placeholder:text-espresso/30 rounded-none"
                 placeholder="Numéro et nom de rue"
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium mb-2">Code postal</label>
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Code postal</label>
                 <input
                   type="text"
                   value={addresses.billing?.postal_code || ''}
                   onChange={(e) => handleAddressChange('billing', 'postal_code', e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                  className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 />
               </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">Ville</label>
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Ville</label>
                 <input
                   type="text"
                   value={addresses.billing?.city || ''}
                   onChange={(e) => handleAddressChange('billing', 'city', e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                  className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 />
               </div>
             </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">Pays</label>
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Pays</label>
               <input
                 type="text"
                 value={addresses.billing?.country || ''}
                 onChange={(e) => handleAddressChange('billing', 'country', e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
               />
             </div>
           </div>
@@ -132,45 +132,45 @@ function ProfileAddresses() {
 
         {/* Shipping Address */}
         <div>
-          <h3 className="text-lg font-medium mb-4 pb-2 border-b">Adresse de livraison</h3>
+          <h3 className="text-lg font-serif mb-4 pb-2 border-b border-espresso/10 text-espresso">Adresse de livraison</h3>
           <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium mb-2">Adresse</label>
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Adresse</label>
               <input
                 type="text"
                 value={addresses.shipping?.line1 || ''}
                 onChange={(e) => handleAddressChange('shipping', 'line1', e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso placeholder:text-espresso/30 rounded-none"
                 placeholder="Numéro et nom de rue"
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium mb-2">Code postal</label>
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Code postal</label>
                 <input
                   type="text"
                   value={addresses.shipping?.postal_code || ''}
                   onChange={(e) => handleAddressChange('shipping', 'postal_code', e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                  className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 />
               </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">Ville</label>
+              <div className="flex flex-col gap-2">
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Ville</label>
                 <input
                   type="text"
                   value={addresses.shipping?.city || ''}
                   onChange={(e) => handleAddressChange('shipping', 'city', e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                  className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 />
               </div>
             </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">Pays</label>
+            <div className="flex flex-col gap-2">
+              <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Pays</label>
               <input
                 type="text"
                 value={addresses.shipping?.country || ''}
                 onChange={(e) => handleAddressChange('shipping', 'country', e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
               />
             </div>
           </div>
@@ -179,7 +179,7 @@ function ProfileAddresses() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-black text-white px-6 py-3 rounded-md hover:bg-gray-800 transition-colors disabled:opacity-50 flex items-center gap-2"
+          className="bg-espresso text-cream px-6 py-4 rounded-none hover:bg-cognac transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-xs font-medium uppercase tracking-[0.3em] w-full max-w-xs mt-8"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           Mettre à jour les adresses

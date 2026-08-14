@@ -42,26 +42,26 @@ function PromotionsIndex() {
   });
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-32 pb-24 px-6 md:px-10">
+    <div className="min-h-screen bg-cream text-espresso pt-32 pb-24 px-6 md:px-10">
       <div className="mx-auto max-w-[1400px] mb-12">
         <FlashPromo />
       </div>
       <div className="mx-auto max-w-[1200px]">
         <div className="text-center mb-16 md:mb-24">
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">Offres & Événements</p>
+          <p className="text-[10px] uppercase tracking-[0.35em] text-cognac mb-6 font-medium">Offres & Événements</p>
           <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight">
-            Promotions <em className="text-accent">Astrani</em>
+            Promotions <em className="text-cognac font-serif italic">Astrani</em>
           </h1>
         </div>
 
         {isLoading ? (
-          <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
+          <div className="flex justify-center items-center h-64 text-espresso">
+            <div className="animate-spin rounded-none h-8 w-8 border-b-2 border-espresso"></div>
           </div>
         ) : promotions && promotions.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
             {promotions.map((promo) => (
-              <div key={promo.id} className={`group relative bg-secondary/30 overflow-hidden ${!promo.is_active ? 'opacity-60' : ''}`}>
+              <div key={promo.id} className={`group relative bg-background/50 border border-espresso/10 overflow-hidden rounded-none ${!promo.is_active ? 'opacity-60' : ''}`}>
                 {promo.image_url ? (
                   <div className="aspect-[4/3] overflow-hidden">
                     <img 
@@ -71,37 +71,37 @@ function PromotionsIndex() {
                     />
                   </div>
                 ) : (
-                  <div className="aspect-[4/3] bg-primary/10 flex items-center justify-center">
-                    <span className="font-serif text-2xl text-muted-foreground">Astrani</span>
+                  <div className="aspect-[4/3] bg-espresso/5 flex items-center justify-center">
+                    <span className="font-serif text-2xl text-espresso/40">Astrani</span>
                   </div>
                 )}
                 
                 <div className="p-8">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground uppercase tracking-widest mb-4">
+                  <div className="flex items-center gap-2 text-[10px] text-espresso/60 uppercase tracking-[0.2em] font-medium mb-4">
                     <Calendar size={14} />
                     <span>
                       {promo.start_date ? format(new Date(promo.start_date), 'dd MMM yyyy', { locale: fr }) : 'En cours'}
                     </span>
                     {!promo.is_active && (
-                      <span className="bg-foreground/10 text-foreground px-2 py-1 ml-auto">Terminée</span>
+                      <span className="bg-espresso/5 text-espresso px-2 py-1 ml-auto">Terminée</span>
                     )}
                   </div>
                   
-                  <h2 className="font-serif text-2xl mb-4 line-clamp-2">{getLocalizedText(promo.title, language)}</h2>
+                  <h2 className="font-serif text-2xl mb-6 text-espresso line-clamp-2">{getLocalizedText(promo.title, language)}</h2>
                   
                   <Link 
                     to={`/promotions/${promo.slug}`}
-                    className="inline-flex items-center gap-2 text-sm uppercase tracking-widest hover:text-accent transition-colors"
+                    className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.3em] text-espresso hover:text-cognac transition-colors"
                   >
-                    Découvrir <ArrowRight size={16} />
+                    Découvrir <ArrowRight size={14} />
                   </Link>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-center py-24 bg-secondary/30">
-            <p className="font-serif text-2xl text-muted-foreground">Aucune promotion pour le moment.</p>
+          <div className="text-center py-24 bg-background/50 border border-espresso/10 rounded-none">
+            <p className="font-serif text-2xl text-espresso/60">Aucune promotion pour le moment.</p>
           </div>
         )}
       </div>

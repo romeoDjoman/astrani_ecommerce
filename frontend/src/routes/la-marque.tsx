@@ -32,8 +32,8 @@ function LaMarque() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex justify-center items-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
+      <div className="min-h-screen bg-cream flex justify-center items-center">
+        <div className="animate-spin rounded-none h-8 w-8 border-b-2 border-cognac"></div>
       </div>
     );
   }
@@ -43,7 +43,7 @@ function LaMarque() {
   const contentBlocks = blocks.filter((b: any) => b.type !== 'hero');
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-cream text-espresso">
       
       {/* HERO SECTION */}
       {heroBlock && (
@@ -108,27 +108,27 @@ function LaMarque() {
                     <FadeIn direction={isRight ? "right" : "left"}>
                       {subtitle && (
                         <div className="flex items-center gap-4 mb-6">
-                          <span className="w-8 h-px bg-accent"></span>
-                          <p className="text-xs uppercase tracking-[0.3em] text-accent">{subtitle}</p>
+                          <span className="w-8 h-px bg-cognac"></span>
+                          <p className="text-[10px] uppercase tracking-[0.3em] text-cognac font-medium">{subtitle}</p>
                         </div>
                       )}
                       
                       <h2 
-                        className="font-serif text-4xl md:text-5xl lg:text-6xl mb-10 leading-[1.15] text-foreground"
+                        className="font-serif text-4xl md:text-5xl lg:text-6xl mb-10 leading-[1.15] text-espresso"
                         dangerouslySetInnerHTML={{ __html: sanitizeHtml(title) }}
                       />
                       
                       <div 
-                        className="prose prose-sm md:prose-base prose-p:text-foreground/70 prose-p:leading-[1.8] prose-p:font-light 
+                        className="prose prose-sm md:prose-base prose-p:text-espresso/70 prose-p:leading-[1.8] prose-p:font-light 
                                    [&>p:first-child]:first-letter:text-6xl [&>p:first-child]:first-letter:font-serif [&>p:first-child]:first-letter:float-left 
-                                   [&>p:first-child]:first-letter:pr-4 [&>p:first-child]:first-letter:pt-2 [&>p:first-child]:first-letter:text-foreground"
+                                   [&>p:first-child]:first-letter:pr-4 [&>p:first-child]:first-letter:pt-2 [&>p:first-child]:first-letter:text-espresso"
                         dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
                       />
                       
                       {quote && (
                         <blockquote className="mt-12 relative">
-                          <span className="absolute -top-4 -left-4 text-6xl text-accent/20 font-serif leading-none">"</span>
-                          <p className="relative z-10 italic font-serif text-xl md:text-2xl text-foreground leading-relaxed">
+                          <span className="absolute -top-4 -left-4 text-6xl text-cognac/20 font-serif leading-none">"</span>
+                          <p className="relative z-10 italic font-serif text-xl md:text-2xl text-espresso leading-relaxed">
                             {quote}
                           </p>
                         </blockquote>
@@ -144,7 +144,7 @@ function LaMarque() {
                   <div className={`lg:col-span-6 relative ${isRight ? 'lg:order-3' : 'lg:order-1'}`}>
                     <FadeIn direction={isRight ? "left" : "right"}>
                       <div className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden group">
-                        <div className="absolute inset-0 bg-secondary/20 transition-opacity duration-500 group-hover:opacity-0 z-10"></div>
+                        <div className="absolute inset-0 bg-espresso/5 transition-opacity duration-500 group-hover:opacity-0 z-10"></div>
                         <img 
                           src={image_url ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${image_url}` : heroImgDefault} 
                           alt={title.replace(/(<([^>]+)>)/gi, "")} 
@@ -152,7 +152,7 @@ function LaMarque() {
                         />
                       </div>
                       {/* Decorative accent element */}
-                      <div className={`absolute -bottom-6 ${isRight ? '-left-6' : '-right-6'} w-32 h-32 border border-accent/20 -z-10`}></div>
+                      <div className={`absolute -bottom-6 ${isRight ? '-left-6' : '-right-6'} w-32 h-32 border border-cognac/20 -z-10`}></div>
                     </FadeIn>
                   </div>
                 </div>
@@ -166,13 +166,13 @@ function LaMarque() {
           if (block.type === 'values') {
             const { items } = block.data;
             return (
-              <section key={index} className="py-24 md:py-32 bg-secondary/10 relative border-y border-border/30">
+              <section key={index} className="py-24 md:py-32 bg-bone relative border-y border-espresso/10">
                 <div className="max-w-[1400px] mx-auto px-6 md:px-12">
                   <FadeIn direction="up">
                     <div className="flex items-center gap-4 mb-16 justify-center">
-                      <span className="w-12 h-px bg-accent/50"></span>
-                      <p className="text-xs uppercase tracking-[0.3em] text-accent">Nos Valeurs</p>
-                      <span className="w-12 h-px bg-accent/50"></span>
+                      <span className="w-12 h-px bg-cognac/50"></span>
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-cognac font-medium">Nos Valeurs</p>
+                      <span className="w-12 h-px bg-cognac/50"></span>
                     </div>
                   </FadeIn>
                   
@@ -181,11 +181,11 @@ function LaMarque() {
                     {items.map((item: any, i: number) => (
                       <FadeIn key={i} direction="up" delay={i * 0.1} className="shrink-0 snap-center">
                         <div className="w-[85vw] max-w-[450px] relative">
-                          <span className="text-8xl font-serif absolute -top-8 -left-4 text-accent/10 pointer-events-none select-none">
+                          <span className="text-8xl font-serif absolute -top-8 -left-4 text-cognac/20 pointer-events-none select-none">
                             {String(i + 1).padStart(2, '0')}
                           </span>
-                          <div className="pl-8 border-l border-accent/20 pt-4">
-                            <p className="text-lg md:text-xl leading-relaxed text-foreground/80 font-light font-serif italic">
+                          <div className="pl-8 border-l border-cognac/20 pt-4">
+                            <p className="text-lg md:text-xl leading-relaxed text-espresso/80 font-light font-serif italic">
                               "{item.text}"
                             </p>
                           </div>

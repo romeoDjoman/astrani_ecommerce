@@ -54,13 +54,13 @@ function ResetPassword() {
 
   if (!search.token || !search.email) {
     return (
-      <div className="min-h-screen bg-background flex flex-col">
+      <div className="min-h-screen bg-cream flex flex-col">
         <SiteNav />
         <main className="flex-grow flex items-center justify-center pt-24 pb-12 px-4">
-          <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-sm border border-border/40 text-center">
-            <h1 className="text-2xl font-serif mb-4">Lien invalide</h1>
-            <p className="text-gray-500 mb-6">Le lien de réinitialisation est invalide ou incomplet.</p>
-            <Link to="/forgot-password" className="text-primary hover:underline">Demander un nouveau lien</Link>
+          <div className="w-full max-w-md bg-cream p-10 border border-espresso/10 text-center rounded-none">
+            <h1 className="text-2xl font-serif mb-4 text-espresso">Lien invalide</h1>
+            <p className="text-espresso/60 mb-6 text-xs tracking-widest leading-relaxed">Le lien de réinitialisation est invalide ou incomplet.</p>
+            <Link to="/forgot-password" className="text-espresso hover:text-cognac underline font-medium">Demander un nouveau lien</Link>
           </div>
         </main>
       </div>
@@ -68,34 +68,34 @@ function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <SiteNav />
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
-        <div className="w-full max-w-md bg-secondary/30 p-10 md:p-14">
-          <h1 className="text-3xl font-serif text-center mb-10">Nouveau mot de passe</h1>
+        <div className="w-full max-w-md bg-cream p-10 md:p-14 border border-espresso/10">
+          <h1 className="text-3xl font-serif text-center mb-10 text-espresso">Nouveau mot de passe</h1>
           
-          {error && <div className="bg-red-50 text-red-500 p-4 mb-6 text-sm text-center">{error}</div>}
-          {message && <div className="bg-green-50 text-green-600 p-4 mb-6 text-sm text-center">{message}</div>}
+          {error && <div className="bg-red-50/50 text-red-500 border border-red-200 p-4 mb-6 text-sm text-center">{error}</div>}
+          {message && <div className="bg-green-50/50 text-green-600 border border-green-200 p-4 mb-6 text-sm text-center">{message}</div>}
           
           <form onSubmit={handleSubmit} className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Nouveau mot de passe</label>
+              <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Nouveau mot de passe</label>
               <input
                 type="password"
                 required
                 minLength={8}
-                className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Confirmer le mot de passe</label>
+              <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Confirmer le mot de passe</label>
               <input
                 type="password"
                 required
                 minLength={8}
-                className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 value={passwordConfirmation}
                 onChange={(e) => setPasswordConfirmation(e.target.value)}
               />
@@ -103,7 +103,7 @@ function ResetPassword() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-4 bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50 w-full"
+              className="mt-4 bg-espresso text-cream py-4 text-xs font-medium uppercase tracking-[0.3em] hover:bg-cognac transition-colors disabled:opacity-50 w-full rounded-none"
             >
               {loading ? 'Réinitialisation...' : 'Enregistrer'}
             </button>

@@ -70,7 +70,7 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0rem;
   --cream: oklch(0.975 0.012 85);
   --bone: oklch(0.935 0.02 78);
   --cognac: oklch(0.52 0.11 45);
@@ -248,8 +248,8 @@
 
 /* Hero header */
 .legal-hero {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--color-espresso);
+  color: var(--color-cream);
   padding: 8rem 1.5rem 5rem;
   text-align: center;
 }

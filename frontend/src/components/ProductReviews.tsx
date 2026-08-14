@@ -69,8 +69,8 @@ export function ProductReviews({ articleId }: { articleId: string | number }) {
   if (isLoading) return <div className="py-8">Chargement des avis...</div>;
 
   return (
-    <div className="py-12 border-t border-border">
-      <h3 className="font-serif text-3xl mb-8">Avis Clients {data?.total_reviews ? `(${data.total_reviews})` : ""}</h3>
+    <div className="py-12 border-t border-espresso/10">
+      <h3 className="font-serif text-3xl mb-8 text-espresso">Avis Clients {data?.total_reviews ? `(${data.total_reviews})` : ""}</h3>
       
       {data?.average_rating && (
         <div className="flex items-center gap-2 mb-8">
@@ -79,57 +79,57 @@ export function ProductReviews({ articleId }: { articleId: string | number }) {
               <Star
                 key={i}
                 size={20}
-                className={i <= Math.round(data.average_rating!) ? "fill-accent text-accent" : "text-muted-foreground"}
+                className={i <= Math.round(data.average_rating!) ? "fill-cognac text-cognac" : "text-espresso/20"}
               />
             ))}
           </div>
-          <span className="text-lg font-serif">{data.average_rating} / 5</span>
+          <span className="text-lg font-serif text-espresso">{data.average_rating} / 5</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         <div className="space-y-8">
           {data?.reviews?.length === 0 ? (
-            <p className="text-muted-foreground">Aucun avis pour le moment.</p>
+            <p className="text-espresso/60 text-xs uppercase tracking-widest">Aucun avis pour le moment.</p>
           ) : (
             data?.reviews?.map((r) => (
-              <div key={r.id} className="border-b border-border pb-6">
-                <div className="flex items-center gap-2 mb-2">
+              <div key={r.id} className="border-b border-espresso/10 pb-6">
+                <div className="flex items-center gap-2 mb-3">
                   <div className="flex">
                     {[1, 2, 3, 4, 5].map((i) => (
                       <Star
                         key={i}
-                        size={14}
-                        className={i <= r.rating ? "fill-accent text-accent" : "text-muted-foreground"}
+                        size={12}
+                        className={i <= r.rating ? "fill-cognac text-cognac" : "text-espresso/20"}
                       />
                     ))}
                   </div>
-                  <span className="font-medium text-sm">
+                  <span className="font-medium text-xs tracking-widest text-espresso uppercase ml-2">
                     {r.user ? `${r.user.firstname} ${r.user.lastname.charAt(0)}.` : "Anonyme"}
                   </span>
-                  <span className="text-xs text-muted-foreground ml-auto">
+                  <span className="text-[10px] text-espresso/40 ml-auto tracking-widest uppercase">
                     {new Date(r.created_at).toLocaleDateString("fr-FR")}
                   </span>
                 </div>
-                {r.comment && <p className="text-sm leading-relaxed">{r.comment}</p>}
+                {r.comment && <p className="text-xs leading-relaxed text-espresso/80">{r.comment}</p>}
               </div>
             ))
           )}
         </div>
 
         <div>
-          <h4 className="font-serif text-xl mb-4">Laisser un avis</h4>
+          <h4 className="font-serif text-xl mb-6 text-espresso">Laisser un avis</h4>
           {!user ? (
-            <p className="text-sm text-muted-foreground">
-              Veuillez vous <a href="/login" className="underline">connecter</a> pour laisser un avis.
+            <p className="text-xs text-espresso/60 tracking-widest uppercase">
+              Veuillez vous <a href="/login" className="underline hover:text-cognac transition-colors">connecter</a> pour laisser un avis.
             </p>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {error && <p className="text-red-500 text-sm">{error}</p>}
-              {success && <p className="text-green-600 text-sm">{success}</p>}
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {error && <p className="text-red-800 text-[10px] uppercase tracking-widest">{error}</p>}
+              {success && <p className="text-green-800 text-[10px] uppercase tracking-widest">{success}</p>}
               
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] mb-2">Note</label>
+                <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Note</label>
                 <div className="flex gap-1">
                   {[1, 2, 3, 4, 5].map((i) => (
                     <button
@@ -140,7 +140,7 @@ export function ProductReviews({ articleId }: { articleId: string | number }) {
                     >
                       <Star
                         size={24}
-                        className={i <= rating ? "fill-accent text-accent" : "text-muted-foreground"}
+                        className={i <= rating ? "fill-cognac text-cognac" : "text-espresso/20"}
                       />
                     </button>
                   ))}
@@ -148,11 +148,11 @@ export function ProductReviews({ articleId }: { articleId: string | number }) {
               </div>
               
               <div>
-                <label className="block text-[11px] uppercase tracking-[0.2em] mb-2">Commentaire (optionnel)</label>
+                <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Commentaire (optionnel)</label>
                 <textarea
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  className="w-full border border-border p-3 text-sm focus:outline-none focus:border-accent bg-transparent min-h-[100px]"
+                  className="w-full border-b border-espresso/20 p-3 text-sm focus:outline-none focus:border-cognac bg-transparent min-h-[100px] resize-none text-espresso rounded-none"
                   placeholder="Partagez votre expérience avec ce modèle..."
                 />
               </div>
@@ -160,7 +160,7 @@ export function ProductReviews({ articleId }: { articleId: string | number }) {
               <button
                 type="submit"
                 disabled={mutation.isPending}
-                className="bg-primary text-primary-foreground text-xs uppercase tracking-[0.2em] py-3 px-6 hover:bg-[#4A3320] transition-colors disabled:opacity-50"
+                className="bg-espresso text-cream text-[10px] uppercase tracking-[0.3em] font-medium py-4 px-8 hover:bg-cognac transition-colors disabled:opacity-50 rounded-none w-full md:w-auto"
               >
                 {mutation.isPending ? "Envoi..." : "Soumettre"}
               </button>

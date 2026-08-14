@@ -188,7 +188,7 @@ function Checkout() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
+    <div className="min-h-screen bg-cream text-espresso flex flex-col font-sans">
       <SiteNav />
 
       <main className="flex-grow pt-28 pb-0 w-full">
@@ -205,7 +205,7 @@ function Checkout() {
           </div>
 
           {/* ── Progress bar (decorative) ───────────────────────────── */}
-          <div className="w-full h-px bg-border mb-0" />
+          <div className="w-full h-px bg-espresso/10 mb-0" />
 
           {/* ── Two-column layout ───────────────────────────────────── */}
           <div className="flex flex-col lg:flex-row min-h-[calc(100vh-14rem)]">
@@ -359,15 +359,15 @@ function Checkout() {
                 {/* Info / Reassurance strip */}
                 <div className="checkout-reassurance">
                   <div className="checkout-reassurance-item">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
+                    <svg className="w-4 h-4 text-cognac" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
                     <span>Livraison offerte dès 150 €</span>
                   </div>
                   <div className="checkout-reassurance-item">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
+                    <svg className="w-4 h-4 text-cognac" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
                     <span>Retours sous 30 jours</span>
                   </div>
                   <div className="checkout-reassurance-item">
-                    <svg className="w-4 h-4 text-accent" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+                    <svg className="w-4 h-4 text-cognac" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
                     <span>Paiement 100% sécurisé</span>
                   </div>
                 </div>
@@ -376,11 +376,11 @@ function Checkout() {
             </div>
 
             {/* ── RIGHT — Summary panel ──────────────────────────── */}
-            <div className="lg:w-[440px] xl:w-[480px] bg-primary text-primary-foreground flex flex-col">
+            <div className="lg:w-[440px] xl:w-[480px] bg-espresso text-cream flex flex-col">
               <div className="sticky top-20 p-8 md:p-10 flex flex-col h-full">
 
                 {/* Header */}
-                <h2 className="text-[10px] uppercase tracking-[0.3em] opacity-60 mb-8 pb-6 border-b border-white/10">
+                <h2 className="text-[10px] uppercase tracking-[0.3em] opacity-60 mb-8 pb-6 border-b border-cream/10">
                   {t("cart.title", "Votre Sélection")}
                 </h2>
 
@@ -388,7 +388,7 @@ function Checkout() {
                 <div className="flex flex-col gap-6 mb-8 overflow-y-auto max-h-[35vh] pr-1 custom-scrollbar">
                   {items.map((item) => (
                     <div key={item.id} className="flex gap-4 group">
-                      <div className="w-16 h-20 bg-white/5 overflow-hidden flex-shrink-0 relative">
+                      <div className="w-16 h-20 bg-cream/5 overflow-hidden flex-shrink-0 relative">
                         {item.image && (
                           <img
                             src={item.image}
@@ -396,7 +396,7 @@ function Checkout() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                           />
                         )}
-                        <span className="absolute top-1 right-1 bg-white/20 backdrop-blur-sm text-[9px] font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                        <span className="absolute top-1 right-1 bg-cream/20 backdrop-blur-sm text-[9px] font-bold w-5 h-5 flex items-center justify-center rounded-none text-espresso">
                           {item.quantity}
                         </span>
                       </div>
@@ -407,7 +407,7 @@ function Checkout() {
                           {item.size && item.color && " · "}
                           {item.color && item.color}
                         </div>
-                        <div className="text-sm tracking-wide text-accent mt-1">
+                        <div className="text-sm tracking-wide text-cognac mt-1 font-medium">
                           {formatPrice(item.price * item.quantity)}
                         </div>
                       </div>
@@ -416,7 +416,7 @@ function Checkout() {
                 </div>
 
                 {/* Promo code */}
-                <div className="border-t border-white/10 pt-6 mb-6">
+                <div className="border-t border-cream/10 pt-6 mb-6">
                   <label className="text-[9px] uppercase tracking-[0.3em] opacity-50 mb-3 block">
                     Code promotionnel
                   </label>
@@ -424,7 +424,7 @@ function Checkout() {
                     <input
                       type="text"
                       placeholder="ASTRANI10"
-                      className="flex-1 bg-white/5 border border-white/15 border-r-0 py-3 px-4 text-xs uppercase tracking-widest focus:outline-none focus:border-white/40 transition-colors placeholder:text-white/25"
+                      className="flex-1 bg-cream/5 border border-cream/15 border-r-0 py-4 px-4 text-xs uppercase tracking-widest focus:outline-none focus:border-cognac transition-colors placeholder:text-cream/25 rounded-none"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                       onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleApplyPromo())}
@@ -433,7 +433,7 @@ function Checkout() {
                       type="button"
                       onClick={handleApplyPromo}
                       disabled={isApplyingPromo || !promoCode}
-                      className="bg-white/10 hover:bg-white/20 border border-white/15 px-5 text-[9px] uppercase tracking-[0.2em] font-bold transition-colors disabled:opacity-30"
+                      className="bg-cream/10 hover:bg-cream/20 border border-cream/15 px-6 text-[9px] uppercase tracking-[0.2em] font-medium transition-colors disabled:opacity-30 hover:border-cognac rounded-none"
                     >
                       {isApplyingPromo ? "…" : "Appliquer"}
                     </button>
@@ -443,20 +443,20 @@ function Checkout() {
                 </div>
 
                 {/* Totals */}
-                <div className="space-y-3 border-t border-white/10 pt-6">
+                <div className="space-y-4 border-t border-cream/10 pt-6">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] uppercase tracking-[0.2em] opacity-50">Sous-total</span>
                     <span className="text-sm tracking-wide">{formatPrice(totalPrice())}</span>
                   </div>
                   {discountAmount > 0 && (
-                    <div className="flex justify-between items-center text-accent">
+                    <div className="flex justify-between items-center text-cognac">
                       <span className="text-[10px] uppercase tracking-[0.2em]">
                         Réduction ({validPromoCode})
                       </span>
                       <span className="text-sm tracking-wide">− {formatPrice(discountAmount)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between items-end pt-4 border-t border-white/10 mt-4">
+                  <div className="flex justify-between items-end pt-4 border-t border-cream/10 mt-4">
                     <span className="text-[10px] uppercase tracking-[0.2em] font-medium">Total à payer</span>
                     <span className="font-serif text-3xl tracking-wide">{formatPrice(finalTotal)}</span>
                   </div>
@@ -467,7 +467,7 @@ function Checkout() {
                   type="submit"
                   form="checkout-form"
                   disabled={loading}
-                  className="mt-8 w-full bg-background text-foreground py-5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-accent hover:text-primary transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed relative overflow-hidden group"
+                  className="mt-8 w-full bg-cream text-espresso py-5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-cognac hover:text-cream transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed relative overflow-hidden group rounded-none"
                 >
                   <span className="relative z-10">
                     {loading ? (

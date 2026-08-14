@@ -108,33 +108,33 @@ function SuiviCommande() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <SiteNav />
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
-        <div className="w-full max-w-lg bg-secondary/30 p-10 md:p-14">
-          <h1 className="text-3xl md:text-4xl font-serif text-center mb-10">Suivre ma commande</h1>
+        <div className="w-full max-w-lg bg-bone p-10 md:p-14 border border-espresso/10">
+          <h1 className="text-3xl md:text-4xl font-serif text-center mb-10 text-espresso">Suivre ma commande</h1>
           
           {!orderData ? (
             <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-              {error && <div className="bg-red-50 text-red-500 p-4 mb-2 text-sm text-center">{error}</div>}
+              {error && <div className="bg-red-50/50 text-red-500 border border-red-200 p-4 mb-2 text-sm text-center">{error}</div>}
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Numéro de suivi</label>
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Numéro de suivi</label>
                 <input
                   type="text"
                   required
                   placeholder="Ex: ASTR-1A2B3C4D"
-                  className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full placeholder:text-muted-foreground/30"
+                  className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso placeholder:text-espresso/30 rounded-none"
                   value={orderId}
                   onChange={(e) => setOrderId(e.target.value)}
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Adresse e-mail</label>
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Adresse e-mail</label>
                 <input
                   type="email"
                   required
                   placeholder="L'e-mail utilisé lors de l'achat"
-                  className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full placeholder:text-muted-foreground/30"
+                  className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso placeholder:text-espresso/30 rounded-none"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
@@ -142,7 +142,7 @@ function SuiviCommande() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-4 bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50 w-full"
+                className="mt-4 bg-espresso text-cream py-4 text-xs font-medium uppercase tracking-[0.3em] hover:bg-cognac transition-colors disabled:opacity-50 w-full rounded-none"
               >
                 {loading ? "Recherche en cours..." : "Suivre la livraison"}
               </button>
@@ -150,45 +150,45 @@ function SuiviCommande() {
           ) : (
             <div className="space-y-12">
               <div className="text-center">
-                <p className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] mb-4">Statut actuel</p>
-                <div className="flex flex-col items-center justify-center gap-4">
+                <p className="text-[10px] text-espresso/60 uppercase tracking-[0.2em] mb-4">Statut actuel</p>
+                <div className="flex flex-col items-center justify-center gap-4 text-espresso">
                   {getStatusIcon(orderData.order_status)}
                   <h2 className="text-2xl font-serif">{getStatusText(orderData.order_status)}</h2>
                 </div>
               </div>
 
-              <div className="border-t border-border pt-8">
-                <h3 className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-6 text-center">Historique de livraison</h3>
+              <div className="border-t border-espresso/10 pt-8">
+                <h3 className="text-[10px] uppercase tracking-[0.2em] text-espresso/60 mb-6 text-center">Historique de livraison</h3>
                 <div className="space-y-6">
                   {orderData.status_histories && orderData.status_histories.length > 0 ? (
                     orderData.status_histories.map((history: any) => (
-                      <div key={history.id} className="flex gap-6 items-start">
-                        <div className="mt-1.5"><div className="w-1.5 h-1.5 rounded-full bg-accent"></div></div>
+                      <div key={history.id} className="flex gap-6 items-start text-espresso">
+                        <div className="mt-1.5"><div className="w-1.5 h-1.5 rounded-none bg-cognac"></div></div>
                         <div>
                           <p className="text-sm font-medium uppercase tracking-widest">{getStatusText(history.status)}</p>
-                          <p className="text-xs text-muted-foreground tracking-widest mt-1">
+                          <p className="text-xs text-espresso/60 tracking-widest mt-1">
                             {new Date(history.created_at).toLocaleString('fr-FR')}
                           </p>
                         </div>
                       </div>
                     ))
                   ) : (
-                    <p className="text-sm text-center text-muted-foreground tracking-widest">Aucun historique disponible pour le moment.</p>
+                    <p className="text-sm text-center text-espresso/60 tracking-widest">Aucun historique disponible pour le moment.</p>
                   )}
                 </div>
               </div>
 
-              <div className="flex flex-col gap-3 pt-4 border-t border-border">
+              <div className="flex flex-col gap-3 pt-4 border-t border-espresso/10">
                 <button
                   onClick={handleDownloadInvoice}
-                  className="w-full bg-black text-white py-4 text-xs uppercase tracking-[0.2em] hover:bg-gray-800 transition-colors"
+                  className="w-full bg-espresso text-cream py-4 text-xs font-medium uppercase tracking-[0.2em] hover:bg-cognac transition-colors rounded-none"
                 >
                   Télécharger la facture PDF
                 </button>
                 <button
                   onClick={handleEmailInvoice}
                   disabled={sendingEmail}
-                  className="w-full bg-secondary/80 text-foreground py-4 text-xs uppercase tracking-[0.2em] hover:bg-secondary transition-colors disabled:opacity-50"
+                  className="w-full bg-transparent border border-espresso/20 text-espresso py-4 text-xs font-medium uppercase tracking-[0.2em] hover:border-espresso hover:bg-espresso/5 transition-colors disabled:opacity-50 rounded-none"
                 >
                   {sendingEmail ? "Envoi en cours..." : "Recevoir la facture par e-mail"}
                 </button>
@@ -196,7 +196,7 @@ function SuiviCommande() {
 
               <button
                 onClick={() => setOrderData(null)}
-                className="w-full bg-transparent border border-border text-foreground py-4 text-xs uppercase tracking-[0.2em] hover:border-foreground transition-colors"
+                className="w-full bg-transparent text-espresso/60 py-4 text-xs font-medium uppercase tracking-[0.2em] hover:text-espresso transition-colors rounded-none"
               >
                 Chercher une autre commande
               </button>

@@ -57,24 +57,24 @@ export function SiteNav() {
 
   return (
     <>
-      <header className="fixed top-0 z-50 w-full backdrop-blur-md bg-background/90 border-b border-border/40 text-gray-900">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-10 py-5">
-          <div className="flex items-center gap-4">
+      <header className="fixed top-0 z-50 w-full backdrop-blur-xl bg-cream/80 border-b border-espresso/10 transition-all duration-300">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-12 py-4 md:py-6">
+          <div className="flex items-center gap-6">
             <button
-              className="md:hidden hover:text-black transition-colors"
+              className="md:hidden text-espresso hover:text-cognac transition-colors"
               onClick={() => setMobileMenuOpen(true)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
               aria-label="Ouvrir le menu de navigation"
             >
-              <Menu strokeWidth={1.5} size={24} className="text-gray-900" />
+              <Menu strokeWidth={1.5} size={24} />
             </button>
-            <Link to="/" className="font-serif text-2xl tracking-widest text-foreground">
+            <Link to="/" className="font-serif text-3xl md:text-4xl font-medium tracking-[0.2em] text-espresso hover:opacity-80 transition-opacity">
               ASTRANI
             </Link>
           </div>
 
-          <nav className="hidden md:flex items-center gap-10">
+          <nav className="hidden md:flex items-center gap-12">
             {/* COLLECTION DROPDOWN */}
             <div
               className="relative"
@@ -83,46 +83,46 @@ export function SiteNav() {
             >
               <Link
                 to="/collection"
-                className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard transition-colors py-4 inline-block"
-                activeProps={{ className: "text-mustard font-semibold" }}
+                className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4 inline-block"
+                activeProps={{ className: "text-cognac" }}
               >
                 {t('nav.collection')}
               </Link>
 
               {/* Mega-menu / Dropdown */}
               <div
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-0 w-48 bg-background shadow-lg border border-border/20 transition-all duration-300 ease-in-out ${
-                  collectionOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2"
+                className={`absolute top-full left-1/2 -translate-x-1/2 mt-0 w-56 bg-cream shadow-2xl border border-espresso/10 transition-all duration-300 ease-out ${
+                  collectionOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-4"
                 }`}
               >
-                <div className="flex flex-col py-4 text-center text-sm tracking-[0.15em] uppercase">
+                <div className="flex flex-col py-6 text-center text-xs tracking-[0.2em] uppercase space-y-4">
                   <Link
                     to="/collection"
                     search={{ category: "homme" }}
-                    className="py-3 px-4 hover:bg-black/5 hover:text-mustard text-gray-800 transition-colors relative group"
+                    className="py-3 px-4 hover:bg-bone hover:text-cognac text-espresso transition-colors relative group"
                   >
                     <span className="relative inline-block">
                       {t('nav.homme')}
-                      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-mustard transition-all duration-300 group-hover:w-full"></span>
+                      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-cognac transition-all duration-300 group-hover:w-full"></span>
                     </span>
                   </Link>
                   <Link
                     to="/collection"
                     search={{ category: "femme" }}
-                    className="py-3 px-4 hover:bg-black/5 hover:text-mustard text-gray-800 transition-colors relative group"
+                    className="py-3 px-4 hover:bg-bone hover:text-cognac text-espresso transition-colors relative group"
                   >
                     <span className="relative inline-block">
                       {t('nav.femme')}
-                      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-mustard transition-all duration-300 group-hover:w-full"></span>
+                      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-cognac transition-all duration-300 group-hover:w-full"></span>
                     </span>
                   </Link>
                   <Link
                     to="/promotions"
-                    className="py-3 px-4 hover:bg-black/5 hover:text-mustard text-gray-800 transition-colors relative group"
+                    className="py-3 px-4 hover:bg-bone hover:text-cognac text-espresso transition-colors relative group"
                   >
                     <span className="relative inline-block">
                       {t('nav.promotion')}
-                      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-mustard transition-all duration-300 group-hover:w-full"></span>
+                      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-cognac transition-all duration-300 group-hover:w-full"></span>
                     </span>
                   </Link>
                 </div>
@@ -131,22 +131,22 @@ export function SiteNav() {
 
             <Link
               to="/la-marque"
-              className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard transition-colors py-4"
-              activeProps={{ className: "text-mustard font-semibold" }}
+              className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4"
+              activeProps={{ className: "text-cognac" }}
             >
               {t('nav.la_marque')}
             </Link>
             <Link
               to="/partenaires"
-              className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard transition-colors py-4"
-              activeProps={{ className: "text-mustard font-semibold" }}
+              className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4"
+              activeProps={{ className: "text-cognac" }}
             >
               {t('nav.partenaires', 'PARTENAIRES')}
             </Link>
             <Link
               to="/contact"
-              className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard transition-colors py-4"
-              activeProps={{ className: "text-mustard font-semibold" }}
+              className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4"
+              activeProps={{ className: "text-cognac" }}
             >
               {t('nav.contact', 'CONTACT')}
             </Link>
@@ -155,74 +155,74 @@ export function SiteNav() {
           <div className="flex items-center gap-6">
             <div className="hidden md:flex items-center gap-3 mr-4">
               <DropdownMenu>
-                <DropdownMenuTrigger className="bg-[#D4AF37] text-white hover:bg-[#b5952f] transition-colors px-3 py-1.5 rounded-sm text-[10px] font-semibold tracking-widest uppercase outline-none">
+                <DropdownMenuTrigger className="bg-transparent border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors px-3 py-1.5 rounded-none text-[10px] font-medium tracking-[0.2em] uppercase outline-none">
                   {language}
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-[80px]">
-                  <DropdownMenuItem onClick={() => setLanguage('fr')} className="text-xs uppercase tracking-widest cursor-pointer">
+                <DropdownMenuContent align="end" className="min-w-[80px] rounded-none border-espresso/20 shadow-xl bg-cream">
+                  <DropdownMenuItem onClick={() => setLanguage('fr')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
                     FR
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setLanguage('en')} className="text-xs uppercase tracking-widest cursor-pointer">
+                  <DropdownMenuItem onClick={() => setLanguage('en')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
                     EN
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
               <DropdownMenu>
-                <DropdownMenuTrigger className="bg-[#D4AF37] text-white hover:bg-[#b5952f] transition-colors px-3 py-1.5 rounded-sm text-[10px] font-semibold tracking-widest uppercase outline-none">
+                <DropdownMenuTrigger className="bg-transparent border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors px-3 py-1.5 rounded-none text-[10px] font-medium tracking-[0.2em] uppercase outline-none">
                   {currency}
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="min-w-[80px]">
-                  <DropdownMenuItem onClick={() => setCurrency('FCFA')} className="text-xs uppercase tracking-widest cursor-pointer">
+                <DropdownMenuContent align="end" className="min-w-[80px] rounded-none border-espresso/20 shadow-xl bg-cream">
+                  <DropdownMenuItem onClick={() => setCurrency('FCFA')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
                     FCFA
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setCurrency('EUR')} className="text-xs uppercase tracking-widest cursor-pointer">
+                  <DropdownMenuItem onClick={() => setCurrency('EUR')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
                     EUR
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setCurrency('USD')} className="text-xs uppercase tracking-widest cursor-pointer">
+                  <DropdownMenuItem onClick={() => setCurrency('USD')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
                     USD
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
-            <button onClick={() => setSearchOpen(true)} className="hover:text-black transition-colors" aria-label="Recherche">
-              <Search strokeWidth={1} size={20} className="text-gray-900" />
+            <button onClick={() => setSearchOpen(true)} className="text-espresso hover:text-cognac transition-colors" aria-label="Recherche">
+              <Search strokeWidth={1} size={22} />
             </button>
 
             {user ? (
               <div className="relative group cursor-pointer hidden sm:block">
-                <User strokeWidth={1} size={20} className="text-gray-900" />
-                <div className="absolute top-full right-0 mt-2 w-40 bg-background shadow-lg border border-border/20 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-2">
-                  <span className="text-xs text-center text-gray-800 mb-2 truncate px-2">{user.firstname}</span>
+                <User strokeWidth={1} size={22} className="text-espresso group-hover:text-cognac transition-colors" />
+                <div className="absolute top-full right-0 mt-4 w-48 bg-cream shadow-2xl border border-espresso/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-4">
+                  <span className="text-xs text-center text-espresso font-medium tracking-wide mb-3 truncate px-4">{user.firstname}</span>
                   <Link
                     to="/profile"
-                    className="text-xs text-center uppercase tracking-[0.1em] text-gray-800 hover:text-black py-2 hover:bg-gray-50"
+                    className="text-[10px] text-center uppercase tracking-[0.2em] text-espresso hover:text-cognac py-3 hover:bg-bone transition-colors"
                   >
                     {t('common.profile', 'Mon Compte')}
                   </Link>
                   <Link
                     to="/profile/orders"
-                    className="text-xs text-center uppercase tracking-[0.1em] text-gray-800 hover:text-black py-2 hover:bg-gray-50"
+                    className="text-[10px] text-center uppercase tracking-[0.2em] text-espresso hover:text-cognac py-3 hover:bg-bone transition-colors"
                   >
                     {t('common.my_orders')}
                   </Link>
                   <button
                     onClick={logout}
-                    className="text-xs uppercase tracking-[0.1em] text-gray-800 hover:text-black py-2 hover:bg-gray-50"
+                    className="text-[10px] text-center uppercase tracking-[0.2em] text-espresso hover:text-cognac py-3 hover:bg-bone transition-colors"
                   >
                     {t('common.logout', 'Déconnexion')}
                   </button>
                 </div>
               </div>
             ) : (
-              <Link to="/login" className="hover:text-black transition-colors hidden sm:block" aria-label="Connexion">
-                <User strokeWidth={1} size={20} className="text-gray-900" />
+              <Link to="/login" className="text-espresso hover:text-cognac transition-colors hidden sm:block" aria-label="Connexion">
+                <User strokeWidth={1} size={22} />
               </Link>
             )}
 
-            <button onClick={toggleCart} className="hover:text-mustard transition-colors flex items-center gap-2" aria-label="Panier">
-              <ShoppingBag strokeWidth={1} size={20} className="text-gray-900 hover:text-mustard transition-colors" />
-              <span className="text-xs tracking-widest text-gray-900">({totalItems()})</span>
+            <button onClick={toggleCart} className="text-espresso hover:text-cognac transition-colors flex items-center gap-2 group" aria-label="Panier">
+              <ShoppingBag strokeWidth={1} size={22} className="group-hover:text-cognac transition-colors" />
+              <span className="text-[10px] tracking-widest font-medium">({totalItems()})</span>
             </button>
           </div>
         </div>
@@ -231,17 +231,17 @@ export function SiteNav() {
       {/* Mobile Navigation Overlay */}
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-[60] bg-background transform transition-transform duration-300 ease-in-out flex flex-col md:hidden ${
+        className={`fixed inset-0 z-[60] bg-cream transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col md:hidden ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         aria-hidden={!mobileMenuOpen}
         role="dialog"
         aria-label="Menu principal"
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-border/40">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-espresso/10">
           <Link
             to="/"
-            className="font-serif text-2xl tracking-widest text-foreground"
+            className="font-serif text-3xl tracking-[0.2em] text-espresso"
             onClick={() => setMobileMenuOpen(false)}
           >
             ASTRANI
@@ -249,22 +249,22 @@ export function SiteNav() {
           <button
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Fermer le menu"
-            className="hover:text-black transition-colors"
+            className="text-espresso hover:text-cognac transition-colors"
           >
-            <X strokeWidth={1.5} size={24} className="text-gray-900" />
+            <X strokeWidth={1.5} size={24} />
           </button>
         </div>
 
         <div className="flex flex-col px-6 py-8 gap-8 overflow-y-auto">
           <div className="flex flex-col gap-4">
-            <span className="text-sm tracking-[0.15em] uppercase text-gray-500 font-semibold">{t('nav.collection')}</span>
-            <div className="flex flex-col gap-4 pl-4 border-l border-border/40">
+            <span className="text-xs tracking-[0.2em] uppercase text-espresso/50 font-medium">{t('nav.collection')}</span>
+            <div className="flex flex-col gap-6 pl-4 border-l border-espresso/10">
               <Link
                 to="/collection"
                 search={{ category: "homme" }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-lg tracking-widest uppercase text-gray-800 hover:text-mustard"
-                activeProps={{ className: "text-mustard font-semibold" }}
+                className="text-lg font-serif tracking-widest text-espresso hover:text-cognac transition-colors"
+                activeProps={{ className: "text-cognac" }}
               >
                 {t('nav.homme')}
               </Link>
@@ -272,16 +272,16 @@ export function SiteNav() {
                 to="/collection"
                 search={{ category: "femme" }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-lg tracking-widest uppercase text-gray-800 hover:text-mustard"
-                activeProps={{ className: "text-mustard font-semibold" }}
+                className="text-lg font-serif tracking-widest text-espresso hover:text-cognac transition-colors"
+                activeProps={{ className: "text-cognac" }}
               >
                 {t('nav.femme')}
               </Link>
               <Link
                 to="/promotions"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-lg tracking-widest uppercase text-gray-800 hover:text-mustard"
-                activeProps={{ className: "text-mustard font-semibold" }}
+                className="text-lg font-serif tracking-widest text-espresso hover:text-cognac transition-colors"
+                activeProps={{ className: "text-cognac" }}
               >
                 {t('nav.promotion')}
               </Link>
@@ -291,45 +291,45 @@ export function SiteNav() {
           <Link
             to="/la-marque"
             onClick={() => setMobileMenuOpen(false)}
-            className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard font-semibold"
-            activeProps={{ className: "text-mustard" }}
+            className="text-xs tracking-[0.2em] uppercase text-espresso hover:text-cognac font-medium transition-colors"
+            activeProps={{ className: "text-cognac" }}
           >
             {t('nav.la_marque')}
           </Link>
           <Link
             to="/partenaires"
             onClick={() => setMobileMenuOpen(false)}
-            className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard font-semibold"
-            activeProps={{ className: "text-mustard" }}
+            className="text-xs tracking-[0.2em] uppercase text-espresso hover:text-cognac font-medium transition-colors"
+            activeProps={{ className: "text-cognac" }}
           >
             {t('nav.partenaires', 'PARTENAIRES')}
           </Link>
           <Link
             to="/contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-mustard font-semibold"
-            activeProps={{ className: "text-mustard" }}
+            className="text-xs tracking-[0.2em] uppercase text-espresso hover:text-cognac font-medium transition-colors"
+            activeProps={{ className: "text-cognac" }}
           >
             {t('nav.contact', 'CONTACT')}
           </Link>
           
-          <div className="h-px bg-border/40 my-2"></div>
+          <div className="h-px bg-espresso/10 my-2"></div>
           
           {user ? (
             <div className="flex flex-col gap-4">
-              <span className="text-sm tracking-[0.15em] uppercase text-gray-500 font-semibold">{t('common.my_account')}</span>
-              <div className="flex flex-col gap-4 pl-4 border-l border-border/40">
+              <span className="text-xs tracking-[0.2em] uppercase text-espresso/50 font-medium">{t('common.my_account')}</span>
+              <div className="flex flex-col gap-6 pl-4 border-l border-espresso/10">
                 <Link
                   to="/profile"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-lg tracking-widest uppercase text-gray-800 hover:text-black"
+                  className="text-lg font-serif tracking-widest text-espresso hover:text-cognac transition-colors"
                 >
                   {t('common.profile_of')} {user.firstname}
                 </Link>
                 <Link
                   to="/profile/orders"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-lg tracking-widest uppercase text-gray-800 hover:text-black"
+                  className="text-lg font-serif tracking-widest text-espresso hover:text-cognac transition-colors"
                 >
                   {t('common.my_orders')}
                 </Link>
@@ -338,7 +338,7 @@ export function SiteNav() {
                     logout();
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left text-lg tracking-widest uppercase text-gray-800 hover:text-black"
+                  className="text-left text-lg font-serif tracking-widest text-espresso hover:text-cognac transition-colors"
                 >
                   {t('common.logout', 'Déconnexion')}
                 </button>
@@ -348,39 +348,39 @@ export function SiteNav() {
             <Link
               to="/login"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-sm tracking-[0.15em] uppercase text-gray-800 hover:text-black font-semibold"
+              className="text-xs tracking-[0.2em] uppercase text-espresso hover:text-cognac font-medium transition-colors"
             >
               {t('common.login')} / {t('common.register')}
             </Link>
           )}
 
-          <div className="mt-4 flex gap-4 pt-8 border-t border-border/40">
+          <div className="mt-4 flex gap-4 pt-8 border-t border-espresso/10">
             <DropdownMenu>
-              <DropdownMenuTrigger className="bg-[#D4AF37] text-white hover:bg-[#b5952f] transition-colors px-4 py-2 rounded-sm text-xs font-semibold tracking-widest uppercase outline-none flex-1 text-center">
+              <DropdownMenuTrigger className="bg-transparent border border-espresso/20 text-espresso hover:text-cognac hover:border-cognac transition-colors px-4 py-3 rounded-none text-xs font-medium tracking-[0.2em] uppercase outline-none flex-1 text-center">
                 {t('common.language')} : {language}
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="min-w-[120px]">
-                <DropdownMenuItem onClick={() => setLanguage('fr')} className="text-xs uppercase tracking-widest cursor-pointer justify-center">
+              <DropdownMenuContent align="center" className="min-w-[120px] rounded-none border-espresso/20 shadow-xl bg-cream">
+                <DropdownMenuItem onClick={() => setLanguage('fr')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
                   FR
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLanguage('en')} className="text-xs uppercase tracking-widest cursor-pointer justify-center">
+                <DropdownMenuItem onClick={() => setLanguage('en')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
                   EN
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
             <DropdownMenu>
-              <DropdownMenuTrigger className="bg-[#D4AF37] text-white hover:bg-[#b5952f] transition-colors px-4 py-2 rounded-sm text-xs font-semibold tracking-widest uppercase outline-none flex-1 text-center">
+              <DropdownMenuTrigger className="bg-transparent border border-espresso/20 text-espresso hover:text-cognac hover:border-cognac transition-colors px-4 py-3 rounded-none text-xs font-medium tracking-[0.2em] uppercase outline-none flex-1 text-center">
                 {t('common.currency')} : {currency}
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="min-w-[120px]">
-                <DropdownMenuItem onClick={() => setCurrency('FCFA')} className="text-xs uppercase tracking-widest cursor-pointer justify-center">
+              <DropdownMenuContent align="center" className="min-w-[120px] rounded-none border-espresso/20 shadow-xl bg-cream">
+                <DropdownMenuItem onClick={() => setCurrency('FCFA')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
                   FCFA
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setCurrency('EUR')} className="text-xs uppercase tracking-widest cursor-pointer justify-center">
+                <DropdownMenuItem onClick={() => setCurrency('EUR')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
                   EUR
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setCurrency('USD')} className="text-xs uppercase tracking-widest cursor-pointer justify-center">
+                <DropdownMenuItem onClick={() => setCurrency('USD')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
                   USD
                 </DropdownMenuItem>
               </DropdownMenuContent>

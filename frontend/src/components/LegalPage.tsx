@@ -138,37 +138,64 @@ export function LegalPage({ slug }: { slug: string }) {
   const processedHtml = addIdsToHeadings(rawHtml);
 
   return (
-    <div className="legal-page">
+    <div className="min-h-screen bg-cream">
       {/* Hero Header */}
-      <header className="legal-hero">
-        <div className="legal-hero-inner">
-          <p className="legal-hero-eyebrow">Documents légaux</p>
-          <h1 className="legal-hero-title">{page.title}</h1>
-          <div className="legal-hero-divider" />
+      <header className="pt-32 pb-16 px-6 md:px-12 bg-espresso text-cream text-center">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-cognac mb-4 font-medium">Documents légaux</p>
+          <h1 className="font-serif text-4xl md:text-5xl">{page.title}</h1>
+          <div className="w-16 h-px bg-cognac mx-auto mt-8 opacity-60" />
         </div>
       </header>
 
       {/* Content Area */}
-      <div className="legal-layout">
+      <div className="mx-auto max-w-[1200px] px-6 md:px-12 py-16 md:py-24 flex flex-col md:flex-row gap-12 lg:gap-24 items-start">
         {/* Sticky Sidebar TOC */}
         {toc.length > 0 && (
-          <aside className="legal-sidebar">
-            <TableOfContents items={toc} activeId={activeId} />
+          <aside className="md:w-64 shrink-0 md:sticky md:top-32 hidden md:block border-l border-espresso/10 pl-6">
+            <nav>
+              <p className="text-[10px] uppercase tracking-[0.3em] font-medium text-espresso mb-6">Sommaire</p>
+              <ul className="space-y-4">
+                {toc.map((item) => (
+                  <li key={item.id} className={item.level === 3 ? 'ml-4' : ''}>
+                    <a
+                      href={`#${item.id}`}
+                      className={`text-xs uppercase tracking-widest transition-colors ${activeId === item.id ? 'text-cognac font-medium' : 'text-espresso/60 hover:text-espresso'}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                    >
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </aside>
         )}
 
         {/* Main Content */}
-        <main className="legal-content" ref={contentRef}>
+        <main className="flex-1 min-w-0" ref={contentRef}>
           {rawHtml ? (
             <div
-              className="legal-prose"
+              className="prose prose-neutral max-w-none text-sm text-espresso/80 leading-relaxed font-sans
+                prose-headings:font-serif prose-headings:text-espresso prose-headings:font-normal
+                prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-6
+                prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4
+                prose-p:mb-6 prose-a:text-cognac hover:prose-a:text-espresso prose-a:transition-colors
+                prose-strong:text-espresso prose-strong:font-medium
+                prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2
+                [&>*:first-child]:mt-0"
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(processedHtml) }}
             />
           ) : (
-            <p className="legal-empty">Ce contenu est en cours de rédaction.</p>
+            <p className="text-sm text-espresso/60 tracking-wide">Ce contenu est en cours de rédaction.</p>
           )}
-          <div className="legal-back">
-            <button onClick={() => window.history.back()}>← Retour</button>
+          <div className="mt-16 pt-8 border-t border-espresso/10">
+            <button onClick={() => window.history.back()} className="text-[10px] uppercase tracking-[0.25em] text-espresso hover:text-cognac transition-colors flex items-center gap-2">
+              <span className="transition-transform group-hover:-translate-x-1">←</span> Retour
+            </button>
           </div>
         </main>
       </div>

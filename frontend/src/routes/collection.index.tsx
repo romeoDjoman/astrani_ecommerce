@@ -109,28 +109,28 @@ function CollectionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F8F6] text-foreground pt-32 pb-24">
+    <div className="min-h-screen bg-cream text-espresso pt-32 pb-24">
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
       </Helmet>
       <section className="px-6 text-center max-w-4xl mx-auto mb-10">
         <FadeIn direction="up">
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">{t('collection_index.explore')}</p>
-          <h1 className="font-serif text-4xl md:text-6xl uppercase tracking-widest mb-12 text-[#2A221C]">
+          <p className="text-[10px] uppercase tracking-[0.35em] text-cognac mb-6 font-medium">{t('collection_index.explore')}</p>
+          <h1 className="font-serif text-4xl md:text-6xl uppercase tracking-widest mb-12 text-espresso">
             {t('collection_index.title')}
           </h1>
           
           <div className="flex flex-col items-center gap-8">
-            <div className="flex bg-white/50 p-1 rounded-full border border-gray-200">
+            <div className="flex bg-cream/50 p-1 rounded-none border border-espresso/10">
               {[{ key: "Tous", label: t('collection_index.all') }, { key: "Femme", label: t('collection_index.women') }, { key: "Homme", label: t('collection_index.men') }].map((gender) => (
                 <button
                   key={gender.key}
                   onClick={() => setActiveGender(gender.key)}
-                  className={`px-8 py-2.5 rounded-full text-xs uppercase tracking-[0.2em] transition-all duration-300 ${
+                  className={`px-8 py-2.5 rounded-none text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
                     activeGender === gender.key 
-                      ? "bg-[#2A221C] text-white shadow-md" 
-                      : "text-gray-500 hover:text-gray-900"
+                      ? "bg-espresso text-cream shadow-md" 
+                      : "text-espresso/50 hover:text-espresso"
                   }`}
                 >
                   {gender.label}
@@ -144,10 +144,10 @@ function CollectionPage() {
                   <button
                     key={type}
                     onClick={() => setActiveType(type)}
-                    className={`text-[11px] uppercase tracking-[0.2em] pb-1 border-b transition-colors ${
+                    className={`text-[10px] uppercase tracking-[0.2em] pb-1 border-b transition-colors ${
                       activeType === type 
-                        ? "border-[#2A221C] text-[#2A221C] font-semibold" 
-                        : "border-transparent text-gray-400 hover:text-gray-900"
+                        ? "border-espresso text-espresso font-medium" 
+                        : "border-transparent text-espresso/40 hover:text-espresso"
                     }`}
                   >
                     {type}
@@ -161,57 +161,57 @@ function CollectionPage() {
 
       {/* FILTERS TOGGLE */}
       <section className="px-6 max-w-[1400px] mx-auto mb-10">
-        <div className="flex justify-between items-center border-b border-border pb-4">
-          <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{filteredProducts.length === 1 ? t('collection_index.model_count', { count: filteredProducts.length }) : t('collection_index.models_count', { count: filteredProducts.length })}</span>
+        <div className="flex justify-between items-center border-b border-espresso/20 pb-4">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">{filteredProducts.length === 1 ? t('collection_index.model_count', { count: filteredProducts.length }) : t('collection_index.models_count', { count: filteredProducts.length })}</span>
           <button 
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] hover:text-accent transition-colors"
+            className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] hover:text-cognac transition-colors"
           >
-            <SlidersHorizontal size={16} />
+            <SlidersHorizontal size={14} />
             {t('collection_index.filters')}
           </button>
         </div>
 
         {/* ADVANCED FILTERS PANEL */}
         {showFilters && (
-          <FadeIn className="py-8 grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-border bg-white/30 p-6 mt-4">
+          <FadeIn className="py-8 grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-espresso/20 bg-cream/30 p-6 mt-4 rounded-none">
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">{t('collection_index.min_price')}</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-4 text-espresso/50">{t('collection_index.min_price')}</label>
               <input 
                 type="number" 
                 placeholder="0"
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors"
+                className="w-full bg-transparent border-b border-espresso/20 pb-2 outline-none text-sm focus:border-espresso transition-colors rounded-none"
               />
             </div>
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">{t('collection_index.max_price')}</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-4 text-espresso/50">{t('collection_index.max_price')}</label>
               <input 
                 type="number" 
                 placeholder="1000000"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors"
+                className="w-full bg-transparent border-b border-espresso/20 pb-2 outline-none text-sm focus:border-espresso transition-colors rounded-none"
               />
             </div>
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">{t('collection_index.size')}</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-4 text-espresso/50">{t('collection_index.size')}</label>
               <select 
                 value={selectedSize}
                 onChange={(e) => setSelectedSize(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors appearance-none cursor-pointer"
+                className="w-full bg-transparent border-b border-espresso/20 pb-2 outline-none text-sm focus:border-espresso transition-colors appearance-none cursor-pointer rounded-none"
               >
                 <option value="">{t('collection_index.all_feminine')}</option>
                 {allSizes.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.2em] mb-4 text-muted-foreground">{t('collection_index.color')}</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-4 text-espresso/50">{t('collection_index.color')}</label>
               <select 
                 value={selectedColor}
                 onChange={(e) => setSelectedColor(e.target.value)}
-                className="w-full bg-transparent border-b border-border pb-2 outline-none text-sm focus:border-foreground transition-colors appearance-none cursor-pointer"
+                className="w-full bg-transparent border-b border-espresso/20 pb-2 outline-none text-sm focus:border-espresso transition-colors appearance-none cursor-pointer rounded-none"
               >
                 <option value="">{t('collection_index.all_feminine')}</option>
                 {allColors.map(c => <option key={c} value={c}>{c}</option>)}
@@ -221,7 +221,7 @@ function CollectionPage() {
               {(minPrice || maxPrice || selectedSize || selectedColor) && (
                 <button 
                   onClick={resetFilters}
-                  className="text-[11px] uppercase tracking-[0.2em] flex items-center gap-2 hover:text-accent"
+                  className="text-[10px] uppercase tracking-[0.2em] flex items-center gap-2 hover:text-cognac transition-colors"
                 >
                   <X size={14} />
                   {t('collection_index.clear_filters')}
@@ -236,10 +236,10 @@ function CollectionPage() {
       <section className="w-full px-6 md:px-10 max-w-[1400px] mx-auto">
         {filteredProducts.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-sm text-gray-500 uppercase tracking-widest">{t('collection_index.no_results')}</p>
+            <p className="text-[10px] text-espresso/50 uppercase tracking-widest">{t('collection_index.no_results')}</p>
             <button 
               onClick={resetFilters}
-              className="mt-6 border-b border-black pb-1 text-xs uppercase tracking-widest"
+              className="mt-6 border-b border-espresso pb-1 text-[10px] uppercase tracking-widest hover:text-cognac hover:border-cognac transition-colors"
             >
               {t('collection_index.reset_filters')}
             </button>
@@ -253,7 +253,7 @@ function CollectionPage() {
                   params={{ slug: product.slug }}
                   className="block h-full"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-white mb-6">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-bone mb-8 group-hover:shadow-2xl transition-all duration-700">
                     <img 
                       src={product.packshot_url} 
                       alt={product.name} 
@@ -266,21 +266,21 @@ function CollectionPage() {
                         className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                     )}
-                    <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 flex items-center justify-center">
-                      <span className="bg-white/90 backdrop-blur-sm text-black px-6 py-3 text-[10px] uppercase tracking-[0.2em] transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                    <div className="absolute inset-0 bg-espresso/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 flex items-center justify-center">
+                      <span className="bg-cream/95 backdrop-blur-sm text-espresso border border-espresso/10 px-8 py-3 text-[10px] font-medium uppercase tracking-[0.2em] transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 hover:bg-cognac hover:text-white">
                         {t('collection_index.discover')}
                       </span>
                     </div>
                   </div>
 
-                  <div className="text-center">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-2">
+                  <div className="text-center px-4">
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-espresso/50 mb-3 font-medium">
                       {product.sub_category || product.category || product.parent_category}
                     </p>
-                    <h2 className="font-serif text-2xl text-[#2A221C] mb-3 group-hover:text-accent transition-colors">
+                    <h2 className="font-serif text-3xl text-espresso mb-3 group-hover:text-cognac transition-colors">
                       {product.name}
                     </h2>
-                    <p className="text-sm font-medium tracking-wide text-gray-900">
+                    <p className="text-sm font-light text-espresso/70 tracking-wide">
                       {formatPrice(product.price)}
                     </p>
                   </div>

@@ -56,34 +56,34 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <SiteNav />
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
-        <div className="w-full max-w-md bg-secondary/30 p-10 md:p-14">
-          <h1 className="text-3xl md:text-4xl font-serif text-center mb-10">Connexion</h1>
-          {error && <div className="bg-red-50 text-red-500 p-4 mb-6 text-sm text-center">{error}</div>}
+        <div className="w-full max-w-md bg-cream p-10 md:p-14 border border-espresso/10">
+          <h1 className="text-3xl md:text-4xl font-serif text-center mb-10 text-espresso">Connexion</h1>
+          {error && <div className="bg-red-50/50 text-red-500 border border-red-200 p-4 mb-6 text-sm text-center">{error}</div>}
           <form onSubmit={handleSubmit} className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Email</label>
+              <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Email</label>
               <input
                 type="email"
                 required
-                className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div className="flex flex-col gap-2">
               <div className="flex justify-between items-center">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Mot de passe</label>
-                <Link to="/forgot-password" tabIndex={-1} className="text-[10px] uppercase tracking-[0.1em] text-foreground/60 hover:text-foreground transition-colors">
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Mot de passe</label>
+                <Link to="/forgot-password" tabIndex={-1} className="text-[10px] uppercase tracking-[0.1em] text-espresso/50 hover:text-cognac transition-colors">
                   Oublié ?
                 </Link>
               </div>
               <input
                 type="password"
                 required
-                className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full"
+                className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -91,16 +91,16 @@ function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-4 bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50 w-full"
+              className="mt-4 bg-espresso text-cream py-4 text-xs font-medium uppercase tracking-[0.3em] hover:bg-cognac transition-colors disabled:opacity-50 w-full rounded-none"
             >
               {loading ? "Connexion..." : "Se connecter"}
             </button>
           </form>
 
           <div className="mt-8 flex items-center justify-center gap-4">
-            <div className="h-[1px] bg-border flex-grow"></div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">ou</span>
-            <div className="h-[1px] bg-border flex-grow"></div>
+            <div className="h-[1px] bg-espresso/10 flex-grow"></div>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-espresso/40">ou</span>
+            <div className="h-[1px] bg-espresso/10 flex-grow"></div>
           </div>
 
           <button
@@ -109,7 +109,7 @@ function Login() {
               const data = await res.json();
               if (data.url) window.location.href = data.url;
             }}
-            className="mt-8 w-full bg-transparent border border-border text-foreground py-4 text-xs tracking-[0.1em] hover:border-foreground transition-colors flex justify-center items-center gap-3"
+            className="mt-8 w-full bg-transparent border border-espresso/20 text-espresso py-4 text-xs font-medium tracking-[0.1em] hover:border-espresso hover:bg-espresso/5 transition-colors flex justify-center items-center gap-3 rounded-none"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -120,9 +120,9 @@ function Login() {
             Continuer avec Google
           </button>
 
-          <div className="mt-10 text-center text-xs tracking-widest text-muted-foreground">
+          <div className="mt-10 text-center text-xs tracking-widest text-espresso/60">
             Pas encore de compte ?{" "}
-            <Link to="/register" search={search} className="text-foreground hover:text-accent transition-colors underline underline-offset-4">
+            <Link to="/register" search={search} className="text-espresso hover:text-cognac transition-colors underline underline-offset-4 font-medium">
               Créer un compte
             </Link>
           </div>

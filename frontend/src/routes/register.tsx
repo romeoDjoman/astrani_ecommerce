@@ -84,35 +84,35 @@ function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <SiteNav />
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
-        <div className="w-full max-w-2xl bg-secondary/30 p-10 md:p-14">
-          <h1 className="text-3xl md:text-4xl font-serif text-center mb-10">Créer un compte</h1>
-          {error && <div className="bg-red-50 text-red-500 p-4 mb-6 text-sm text-center">{error}</div>}
+        <div className="w-full max-w-2xl bg-cream p-10 md:p-14 border border-espresso/10">
+          <h1 className="text-3xl md:text-4xl font-serif text-center mb-10 text-espresso">Créer un compte</h1>
+          {error && <div className="bg-red-50/50 text-red-500 border border-red-200 p-4 mb-6 text-sm text-center">{error}</div>}
           <form onSubmit={handleSubmit} className="flex flex-col gap-10">
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
               {/* Informations personnelles */}
               <div className="flex flex-col gap-6">
-                <h2 className="text-xs uppercase tracking-[0.3em] text-muted-foreground border-b border-border pb-4 mb-2">Informations personnelles</h2>
+                <h2 className="text-xs uppercase tracking-[0.3em] text-espresso/60 border-b border-espresso/20 pb-4 mb-2 font-medium">Informations personnelles</h2>
                 <div className="grid grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
-                    <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Prénom</label>
-                    <input type="text" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={firstname} onChange={(e) => setFirstname(e.target.value)} />
+                    <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Prénom</label>
+                    <input type="text" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none" value={firstname} onChange={(e) => setFirstname(e.target.value)} />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Nom</label>
-                    <input type="text" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={lastname} onChange={(e) => setLastname(e.target.value)} />
+                    <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Nom</label>
+                    <input type="text" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none" value={lastname} onChange={(e) => setLastname(e.target.value)} />
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Email</label>
-                  <input type="email" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Email</label>
+                  <input type="email" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Téléphone</label>
-                  <div className="border-b border-border pb-1">
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Téléphone</label>
+                  <div className="border-b border-espresso/20 pb-1 text-espresso">
                     <PhoneInput
                       defaultCountry="CI"
                       international
@@ -128,32 +128,32 @@ function Register() {
 
               {/* Adresse et Sécurité */}
               <div className="flex flex-col gap-6">
-                <h2 className="text-xs uppercase tracking-[0.3em] text-muted-foreground border-b border-border pb-4 mb-2">Adresse & Sécurité</h2>
+                <h2 className="text-xs uppercase tracking-[0.3em] text-espresso/60 border-b border-espresso/20 pb-4 mb-2 font-medium">Adresse & Sécurité</h2>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Adresse</label>
-                  <input type="text" className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={address} onChange={(e) => setAddress(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Adresse</label>
+                  <input type="text" className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none" value={address} onChange={(e) => setAddress(e.target.value)} />
                 </div>
                 <div className="grid grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
-                    <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Ville</label>
-                    <input type="text" className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={city} onChange={(e) => setCity(e.target.value)} />
+                    <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Ville</label>
+                    <input type="text" className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none" value={city} onChange={(e) => setCity(e.target.value)} />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Code Postal</label>
-                    <input type="text" placeholder="Optionnel" className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full placeholder:text-[10px] placeholder:uppercase placeholder:tracking-[0.2em]" value={postalCode} onChange={(e) => setPostalCode(e.target.value)} />
+                    <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Code Postal</label>
+                    <input type="text" placeholder="Optionnel" className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso placeholder:text-espresso/30 placeholder:text-[10px] placeholder:uppercase placeholder:tracking-[0.2em] rounded-none" value={postalCode} onChange={(e) => setPostalCode(e.target.value)} />
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Pays</label>
-                  <input type="text" className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={country} onChange={(e) => setCountry(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Pays</label>
+                  <input type="text" className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none" value={country} onChange={(e) => setCountry(e.target.value)} />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Mot de passe</label>
-                  <input type="password" required minLength={8} className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={password} onChange={(e) => setPassword(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Mot de passe</label>
+                  <input type="password" required minLength={8} className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none" value={password} onChange={(e) => setPassword(e.target.value)} />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Confirmer mot de passe</label>
-                  <input type="password" required minLength={8} className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={passwordConfirmation} onChange={(e) => setPasswordConfirmation(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Confirmer mot de passe</label>
+                  <input type="password" required minLength={8} className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso rounded-none" value={passwordConfirmation} onChange={(e) => setPasswordConfirmation(e.target.value)} />
                 </div>
               </div>
             </div>
@@ -161,16 +161,16 @@ function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="mt-6 w-full bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50"
+              className="mt-6 w-full bg-espresso text-cream py-4 text-xs font-medium uppercase tracking-[0.3em] hover:bg-cognac transition-colors disabled:opacity-50 rounded-none"
             >
               {loading ? "Création du compte..." : "S'inscrire"}
             </button>
           </form>
 
           <div className="mt-10 flex items-center justify-center gap-4">
-            <div className="h-[1px] bg-border flex-grow"></div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">ou</span>
-            <div className="h-[1px] bg-border flex-grow"></div>
+            <div className="h-[1px] bg-espresso/10 flex-grow"></div>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-espresso/40">ou</span>
+            <div className="h-[1px] bg-espresso/10 flex-grow"></div>
           </div>
 
           <button
@@ -179,7 +179,7 @@ function Register() {
               const data = await res.json();
               if (data.url) window.location.href = data.url;
             }}
-            className="mt-8 w-full bg-transparent border border-border text-foreground py-4 text-xs tracking-[0.1em] hover:border-foreground transition-colors flex justify-center items-center gap-3"
+            className="mt-8 w-full bg-transparent border border-espresso/20 text-espresso py-4 text-xs font-medium tracking-[0.1em] hover:border-espresso hover:bg-espresso/5 transition-colors flex justify-center items-center gap-3 rounded-none"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -190,9 +190,9 @@ function Register() {
             S'inscrire avec Google
           </button>
 
-          <div className="mt-10 text-center text-xs tracking-widest text-muted-foreground">
+          <div className="mt-10 text-center text-xs tracking-widest text-espresso/60">
             Déjà un compte ?{" "}
-            <Link to="/login" search={search} className="text-foreground hover:text-accent transition-colors underline underline-offset-4">
+            <Link to="/login" search={search} className="text-espresso hover:text-cognac transition-colors underline underline-offset-4 font-medium">
               Se connecter
             </Link>
           </div>

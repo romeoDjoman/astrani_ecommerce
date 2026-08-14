@@ -53,9 +53,9 @@ function AuthCallback() {
   }, [search.token, navigate, setToken, setUser])
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center">
-      <Loader2 className="w-10 h-10 animate-spin text-primary mb-4" />
-      <p className="text-gray-500 font-medium">Connexion en cours...</p>
+    <div className="min-h-screen bg-cream flex flex-col items-center justify-center">
+      <Loader2 className="w-10 h-10 animate-spin text-cognac mb-4" />
+      <p className="text-[10px] uppercase tracking-[0.2em] text-espresso/60 font-medium">Connexion en cours...</p>
     </div>
   )
 }

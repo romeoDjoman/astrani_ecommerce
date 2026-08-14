@@ -91,12 +91,12 @@ function CompleteProfile() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-cream flex flex-col">
       <SiteNav />
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
-        <div className="w-full max-w-xl bg-secondary/30 p-10 md:p-14">
-          <h1 className="text-3xl md:text-4xl font-serif text-center mb-6">Complétez votre profil</h1>
-          <p className="text-center text-sm text-muted-foreground mb-10">
+        <div className="w-full max-w-xl bg-bone p-10 md:p-14 border border-espresso/10">
+          <h1 className="text-3xl md:text-4xl font-serif text-center mb-6 text-espresso">Complétez votre profil</h1>
+          <p className="text-center text-sm text-espresso/50 mb-10">
             Afin de finaliser la création de votre compte via Google, merci de renseigner les informations manquantes.
           </p>
           
@@ -106,23 +106,23 @@ function CompleteProfile() {
             <div className="flex flex-col gap-6">
               <div className="grid grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Prénom</label>
-                  <input type="text" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={firstname} onChange={(e) => setFirstname(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">Prénom</label>
+                  <input type="text" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full rounded-none" value={firstname} onChange={(e) => setFirstname(e.target.value)} />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Nom</label>
-                  <input type="text" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={lastname} onChange={(e) => setLastname(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">Nom</label>
+                  <input type="text" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full rounded-none" value={lastname} onChange={(e) => setLastname(e.target.value)} />
                 </div>
               </div>
               
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Email</label>
-                <input type="email" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">Email</label>
+                <input type="email" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full rounded-none" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Téléphone *</label>
-                <div className="border-b border-border pb-1">
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">Téléphone *</label>
+                <div className="border-b border-espresso/20 pb-1">
                   <PhoneInput
                     defaultCountry="CI"
                     international
@@ -136,31 +136,31 @@ function CompleteProfile() {
               </div>
               
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Adresse *</label>
-                <input type="text" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={address} onChange={(e) => setAddress(e.target.value)} />
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">Adresse *</label>
+                <input type="text" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full rounded-none" value={address} onChange={(e) => setAddress(e.target.value)} />
               </div>
               
               <div className="grid grid-cols-2 gap-6">
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Ville *</label>
-                  <input type="text" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={city} onChange={(e) => setCity(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">Ville *</label>
+                  <input type="text" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full rounded-none" value={city} onChange={(e) => setCity(e.target.value)} />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Code Postal</label>
-                  <input type="text" placeholder="Optionnel" className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full placeholder:text-[10px] placeholder:uppercase placeholder:tracking-[0.2em]" value={postalCode} onChange={(e) => setPostalCode(e.target.value)} />
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">Code Postal</label>
+                  <input type="text" placeholder="Optionnel" className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full placeholder:text-[10px] placeholder:uppercase placeholder:tracking-[0.2em] rounded-none" value={postalCode} onChange={(e) => setPostalCode(e.target.value)} />
                 </div>
               </div>
               
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Pays *</label>
-                <input type="text" required className="border-b border-border bg-transparent py-2 focus:outline-none focus:border-foreground transition-colors w-full" value={country} onChange={(e) => setCountry(e.target.value)} />
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/50">Pays *</label>
+                <input type="text" required className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full rounded-none" value={country} onChange={(e) => setCountry(e.target.value)} />
               </div>
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 w-full bg-primary text-primary-foreground py-4 text-xs uppercase tracking-[0.3em] hover:bg-[#4A3320] transition-colors disabled:opacity-50"
+              className="mt-2 w-full bg-espresso text-cream py-4 text-xs uppercase tracking-[0.3em] hover:bg-cognac transition-colors disabled:opacity-50 rounded-none"
             >
               {loading ? "Enregistrement..." : "Terminer l'inscription"}
             </button>

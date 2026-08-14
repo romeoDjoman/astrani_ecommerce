@@ -35,15 +35,15 @@ function SuccessPage() {
   }, [clearCart, sessionId, token])
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-cream text-espresso">
       <SiteNav />
       <div className="pt-40 px-6 md:px-10 mx-auto max-w-2xl text-center">
-        <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">Merci</p>
+        <p className="text-[10px] uppercase tracking-[0.35em] text-cognac mb-6 font-medium">Merci</p>
         <h1 className="font-serif text-5xl mb-6">Votre commande est confirmée.</h1>
-        <p className="mb-12 text-muted-foreground">
+        <p className="mb-12 text-espresso/60 text-xs tracking-widest leading-relaxed">
           Nous vous remercions pour votre confiance. Vous recevrez un e-mail de confirmation avec les détails de votre livraison d'ici quelques minutes.
         </p>
-        <Link to="/" className="inline-block border border-border px-8 py-3 text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background transition-colors">
+        <Link to="/" className="inline-block bg-espresso text-cream px-8 py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-cognac transition-colors rounded-none">
           Retour à l'accueil
         </Link>
       </div>

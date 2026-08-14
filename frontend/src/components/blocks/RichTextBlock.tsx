@@ -23,7 +23,7 @@ export default function RichTextBlock({ data }: RichTextBlockProps) {
   });
 
   return (
-    <section className="prose prose-stone max-w-3xl mx-auto prose-headings:font-serif prose-headings:font-normal prose-a:text-[#D4AF37] prose-p:text-gray-600 py-16 px-6">
+    <section className="prose prose-neutral max-w-3xl mx-auto prose-headings:font-serif prose-headings:font-normal prose-headings:text-espresso prose-a:text-cognac hover:prose-a:text-espresso prose-p:text-espresso/80 prose-strong:text-espresso py-16 px-6">
       <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(processedHtml) }} />
     </section>
   );

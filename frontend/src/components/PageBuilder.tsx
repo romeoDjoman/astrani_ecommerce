@@ -37,7 +37,7 @@ function HeroBlock({ data }: { data: any }) {
   if (!slides.length) return null;
 
   return (
-    <section className="relative min-h-[80vh] w-full overflow-hidden bg-background">
+    <section className="relative min-h-[80vh] w-full overflow-hidden bg-cream">
       {slides.map((slide: any, index: number) => {
         const isActive = index === currentSlideIndex;
         return (
@@ -51,15 +51,15 @@ function HeroBlock({ data }: { data: any }) {
         );
       })}
 
-      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/10 to-background/80 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-cream/20 via-cream/10 to-cream/80 z-10" />
       
       {slides.length > 1 && (
         <>
-          <div className="absolute z-20 top-1/2 left-2 md:left-6 -translate-y-1/2 cursor-pointer p-2 hover:bg-black/20 rounded-full transition-colors" onClick={prevSlide}>
-            <ChevronLeft size={48} strokeWidth={1} className="text-accent hover:text-accent/80 transition-colors" />
+          <div className="absolute z-20 top-1/2 left-2 md:left-6 -translate-y-1/2 cursor-pointer p-2 hover:bg-black/20 rounded-none transition-colors" onClick={prevSlide}>
+            <ChevronLeft size={48} strokeWidth={1} className="text-cognac hover:text-cognac/80 transition-colors" />
           </div>
-          <div className="absolute z-20 top-1/2 right-2 md:right-6 -translate-y-1/2 cursor-pointer p-2 hover:bg-black/20 rounded-full transition-colors" onClick={nextSlide}>
-            <ChevronRight size={48} strokeWidth={1} className="text-accent hover:text-accent/80 transition-colors" />
+          <div className="absolute z-20 top-1/2 right-2 md:right-6 -translate-y-1/2 cursor-pointer p-2 hover:bg-black/20 rounded-none transition-colors" onClick={nextSlide}>
+            <ChevronRight size={48} strokeWidth={1} className="text-cognac hover:text-cognac/80 transition-colors" />
           </div>
         </>
       )}
@@ -68,12 +68,12 @@ function HeroBlock({ data }: { data: any }) {
         <div className="relative grid">
           {slides.map((slide: any, index: number) => (
             <div key={`content-${index}`} className={`col-start-1 row-start-1 transition-all duration-1000 ease-in-out ${index === currentSlideIndex ? "opacity-100 translate-y-0 z-10 pointer-events-auto" : "opacity-0 translate-y-4 -z-10 pointer-events-none"}`}>
-              {slide.subtitle && <p className="text-xs uppercase tracking-[0.35em] text-foreground/70 mb-6">{slide.subtitle}</p>}
-              {slide.title && <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-5xl [&>em]:text-accent" dangerouslySetInnerHTML={{ __html: sanitizeHtml(slide.title) }} />}
+              {slide.subtitle && <p className="text-xs uppercase tracking-[0.35em] text-espresso/70 mb-6">{slide.subtitle}</p>}
+              {slide.title && <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-5xl text-espresso [&>em]:text-cognac [&>em]:italic" dangerouslySetInnerHTML={{ __html: sanitizeHtml(slide.title) }} />}
               <div className="mt-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-                {slide.description && <p className="max-w-md text-base text-foreground/80 leading-relaxed">{slide.description}</p>}
+                {slide.description && <p className="max-w-md text-base text-espresso/80 leading-relaxed">{slide.description}</p>}
                 {slide.cta_label && slide.cta_url && (
-                  <Link to={slide.cta_url} className="group inline-flex items-center gap-4 border-b border-foreground/60 pb-2 text-xs uppercase tracking-[0.25em]">
+                  <Link to={slide.cta_url} className="group inline-flex items-center gap-4 border-b border-espresso/60 pb-2 text-xs uppercase tracking-[0.25em] text-espresso hover:text-cognac hover:border-cognac transition-colors">
                     {slide.cta_label}
                     <span className="transition-transform group-hover:translate-x-2">→</span>
                   </Link>
@@ -97,15 +97,15 @@ function MarqueeBlock({ data }: { data: any }) {
       {items.map((item: any, i: number) => (
         <span key={i} className="flex items-center gap-16">
           <span>{item.text}</span>
-          <span className="text-accent/60">✦</span>
+          <span className="text-cognac/60">✦</span>
         </span>
       ))}
     </div>
   );
 
   return (
-    <section className="border-y border-border/40 bg-secondary/40 py-6 overflow-hidden flex w-full">
-      <div className="flex w-full overflow-hidden text-xs uppercase tracking-[0.3em] text-muted-foreground whitespace-nowrap">
+    <section className="border-y border-espresso/10 bg-cream py-6 overflow-hidden flex w-full">
+      <div className="flex w-full overflow-hidden text-[10px] uppercase tracking-[0.3em] text-espresso/70 whitespace-nowrap">
         <div className="animate-[marquee_30s_linear_infinite] flex shrink-0">{renderItems()}</div>
         <div className="animate-[marquee_30s_linear_infinite] flex shrink-0" aria-hidden="true">{renderItems()}</div>
       </div>
@@ -116,12 +116,12 @@ function MarqueeBlock({ data }: { data: any }) {
 // 3. Flash Promo
 function FlashPromoBlock({ data }: { data: any }) {
   return (
-    <section className="w-full py-4 md:py-5 px-6" style={{ backgroundColor: data.background_color || '#32231A' }}>
+    <section className="w-full py-4 md:py-5 px-6" style={{ backgroundColor: data.background_color || 'var(--color-espresso)' }}>
       <div className="mx-auto max-w-[1400px] flex flex-col md:flex-row items-center justify-center gap-3 md:gap-8 text-center md:text-left">
-        {data.badge_text && <span className="text-xs uppercase tracking-[0.2em] text-accent font-semibold">{data.badge_text}</span>}
-        {data.title && <h2 className="font-serif text-lg md:text-xl text-white/95">{data.title}</h2>}
+        {data.badge_text && <span className="text-[10px] uppercase tracking-[0.2em] text-cognac font-medium">{data.badge_text}</span>}
+        {data.title && <h2 className="font-serif text-lg md:text-xl text-cream/95">{data.title}</h2>}
         {data.button_label && data.button_url && (
-          <Link to={data.button_url} className="shrink-0 bg-transparent border border-white/30 text-white hover:bg-white hover:text-black transition-colors px-6 py-2 text-xs uppercase tracking-[0.2em]">
+          <Link to={data.button_url} className="shrink-0 bg-transparent border border-cream/30 text-cream hover:bg-cream hover:text-espresso transition-colors px-6 py-2 text-[10px] uppercase tracking-[0.2em] rounded-none">
             {data.button_label}
           </Link>
         )}
@@ -148,17 +148,17 @@ function ProductGridBlock({ data }: { data: any }) {
   const products = response?.data || response || [];
 
   return (
-    <section className="w-full py-20 md:py-32 px-6 md:px-10">
+    <section className="w-full py-20 md:py-32 px-6 md:px-10 bg-cream">
       <div className="mx-auto max-w-[1400px]">
         <FadeIn>
           <div className="flex items-end justify-between mb-16 flex-wrap gap-6">
             <div>
-              {data.subtitle && <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">{data.subtitle}</p>}
-              {data.title && <h2 className="font-serif text-4xl md:text-6xl max-w-3xl leading-[1]">{data.title}</h2>}
+              {data.subtitle && <p className="text-[10px] uppercase tracking-[0.35em] text-cognac mb-4 font-medium">{data.subtitle}</p>}
+              {data.title && <h2 className="font-serif text-4xl md:text-6xl max-w-3xl leading-[1] text-espresso">{data.title}</h2>}
             </div>
-            {data.description && <p className="max-w-md text-foreground/70">{data.description}</p>}
+            {data.description && <p className="max-w-md text-espresso/70 leading-relaxed text-sm">{data.description}</p>}
             {data.cta_label && data.cta_url && (
-              <Link to={data.cta_url} className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">
+              <Link to={data.cta_url} className="text-[10px] uppercase tracking-[0.25em] border-b border-espresso/40 pb-1 hover:text-cognac hover:border-cognac text-espresso transition-colors">
                 {data.cta_label} →
               </Link>
             )}
@@ -170,17 +170,17 @@ function ProductGridBlock({ data }: { data: any }) {
             {products.slice(0, limit).map((p: any, i: number) => (
               <FadeIn key={p.id} delay={i * 100}>
                 <Link to="/collection/$slug" params={{ slug: p.slug }} className="group block">
-                  <div className="relative overflow-hidden bg-secondary aspect-[4/5] mb-6">
+                  <div className="relative overflow-hidden bg-background aspect-[4/5] mb-6 rounded-none">
                     {p.mainImage ? (
                       <img src={p.mainImage} alt={p.name} className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                     ) : (
-                      <div className="h-full w-full bg-muted flex items-center justify-center">Sans image</div>
+                      <div className="h-full w-full bg-cream flex items-center justify-center text-espresso/40 text-[10px] uppercase tracking-widest">Sans image</div>
                     )}
                   </div>
                   <div>
-                    <h3 className="font-serif text-xl group-hover:text-accent transition-colors">{p.name}</h3>
-                    <p className="text-sm text-muted-foreground mt-1">{p.tagline}</p>
-                    <p className="font-serif text-lg mt-4">{formatPrice(p.price)}</p>
+                    <h3 className="font-serif text-xl text-espresso group-hover:text-cognac transition-colors truncate">{p.name}</h3>
+                    <p className="text-[10px] uppercase tracking-widest text-espresso/60 mt-1 truncate">{p.tagline}</p>
+                    <p className="font-serif text-lg mt-4 text-espresso">{formatPrice(p.price)}</p>
                   </div>
                 </Link>
               </FadeIn>
@@ -198,23 +198,23 @@ function TextMediaSplitBlock({ data }: { data: any }) {
   const hasImage = !!data.image;
 
   return (
-    <section className="w-full py-20 md:py-32 px-6 md:px-10">
+    <section className="w-full py-20 md:py-32 px-6 md:px-10 bg-cream">
       <div className={`mx-auto ${hasImage ? 'max-w-[1400px] grid md:grid-cols-2 gap-12 md:gap-24 items-center' : 'max-w-4xl'}`}>
         
         <FadeIn direction="up" delay={200} className={`flex flex-col justify-center ${hasImage && isRight ? 'order-2 md:order-1' : 'order-2'}`}>
-          {data.subtitle && <p className={`text-xs uppercase tracking-[0.35em] text-accent mb-6 ${!hasImage && 'text-center'}`}>{data.subtitle}</p>}
-          {data.title && <h2 className={`font-serif text-4xl md:text-5xl leading-[1.05] mb-8 ${!hasImage && 'text-center'}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.title) }} />}
-          {data.content && <div className={`text-base leading-relaxed text-foreground/80 mb-8 prose prose-neutral ${!hasImage && 'max-w-none'}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.content) }} />}
+          {data.subtitle && <p className={`text-[10px] uppercase tracking-[0.35em] text-cognac font-medium mb-6 ${!hasImage && 'text-center'}`}>{data.subtitle}</p>}
+          {data.title && <h2 className={`font-serif text-4xl md:text-5xl leading-[1.05] text-espresso mb-8 ${!hasImage && 'text-center'}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.title) }} />}
+          {data.content && <div className={`text-sm leading-relaxed text-espresso/80 mb-8 prose prose-neutral ${!hasImage && 'max-w-none'}`} dangerouslySetInnerHTML={{ __html: sanitizeHtml(data.content) }} />}
           
           {data.quote && (
-            <blockquote className="border-l-2 border-accent pl-6 py-2 my-8 italic text-lg text-foreground/90">
+            <blockquote className="border-l border-cognac pl-6 py-2 my-8 font-serif italic text-2xl text-espresso">
               {data.quote}
             </blockquote>
           )}
 
           {data.cta_label && data.cta_url && (
             <div>
-              <Link to={data.cta_url} className="inline-flex items-center gap-4 border-b border-foreground/40 pb-2 text-xs uppercase tracking-[0.25em] hover:text-accent hover:border-accent transition-colors group">
+              <Link to={data.cta_url} className="inline-flex items-center gap-4 border-b border-espresso/40 pb-2 text-[10px] uppercase tracking-[0.25em] text-espresso hover:text-cognac hover:border-cognac transition-colors group">
                 {data.cta_label}
                 <span className="transition-transform group-hover:translate-x-2">→</span>
               </Link>
@@ -236,12 +236,12 @@ function TextMediaSplitBlock({ data }: { data: any }) {
 // 6. Quote Block
 function QuoteBlock({ data }: { data: any }) {
   return (
-    <section className="w-full py-24 md:py-32 px-6 md:px-10 bg-bone">
+    <section className="w-full py-24 md:py-32 px-6 md:px-10 bg-[#F5F5F0]">
       <div className="mx-auto max-w-4xl text-center">
         <FadeIn>
-          {data.subtitle && <p className="text-xs uppercase tracking-[0.35em] text-accent mb-8">{data.subtitle}</p>}
-          {data.quote && <blockquote className="font-serif text-3xl md:text-5xl leading-[1.15] italic">« {data.quote} »</blockquote>}
-          {data.author && <p className="mt-10 text-xs uppercase tracking-[0.3em] text-muted-foreground">— {data.author}</p>}
+          {data.subtitle && <p className="text-[10px] uppercase tracking-[0.35em] text-cognac font-medium mb-8">{data.subtitle}</p>}
+          {data.quote && <blockquote className="font-serif text-3xl md:text-5xl leading-[1.15] italic text-espresso">« {data.quote} »</blockquote>}
+          {data.author && <p className="mt-10 text-[10px] uppercase tracking-[0.3em] text-espresso/60">— {data.author}</p>}
         </FadeIn>
       </div>
     </section>
@@ -254,18 +254,18 @@ function ReassuranceBlock({ data }: { data: any }) {
   if (!features.length) return null;
 
   return (
-    <section className="w-full py-20 md:py-32 px-6 md:px-10 bg-primary text-primary-foreground">
+    <section className="w-full py-20 md:py-32 px-6 md:px-10 bg-espresso text-cream">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 text-center justify-center">
           {features.map((adv: any, i: number) => {
             const Icon = IconMap[adv.icon] || CheckCircle;
             return (
               <FadeIn key={i} delay={i * 150} direction="up" className="flex flex-col items-center">
-                <div className="mb-6 h-16 w-16 rounded-full bg-background/10 flex items-center justify-center text-accent">
+                <div className="mb-6 h-16 w-16 rounded-none bg-cream/5 flex items-center justify-center text-cognac border border-cream/10">
                   <Icon size={28} strokeWidth={1.5} />
                 </div>
-                {adv.title && <h3 className="font-serif text-2xl md:text-3xl mb-4">{adv.title}</h3>}
-                {adv.description && <p className="text-sm text-primary-foreground/70 leading-relaxed max-w-xs">{adv.description}</p>}
+                {adv.title && <h3 className="font-serif text-2xl md:text-3xl mb-4 text-cream">{adv.title}</h3>}
+                {adv.description && <p className="text-[10px] tracking-widest text-cream/70 uppercase leading-relaxed max-w-xs">{adv.description}</p>}
               </FadeIn>
             );
           })}
@@ -281,17 +281,17 @@ function PartnersLogoBlock({ data }: { data: any }) {
   if (!logos.length) return null;
 
   return (
-    <section className="w-full py-24 md:py-32 px-6 md:px-10 bg-[#FAF7F2]">
+    <section className="w-full py-24 md:py-32 px-6 md:px-10 bg-cream border-t border-espresso/10">
       <div className="mx-auto max-w-[1400px]">
         <FadeIn>
           <div className="text-center mb-16">
             {data.subtitle && (
-              <p className="text-xs uppercase tracking-[0.35em] text-accent mb-4">
+              <p className="text-[10px] uppercase tracking-[0.35em] text-cognac font-medium mb-4">
                 {data.subtitle}
               </p>
             )}
             {data.title && (
-              <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-normal leading-tight">
+              <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-normal leading-tight text-espresso">
                 {data.title}
               </h2>
             )}
@@ -310,7 +310,7 @@ function PartnersLogoBlock({ data }: { data: any }) {
                     className="h-12 md:h-20 w-auto object-contain grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-500 cursor-pointer" 
                   />
                   {logoItem.name && (
-                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground mt-3 opacity-0 hover:opacity-100 transition-opacity">
+                    <span className="text-[10px] uppercase tracking-widest text-espresso/60 mt-3 opacity-0 hover:opacity-100 transition-opacity">
                       {logoItem.name}
                     </span>
                   )}
@@ -324,7 +324,7 @@ function PartnersLogoBlock({ data }: { data: any }) {
           <div className="text-center">
             <Link 
               to={data.cta_url || "/partenaires"} 
-              className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-foreground/80 hover:text-accent border-b border-foreground/30 hover:border-accent pb-1 transition-all duration-300 group"
+              className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.25em] text-espresso hover:text-cognac border-b border-espresso/30 hover:border-cognac pb-1 transition-all duration-300 group"
             >
               {data.cta_label || "Découvrir notre réseau"}
               <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -342,15 +342,15 @@ function ValuesListBlock({ data }: { data: any }) {
   if (!items.length) return null;
 
   return (
-    <section className="w-full py-20 px-6 md:px-10">
+    <section className="w-full py-20 px-6 md:px-10 bg-cream">
       <div className="mx-auto max-w-3xl">
         <FadeIn>
-          {data.title && <h2 className="font-serif text-4xl mb-10 text-center">{data.title}</h2>}
+          {data.title && <h2 className="font-serif text-4xl mb-10 text-center text-espresso">{data.title}</h2>}
           <ul className="space-y-6">
             {items.map((item: any, i: number) => (
               <li key={i} className="flex gap-4 items-start">
-                <span className="text-accent mt-1">✦</span>
-                <p className="text-lg text-foreground/80 leading-relaxed">{item.text}</p>
+                <span className="text-cognac mt-1">✦</span>
+                <p className="text-sm text-espresso/80 leading-relaxed font-serif tracking-wide">{item.text}</p>
               </li>
             ))}
           </ul>
