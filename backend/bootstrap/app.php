@@ -17,10 +17,6 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\AcceptLanguage::class,
         ]);
         $middleware->trustProxies(at: '*');
-        $middleware->replace(
-            \Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance::class,
-            \App\Http\Middleware\CheckMaintenanceMode::class
-        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

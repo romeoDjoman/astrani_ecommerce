@@ -69,9 +69,21 @@ class ArticleResource extends Resource
 
                     Forms\Components\Section::make('Images du produit')
                         ->schema([
+                            Forms\Components\FileUpload::make('image_packshot')
+                                ->label('Image Principale (Packshot - Accueil & Collection)')
+                                ->image()
+                                ->directory('products')
+                                ->imageEditor()
+                                ->columnSpanFull(),
+                            Forms\Components\FileUpload::make('image_lifestyle')
+                                ->label('Image d\'ambiance (Lifestyle - Optionnel)')
+                                ->image()
+                                ->directory('products')
+                                ->imageEditor()
+                                ->columnSpanFull(),
                             Forms\Components\Repeater::make('pictures')
                                 ->relationship('pictures')
-                                ->label('Galerie')
+                                ->label('Galerie (Miniatures de la page détail)')
                                 ->schema([
                                     Forms\Components\FileUpload::make('filename')
                                         ->label('Image')

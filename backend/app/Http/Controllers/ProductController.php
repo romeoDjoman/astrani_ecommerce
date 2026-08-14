@@ -65,6 +65,14 @@ class ProductController extends Controller
                     : asset('storage/placeholder.png');
             }
 
+            $packshotUrl = $article->image_packshot && Storage::disk('public')->exists($article->image_packshot)
+                ? asset('storage/' . $article->image_packshot)
+                : $mainImg;
+
+            $lifestyleUrl = $article->image_lifestyle && Storage::disk('public')->exists($article->image_lifestyle)
+                ? asset('storage/' . $article->image_lifestyle)
+                : '';
+
             $mappedPictures = $pictures->map(function ($p) {
                 return [
                     'url' => Storage::disk('public')->exists($p->filename)
@@ -83,7 +91,9 @@ class ProductController extends Controller
                 'story' => "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
                 'price' => $article->prix,
                 'stock' => $article->stock,
-                'mainImage' => $mainImg,
+                'mainImage' => $packshotUrl,
+                'packshot_url' => $packshotUrl,
+                'lifestyle_url' => $lifestyleUrl,
                 'pictures' => $mappedPictures,
                 'tailles' => $article->tailles ?? [],
                 'couleurs' => $article->couleurs ?? [],
@@ -120,6 +130,14 @@ class ProductController extends Controller
                 : asset('storage/placeholder.png');
         }
 
+        $packshotUrl = $article->image_packshot && Storage::disk('public')->exists($article->image_packshot)
+            ? asset('storage/' . $article->image_packshot)
+            : $mainImg;
+
+        $lifestyleUrl = $article->image_lifestyle && Storage::disk('public')->exists($article->image_lifestyle)
+            ? asset('storage/' . $article->image_lifestyle)
+            : '';
+
         $mappedPictures = $pictures->map(function ($p) {
             return [
                 'url' => Storage::disk('public')->exists($p->filename)
@@ -138,7 +156,9 @@ class ProductController extends Controller
             'story' => "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
             'price' => $article->prix,
             'stock' => $article->stock,
-            'mainImage' => $mainImg,
+            'mainImage' => $packshotUrl,
+            'packshot_url' => $packshotUrl,
+            'lifestyle_url' => $lifestyleUrl,
             'pictures' => $mappedPictures,
             'tailles' => $article->tailles ?? [],
             'couleurs' => $article->couleurs ?? [],

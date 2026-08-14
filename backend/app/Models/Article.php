@@ -21,6 +21,8 @@ class Article extends Model
         'description',
         'prix',
         'prix_solde',
+        'image_packshot',
+        'image_lifestyle',
         'stock',
         'poids',
         'categorie_id',
