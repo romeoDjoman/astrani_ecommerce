@@ -29,7 +29,6 @@ function Index() {
       <Advantages />
       <Craft />
       <Heritage />
-      <PartnersSection />
     </div>
   );
 }

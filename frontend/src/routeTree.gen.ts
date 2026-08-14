@@ -30,6 +30,7 @@ import { Route as SuiviCommandeRouteImport } from './routes/suivi-commande'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as VerifyEmailNoticeRouteImport } from './routes/verify-email-notice'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
+import { Route as AuthCompleteProfileRouteImport } from './routes/auth/complete-profile'
 import { Route as CollectionIndexRouteImport } from './routes/collection.index'
 import { Route as CollectionSlugRouteImport } from './routes/collection.$slug'
 import { Route as PagesSlugRouteImport } from './routes/pages.$slug'
@@ -147,6 +148,11 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthCompleteProfileRoute = AuthCompleteProfileRouteImport.update({
+  id: '/auth/complete-profile',
+  path: '/auth/complete-profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CollectionIndexRoute = CollectionIndexRouteImport.update({
   id: '/collection/',
   path: '/collection/',
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/verify-email': typeof VerifyEmailRoute
   '/verify-email-notice': typeof VerifyEmailNoticeRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth/complete-profile': typeof AuthCompleteProfileRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/pages/$slug': typeof PagesSlugRoute
   '/profile/addresses': typeof ProfileAddressesRoute
@@ -252,6 +259,7 @@ export interface FileRoutesByTo {
   '/verify-email': typeof VerifyEmailRoute
   '/verify-email-notice': typeof VerifyEmailNoticeRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth/complete-profile': typeof AuthCompleteProfileRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/pages/$slug': typeof PagesSlugRoute
   '/profile/addresses': typeof ProfileAddressesRoute
@@ -286,6 +294,7 @@ export interface FileRoutesById {
   '/verify-email': typeof VerifyEmailRoute
   '/verify-email-notice': typeof VerifyEmailNoticeRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth/complete-profile': typeof AuthCompleteProfileRoute
   '/collection/$slug': typeof CollectionSlugRoute
   '/pages/$slug': typeof PagesSlugRoute
   '/profile/addresses': typeof ProfileAddressesRoute
@@ -321,6 +330,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/verify-email-notice'
     | '/auth/callback'
+    | '/auth/complete-profile'
     | '/collection/$slug'
     | '/pages/$slug'
     | '/profile/addresses'
@@ -353,6 +363,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/verify-email-notice'
     | '/auth/callback'
+    | '/auth/complete-profile'
     | '/collection/$slug'
     | '/pages/$slug'
     | '/profile/addresses'
@@ -386,6 +397,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/verify-email-notice'
     | '/auth/callback'
+    | '/auth/complete-profile'
     | '/collection/$slug'
     | '/pages/$slug'
     | '/profile/addresses'
@@ -420,6 +432,7 @@ export interface RootRouteChildren {
   VerifyEmailRoute: typeof VerifyEmailRoute
   VerifyEmailNoticeRoute: typeof VerifyEmailNoticeRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
+  AuthCompleteProfileRoute: typeof AuthCompleteProfileRoute
   CollectionSlugRoute: typeof CollectionSlugRoute
   PagesSlugRoute: typeof PagesSlugRoute
   PromotionsSlugRoute: typeof PromotionsSlugRoute
@@ -576,6 +589,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/complete-profile': {
+      id: '/auth/complete-profile'
+      path: '/auth/complete-profile'
+      fullPath: '/auth/complete-profile'
+      preLoaderRoute: typeof AuthCompleteProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/collection/': {
       id: '/collection/'
       path: '/collection'
@@ -690,6 +710,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyEmailRoute: VerifyEmailRoute,
   VerifyEmailNoticeRoute: VerifyEmailNoticeRoute,
   AuthCallbackRoute: AuthCallbackRoute,
+  AuthCompleteProfileRoute: AuthCompleteProfileRoute,
   CollectionSlugRoute: CollectionSlugRoute,
   PagesSlugRoute: PagesSlugRoute,
   PromotionsSlugRoute: PromotionsSlugRoute,

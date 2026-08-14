@@ -34,7 +34,12 @@ function AuthCallback() {
           const user = await res.json()
           setToken(search.token)
           setUser(user)
-          navigate({ to: '/' })
+          
+          if (!user.phone || !user.address || !user.city || !user.postal_code || !user.country) {
+            navigate({ to: '/auth/complete-profile' })
+          } else {
+            navigate({ to: '/' })
+          }
         } else {
           throw new Error('Impossible de récupérer le profil')
         }
