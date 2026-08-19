@@ -15,7 +15,7 @@ if (!rootElement.innerHTML) {
   
   const checkMaintenance = async () => {
     let isMaintenance = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
-    const allowedIps = ['85.170.113.11']
+    const allowedIps = ['85.170.113.11', '176.140.192.39']
 
     if (isMaintenance) {
       try {
