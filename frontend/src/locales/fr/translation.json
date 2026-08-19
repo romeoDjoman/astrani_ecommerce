@@ -1,5 +1,6 @@
 {
   "nav": {
+    "home": "Accueil",
     "collection": "Collection",
     "promotion": "Promotion",
     "la_marque": "La marque",
@@ -81,6 +82,7 @@
     "back_collection": "Retour à la collection →",
     "select_size_warning": "Veuillez sélectionner une pointure avant d'ajouter au panier.",
     "home": "Maison",
+    "home": "Accueil",
     "collection": "Collection",
     "in_stock": "En stock",
     "low_stock": "Plus que {{count}} en stock",

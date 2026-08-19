@@ -80,6 +80,15 @@ export function SiteNav() {
           </div>
 
           <nav className="hidden md:flex items-center gap-12">
+            <Link
+              to="/"
+              className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4"
+              activeProps={{ className: "text-cognac" }}
+              activeOptions={{ exact: true }}
+            >
+              {t('nav.home', 'ACCUEIL')}
+            </Link>
+
             {/* COLLECTION DROPDOWN */}
             <div
               className="relative"
@@ -260,6 +269,16 @@ export function SiteNav() {
         </div>
 
         <div className="flex flex-col px-6 py-8 gap-8 overflow-y-auto">
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="text-xs tracking-[0.2em] uppercase text-espresso hover:text-cognac font-medium transition-colors"
+            activeProps={{ className: "text-cognac" }}
+            activeOptions={{ exact: true }}
+          >
+            {t('nav.home', 'ACCUEIL')}
+          </Link>
+
           <div className="flex flex-col gap-4">
             <span className="text-xs tracking-[0.2em] uppercase text-espresso/50 font-medium">{t('nav.collection')}</span>
             <div className="flex flex-col gap-6 pl-4 border-l border-espresso/10">

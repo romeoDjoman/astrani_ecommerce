@@ -1,5 +1,6 @@
 {
   "nav": {
+    "home": "Home",
     "collection": "Collection",
     "promotion": "Sale",
     "la_marque": "The Brand",
@@ -80,6 +81,7 @@
     "not_exist": "This model does not exist.",
     "back_collection": "Back to collection →",
     "select_size_warning": "Please select a size before adding to cart.",
+    "home": "Home",
     "home": "Home",
     "collection": "Collection",
     "in_stock": "In stock",
