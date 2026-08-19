@@ -201,6 +201,9 @@ export function Footer() {
                 {bl.label}
               </Link>
             ))}
+            <a href="https://api.group-astrani.com/admin" target="_blank" rel="noopener noreferrer" className="hover:text-cognac transition-colors">
+              Administration
+            </a>
           </div>
         </div>
       </div>
