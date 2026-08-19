@@ -13,17 +13,36 @@ const rootElement = document.getElementById('app')!
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   
-  if (import.meta.env.VITE_MAINTENANCE_MODE === 'true') {
-    root.render(
-      <HelmetProvider>
-        <Maintenance />
-      </HelmetProvider>
-    )
-  } else {
-    root.render(
-      <HelmetProvider>
-        <RouterProvider router={router} />
-      </HelmetProvider>
-    )
+  const checkMaintenance = async () => {
+    let isMaintenance = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
+    const allowedIps = ['85.170.113.11']
+
+    if (isMaintenance) {
+      try {
+        const response = await fetch('https://api.ipify.org?format=json')
+        const data = await response.json()
+        if (allowedIps.includes(data.ip)) {
+          isMaintenance = false
+        }
+      } catch (e) {
+        console.error("Could not verify IP address", e)
+      }
+    }
+
+    if (isMaintenance) {
+      root.render(
+        <HelmetProvider>
+          <Maintenance />
+        </HelmetProvider>
+      )
+    } else {
+      root.render(
+        <HelmetProvider>
+          <RouterProvider router={router} />
+        </HelmetProvider>
+      )
+    }
   }
+
+  checkMaintenance()
 }
