@@ -13,17 +13,7 @@
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # 1. AUTORISER VOTRE IP (IPv4) A VOIR LE SITE
-    RewriteCond %{REMOTE_ADDR} !^176\.173\.33\.249$
-    RewriteCond %{REMOTE_ADDR} !^178\.21\.179\.54$
-    RewriteCond %{REMOTE_ADDR} !^85\.170\.113\.155$
-    RewriteCond %{REMOTE_ADDR} !^89\.93\.70\.140$
-    
-    # 2. AUTORISER L'ACCÈS À LA PAGE DE MAINTENANCE
-    RewriteCond %{REQUEST_URI} !^/maintenance\.html$
-    
-    # 3. REDIRIGER TOUS LES AUTRES VERS LA MAINTENANCE
-    RewriteRule ^(.*)$ /maintenance.html [R=302,L]
+    # (Maintenance rules removed for global access)
 
     # --- Règles normales de l'application (pour vous) ---
     
