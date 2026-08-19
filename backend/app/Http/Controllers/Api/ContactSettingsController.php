@@ -11,7 +11,9 @@ class ContactSettingsController extends Controller
 {
     public function index(): JsonResponse
     {
-        $locale = app()->getLocale();
+        $locale = request()->header('Accept-Language', 'fr');
+        app()->setLocale($locale);
+
         $settings = Cache::rememberForever('site_contact_' . $locale, function () {
             $setting = ContactSetting::first();
             return $setting ? [

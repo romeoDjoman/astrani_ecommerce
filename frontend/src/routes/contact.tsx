@@ -2,8 +2,8 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { API_URL } from '../lib/api';
-
+import { API_URL, apiFetch } from '../lib/api';
+import { useTranslation } from 'react-i18next';
 
 const Linkedin = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -57,14 +57,16 @@ interface ContactSettings {
 }
 
 function ContactPage() {
+  const { i18n } = useTranslation();
+
   useEffect(() => {
     document.title = "Astrani | Contact";
   }, []);
 
   const { data: settings } = useQuery<ContactSettings>({
-    queryKey: ['contact-settings'],
+    queryKey: ['contact-settings', i18n.language],
     queryFn: async () => {
-      const res = await fetch(`${API_URL}/settings/contact`);
+      const res = await apiFetch(`/settings/contact`);
       if (!res.ok) throw new Error('Failed to fetch contact settings');
       return res.json();
     },

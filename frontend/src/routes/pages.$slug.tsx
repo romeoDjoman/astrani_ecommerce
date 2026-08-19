@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
 import { PageBuilder } from "@/components/PageBuilder";
 import { useEffect } from "react";
+import { useConfigStore } from "@/store/config";
 
 export const Route = createFileRoute("/pages/$slug")({
   component: DynamicPage,
@@ -11,8 +12,10 @@ export const Route = createFileRoute("/pages/$slug")({
 function DynamicPage() {
   const { slug } = Route.useParams();
 
+  const language = useConfigStore((state) => state.language);
+
   const { data: page, isLoading, error } = useQuery({
-    queryKey: ["page", slug],
+    queryKey: ["page", slug, language],
     queryFn: async () => {
       const res = await apiFetch(`/pages/${slug}`);
       if (!res.ok) {

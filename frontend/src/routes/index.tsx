@@ -298,26 +298,48 @@ function Collection() {
   );
 }
 
+const fetchHomeSavoirFaire = async () => {
+  const response = await apiFetch(`/settings/home-savoir-faire`);
+  if (!response.ok) throw new Error('Network response was not ok');
+  return response.json();
+};
+
 function Craft() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  
+  const { data: savoirFaire, isLoading } = useQuery({
+    queryKey: ["homeSavoirFaire", i18n.language],
+    queryFn: fetchHomeSavoirFaire,
+  });
+
+  if (isLoading) {
+    return (
+      <section id="savoir-faire" className="w-full py-32 md:py-40 px-6 md:px-10 bg-cream">
+        <div className="flex justify-center"><div className="animate-pulse h-8 w-8 bg-cognac rounded-full"></div></div>
+      </section>
+    );
+  }
+
+  const imageUrl = savoirFaire?.image_url 
+    ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${savoirFaire.image_url}` 
+    : craftImg;
+
   return (
     <section id="savoir-faire" className="w-full py-32 md:py-40 px-6 md:px-10">
       <div className="mx-auto max-w-[1400px] grid md:grid-cols-2 gap-16 md:gap-24 items-center">
         
         <FadeIn direction="up" delay={200} className="order-2 md:order-1 flex flex-col justify-center">
-          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">{t('home.craft.subtitle')}</p>
-          <h2 className="font-serif text-5xl md:text-6xl leading-[1.05] mb-8" dangerouslySetInnerHTML={{ __html: t('home.craft.title') }} />
+          <p className="text-xs uppercase tracking-[0.35em] text-accent mb-6">{savoirFaire?.subtitle || t('home.craft.subtitle')}</p>
+          <h2 className="font-serif text-5xl md:text-6xl leading-[1.05] mb-8" dangerouslySetInnerHTML={{ __html: savoirFaire?.title || t('home.craft.title') }} />
           
-          <p className="text-base leading-relaxed text-foreground/80 mb-10 max-w-lg">
-            {t('home.craft.desc')}
-          </p>
+          <p className="text-base leading-relaxed text-foreground/80 mb-10 max-w-lg" dangerouslySetInnerHTML={{ __html: savoirFaire?.description || t('home.craft.desc') }} />
           
           <div>
             <Link 
-              to="/la-marque" 
+              to={savoirFaire?.cta_url || "/la-marque"}
               className="inline-flex items-center gap-4 border-b border-foreground/40 pb-2 text-xs uppercase tracking-[0.25em] hover:text-accent hover:border-accent transition-colors group"
             >
-              {t('home.craft.discover')}
+              {savoirFaire?.cta_label || t('home.craft.discover')}
               <span className="transition-transform group-hover:translate-x-2">→</span>
             </Link>
           </div>
@@ -325,8 +347,8 @@ function Craft() {
 
         <FadeIn direction="up" className="order-1 md:order-2">
           <img 
-            src={craftImg} 
-            alt="L'artisanat ASTRANI" 
+            src={imageUrl} 
+            alt={savoirFaire?.title ? savoirFaire.title.replace(/(<([^>]+)>)/gi, "") : "L'artisanat ASTRANI"} 
             width={1400} 
             height={1600} 
             loading="lazy" 

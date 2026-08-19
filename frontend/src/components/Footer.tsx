@@ -42,10 +42,10 @@ export function Footer() {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const { data: settings, isLoading, isError } = useQuery({
-    queryKey: ['footerSettings'],
+    queryKey: ['footerSettings', i18n.language],
     queryFn: fetchFooterSettings,
   });
 

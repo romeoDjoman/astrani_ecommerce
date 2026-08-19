@@ -6,6 +6,7 @@ import heroImgDefault from '@/assets/craft.jpg';
 import { ArrowDown } from 'lucide-react';
 import { sanitizeHtml } from '@/lib/sanitize';
 import { API_URL } from '../lib/api';
+import { useConfigStore } from '@/store/config';
 
 
 export const Route = createFileRoute('/la-marque')({
@@ -23,8 +24,10 @@ function LaMarque() {
     document.title = "Astrani | La Marque";
   }, []);
 
+  const language = useConfigStore((state) => state.language);
+
   const { data: settings, isLoading } = useQuery({
-    queryKey: ['brandSettings'],
+    queryKey: ['brandSettings', language],
     queryFn: fetchBrandSettings,
   });
 

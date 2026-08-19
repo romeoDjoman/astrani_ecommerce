@@ -124,8 +124,14 @@ import { apiFetch } from "@/lib/api";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
   const setRates = useConfigStore(state => state.setRates);
-  const { autoDetected, setCurrency, setAutoDetected } = useConfigStore();
+  const { autoDetected, setCurrency, setAutoDetected, language } = useConfigStore();
+
+  useEffect(() => {
+    queryClient.invalidateQueries();
+    router.invalidate();
+  }, [language, queryClient, router]);
 
   useEffect(() => {
     // Fetch global config on app load

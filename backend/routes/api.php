@@ -87,6 +87,7 @@ Route::get('/settings/contact', [ContactSettingsController::class, 'index']);
 Route::get('/settings/home-collection', [App\Http\Controllers\Api\HomeCollectionSettingController::class, 'index']);
 Route::get('/settings/partners', [App\Http\Controllers\Api\PartnerSettingController::class, 'index']);
 Route::get('/settings/brand', [\App\Http\Controllers\Api\BrandSettingsController::class, 'index']);
+Route::get('/settings/home-savoir-faire', [\App\Http\Controllers\Api\HomeSavoirFaireSettingController::class, 'index']);
 Route::post('/webhooks/cinetpay', [CheckoutController::class, 'webhook']);
 
 Route::get('/config', function () {
