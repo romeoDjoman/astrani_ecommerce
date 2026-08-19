@@ -74,7 +74,7 @@ export function SiteNav() {
                 ASTRANI
               </span>
               <span className="hidden md:block text-[8px] md:text-[9px] font-medium tracking-[0.2em] text-espresso/60 mt-1 uppercase">
-                La passion créative renouvelée sans cesse
+                Your goal, your mindset : shine
               </span>
             </Link>
           </div>
@@ -247,7 +247,7 @@ export function SiteNav() {
               ASTRANI
             </span>
             <span className="text-[8px] font-medium tracking-[0.15em] text-espresso/60 mt-1 uppercase">
-              La passion créative renouvelée sans cesse
+              Your goal, your mindset : shine
             </span>
           </Link>
           <button
