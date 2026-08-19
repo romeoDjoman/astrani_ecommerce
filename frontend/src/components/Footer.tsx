@@ -126,17 +126,24 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid md:grid-cols-5 gap-16 pb-20 border-b border-cream/10">
           <div className="md:col-span-2 flex flex-col items-center text-center">
-            <Link to="/" className="inline-block mb-4 w-full flex justify-center">
-              <img 
-                src="/images/logo-footer.png" 
-                alt="ASTRANI Logo" 
-                className="w-48 md:w-64 object-contain mix-blend-screen opacity-90 hover:opacity-100 transition-opacity" 
-                style={{ 
-                  filter: "contrast(1.2) brightness(1.1)"
-                }} 
-              />
+            <Link to="/" className="inline-block mb-6 hover:scale-105 transition-transform duration-300">
+              <div className="bg-white rounded-full w-64 h-64 flex flex-col items-center justify-center p-6 shadow-2xl mx-auto border-2 border-[#d4af37]/30">
+                <img 
+                  src="/images/logo-footer.png" 
+                  alt="ASTRANI Diamond" 
+                  className="w-32 h-auto object-contain mix-blend-multiply mb-2" 
+                />
+                <span className="font-serif text-3xl tracking-[0.2em] text-black">
+                  ASTRANI
+                </span>
+                <div className="bg-gradient-to-r from-[#b58c2a] via-[#e2c775] to-[#b58c2a] px-3 py-1.5 mt-2 w-[90%] mx-auto">
+                  <span className="block text-[8px] font-semibold tracking-[0.1em] text-black uppercase text-center">
+                    Your Goal, Your Mindset : Shine.
+                  </span>
+                </div>
+              </div>
             </Link>
-            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light mt-4 mx-auto">
+            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light mx-auto">
               {description}
             </p>
             <form onSubmit={handleNewsletterSubmit} className="mt-10 flex border-b border-cream/30 w-full max-w-md relative transition-colors focus-within:border-cognac mx-auto">
