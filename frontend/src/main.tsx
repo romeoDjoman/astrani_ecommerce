@@ -17,6 +17,15 @@ if (!rootElement.innerHTML) {
     let isMaintenance = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
     const allowedIps = ['85.170.113.11', '176.140.192.39']
 
+    const urlParams = new URLSearchParams(window.location.search)
+    if (urlParams.get('bypass') === 'admin') {
+      localStorage.setItem('maintenance_bypass', 'true')
+    }
+
+    if (localStorage.getItem('maintenance_bypass') === 'true') {
+      isMaintenance = false
+    }
+
     if (isMaintenance) {
       try {
         const response = await fetch('https://api.ipify.org?format=json')
