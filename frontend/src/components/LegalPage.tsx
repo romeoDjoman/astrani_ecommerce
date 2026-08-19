@@ -4,7 +4,7 @@ import { sanitizeHtml } from '@/lib/sanitize';
 
 interface PageData {
   title: string;
-  content: Array<{ type: string; data: any }>;
+  content: Array<{ type: string; data: any }> | string;
 }
 
 interface TocItem {
@@ -79,10 +79,15 @@ export function LegalPage({ slug }: { slug: string }) {
         setPage(data);
         document.title = `Astrani | ${data.title}`;
 
-        // Build TOC from rich_text block
-        const richBlock = data.content?.find(b => b.type === 'rich_text' || b.type === 'text_media_split');
-        if (richBlock) {
-          const rawHtml = richBlock.data?.content || '';
+        let rawHtml = '';
+        if (typeof data.content === 'string') {
+          rawHtml = data.content;
+        } else if (Array.isArray(data.content)) {
+          const richBlock = data.content.find(b => b.type === 'rich_text' || b.type === 'text_media_split');
+          rawHtml = richBlock?.data?.content || '';
+        }
+        
+        if (rawHtml) {
           const items = buildToc(rawHtml);
           setToc(items);
         }
@@ -133,8 +138,13 @@ export function LegalPage({ slug }: { slug: string }) {
   }
 
   // Get the raw HTML content
-  const richBlock = page.content?.find(b => b.type === 'rich_text' || b.type === 'text_media_split');
-  const rawHtml = richBlock?.data?.content || '';
+  let rawHtml = '';
+  if (typeof page.content === 'string') {
+    rawHtml = page.content;
+  } else if (Array.isArray(page.content)) {
+    const richBlock = page.content.find(b => b.type === 'rich_text' || b.type === 'text_media_split');
+    rawHtml = richBlock?.data?.content || '';
+  }
   const processedHtml = addIdsToHeadings(rawHtml);
 
   return (
