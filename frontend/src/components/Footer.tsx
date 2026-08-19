@@ -126,7 +126,17 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid md:grid-cols-5 gap-16 pb-20 border-b border-cream/10">
           <div className="md:col-span-2">
-            <div className="font-serif text-4xl tracking-[0.2em] mb-8">ASTRANI</div>
+            <Link to="/" className="inline-block mb-6">
+              <img 
+                src="/images/logo-footer.png" 
+                alt="ASTRANI Logo" 
+                className="w-48 md:w-56 object-contain mix-blend-screen opacity-90 hover:opacity-100 transition-opacity" 
+                style={{ 
+                  filter: "contrast(1.2) brightness(1.1)",
+                  margin: "-20px 0 -20px -20px" // Slight negative margin to crop out excessive black borders
+                }} 
+              />
+            </Link>
             <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light">
               {description}
             </p>
