@@ -36,7 +36,8 @@ class UserResource extends Resource
                     ->maxLength(100),
                 Forms\Components\TextInput::make('password')
                     ->password()
-                    ->required()
+                    ->dehydrated(fn ($state) => filled($state))
+                    ->required(fn (string $context): bool => $context === 'create')
                     ->maxLength(100),
                 Forms\Components\TextInput::make('phone')
                     ->tel()
@@ -49,6 +50,10 @@ class UserResource extends Resource
                     ->maxLength(100),
                 Forms\Components\TextInput::make('profile_picture')
                     ->maxLength(100),
+                Forms\Components\Toggle::make('is_admin')
+                    ->label('Accès Administrateur')
+                    ->helperText('Autorise cet utilisateur à se connecter à ce panel d\'administration.')
+                    ->default(false),
             ]);
     }
 
@@ -74,6 +79,10 @@ class UserResource extends Resource
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\IconColumn::make('is_admin')
+                    ->label('Admin')
+                    ->boolean()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('profile_picture')
                     ->searchable(),
             ])
