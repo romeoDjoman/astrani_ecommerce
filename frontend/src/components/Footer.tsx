@@ -125,22 +125,21 @@ export function Footer() {
     <footer className="w-full bg-espresso text-cream px-6 md:px-12 pt-32 pb-12">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid md:grid-cols-5 gap-16 pb-20 border-b border-cream/10">
-          <div className="md:col-span-2">
-            <Link to="/" className="inline-block mb-6">
+          <div className="md:col-span-2 flex flex-col items-center text-center">
+            <Link to="/" className="inline-block mb-4 w-full flex justify-center">
               <img 
                 src="/images/logo-footer.png" 
                 alt="ASTRANI Logo" 
-                className="w-48 md:w-56 object-contain mix-blend-screen opacity-90 hover:opacity-100 transition-opacity" 
+                className="w-48 md:w-64 object-contain mix-blend-screen opacity-90 hover:opacity-100 transition-opacity" 
                 style={{ 
-                  filter: "contrast(1.2) brightness(1.1)",
-                  margin: "-20px 0 -20px -20px" // Slight negative margin to crop out excessive black borders
+                  filter: "contrast(1.2) brightness(1.1)"
                 }} 
               />
             </Link>
-            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light">
+            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light mt-4 mx-auto">
               {description}
             </p>
-            <form onSubmit={handleNewsletterSubmit} className="mt-12 flex border-b border-cream/30 max-w-md relative transition-colors focus-within:border-cognac">
+            <form onSubmit={handleNewsletterSubmit} className="mt-10 flex border-b border-cream/30 w-full max-w-md relative transition-colors focus-within:border-cognac mx-auto">
               <input 
                 type="email" 
                 placeholder={t('footer.newsletter_placeholder')} 
