@@ -125,28 +125,12 @@ export function Footer() {
     <footer className="w-full bg-espresso text-cream px-6 md:px-12 pt-32 pb-12">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid md:grid-cols-5 gap-16 pb-20 border-b border-cream/10">
-          <div className="md:col-span-2 flex flex-col items-center text-center">
-            <Link to="/" className="inline-block mb-6 hover:scale-105 transition-transform duration-300">
-              <div className="bg-white rounded-full w-64 h-64 flex flex-col items-center justify-center p-6 shadow-2xl mx-auto border-2 border-[#d4af37]/30">
-                <img 
-                  src="/images/logo-footer.png" 
-                  alt="ASTRANI Diamond" 
-                  className="w-32 h-auto object-contain mix-blend-multiply mb-2" 
-                />
-                <span className="font-serif text-3xl tracking-[0.2em] text-black">
-                  ASTRANI
-                </span>
-                <div className="bg-gradient-to-r from-[#b58c2a] via-[#e2c775] to-[#b58c2a] px-3 py-1.5 mt-2 w-[90%] mx-auto">
-                  <span className="block text-[8px] font-semibold tracking-[0.1em] text-black uppercase text-center">
-                    Your Goal, Your Mindset : Shine.
-                  </span>
-                </div>
-              </div>
-            </Link>
-            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light mx-auto">
+          <div className="md:col-span-2">
+            <div className="font-serif text-4xl tracking-[0.2em] mb-8">ASTRANI</div>
+            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light">
               {description}
             </p>
-            <form onSubmit={handleNewsletterSubmit} className="mt-10 flex border-b border-cream/30 w-full max-w-md relative transition-colors focus-within:border-cognac mx-auto">
+            <form onSubmit={handleNewsletterSubmit} className="mt-12 flex border-b border-cream/30 max-w-md relative transition-colors focus-within:border-cognac">
               <input 
                 type="email" 
                 placeholder={t('footer.newsletter_placeholder')} 
@@ -185,6 +169,26 @@ export function Footer() {
               </ul>
             </div>
           ))}
+
+          <div className="md:col-start-3 md:col-span-3 flex justify-center mt-12 md:mt-4">
+            <Link to="/" className="inline-block hover:scale-105 transition-transform duration-300">
+              <div className="bg-white rounded-full w-44 h-44 flex flex-col items-center justify-center p-4 shadow-2xl border-2 border-[#d4af37]/30">
+                <img 
+                  src="/images/logo-footer.png" 
+                  alt="ASTRANI Diamond" 
+                  className="w-20 h-auto object-contain mix-blend-multiply mb-1.5" 
+                />
+                <span className="font-serif text-2xl tracking-[0.15em] text-black">
+                  ASTRANI
+                </span>
+                <div className="bg-gradient-to-r from-[#b58c2a] via-[#e2c775] to-[#b58c2a] px-2 py-1 mt-1.5 w-[95%] mx-auto">
+                  <span className="block text-[5.5px] font-semibold tracking-[0.1em] text-black uppercase text-center">
+                    Your Goal, Your Mindset : Shine.
+                  </span>
+                </div>
+              </div>
+            </Link>
+          </div>
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 pt-10 text-[10px] uppercase tracking-[0.3em] text-cream/50">
           <p>{copyright}</p>
