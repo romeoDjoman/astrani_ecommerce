@@ -69,8 +69,13 @@ export function SiteNav() {
             >
               <Menu strokeWidth={1.5} size={24} />
             </button>
-            <Link to="/" className="font-serif text-3xl md:text-4xl font-medium tracking-[0.2em] text-espresso hover:opacity-80 transition-opacity">
-              ASTRANI
+            <Link to="/" className="flex flex-col items-start md:items-center group hover:opacity-80 transition-opacity">
+              <span className="font-serif text-3xl md:text-4xl font-medium tracking-[0.2em] text-espresso">
+                ASTRANI
+              </span>
+              <span className="hidden md:block text-[8px] md:text-[9px] font-medium tracking-[0.2em] text-espresso/60 mt-1 uppercase">
+                La passion créative renouvelée sans cesse
+              </span>
             </Link>
           </div>
 
@@ -235,10 +240,15 @@ export function SiteNav() {
         <div className="flex items-center justify-between px-6 py-5 border-b border-espresso/10">
           <Link
             to="/"
-            className="font-serif text-3xl tracking-[0.2em] text-espresso"
+            className="flex flex-col items-start group hover:opacity-80 transition-opacity"
             onClick={() => setMobileMenuOpen(false)}
           >
-            ASTRANI
+            <span className="font-serif text-3xl tracking-[0.2em] text-espresso">
+              ASTRANI
+            </span>
+            <span className="text-[8px] font-medium tracking-[0.15em] text-espresso/60 mt-1 uppercase">
+              La passion créative renouvelée sans cesse
+            </span>
           </Link>
           <button
             onClick={() => setMobileMenuOpen(false)}

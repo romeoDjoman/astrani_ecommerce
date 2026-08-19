@@ -125,7 +125,7 @@ function Hero() {
         );
       })}
 
-      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/10 to-background/80 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/20 z-10" />
       
       {/* Navigation Arrows */}
       <div 
@@ -150,13 +150,13 @@ function Hero() {
                 index === currentSlideIndex ? "opacity-100 translate-y-0 z-10 pointer-events-auto" : "opacity-0 translate-y-4 -z-10 pointer-events-none"
               }`}
             >
-              <p className="text-xs uppercase tracking-[0.35em] text-foreground/70 mb-6">{slide.subtitle}</p>
+              <p className="text-xs uppercase tracking-[0.35em] text-foreground/90 mb-6 drop-shadow-sm">{slide.subtitle}</p>
               <h1 
-                className="font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.95] max-w-5xl [&>em]:text-accent"
+                className="font-serif text-6xl md:text-8xl lg:text-9xl leading-[0.95] max-w-5xl [&>em]:text-accent drop-shadow-sm"
                 dangerouslySetInnerHTML={{ __html: slide.title || '' }}
               />
               <div className="mt-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
-                <p className="max-w-md text-base text-foreground/80 leading-relaxed">
+                <p className="max-w-md text-base text-foreground/90 leading-relaxed drop-shadow-sm">
                   {slide.description}
                 </p>
                 <a href={slide.cta_url || "#"} className="group inline-flex items-center gap-4 border-b border-foreground/60 pb-2 text-xs uppercase tracking-[0.25em]">
