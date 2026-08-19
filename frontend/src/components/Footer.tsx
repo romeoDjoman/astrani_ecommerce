@@ -126,7 +126,23 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid md:grid-cols-5 gap-16 pb-20 border-b border-cream/10">
           <div className="md:col-span-2">
-            <div className="font-serif text-4xl tracking-[0.2em] mb-8">ASTRANI</div>
+            <Link to="/" className="inline-block mb-6 hover:opacity-80 transition-opacity">
+              <div className="bg-white rounded-2xl w-36 h-36 flex flex-col items-center justify-center p-3 shadow-xl border border-[#d4af37]/30">
+                <img 
+                  src="/images/logo-footer.png" 
+                  alt="ASTRANI Diamond" 
+                  className="w-16 h-auto object-contain mix-blend-multiply mb-1" 
+                />
+                <span className="font-serif text-xl tracking-[0.15em] text-black leading-none mt-1">
+                  ASTRANI
+                </span>
+                <div className="bg-gradient-to-r from-[#b58c2a] via-[#e2c775] to-[#b58c2a] px-1.5 py-1 mt-1.5 w-[95%] mx-auto rounded-sm">
+                  <span className="block text-[5px] font-semibold tracking-wider text-black uppercase text-center leading-tight">
+                    Your Goal, Your Mindset : Shine.
+                  </span>
+                </div>
+              </div>
+            </Link>
             <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light">
               {description}
             </p>
@@ -169,26 +185,6 @@ export function Footer() {
               </ul>
             </div>
           ))}
-
-          <div className="md:col-start-3 md:col-span-3 flex justify-center mt-12 md:mt-4">
-            <Link to="/" className="inline-block hover:scale-105 transition-transform duration-300">
-              <div className="bg-white rounded-full w-44 h-44 flex flex-col items-center justify-center p-4 shadow-2xl border-2 border-[#d4af37]/30">
-                <img 
-                  src="/images/logo-footer.png" 
-                  alt="ASTRANI Diamond" 
-                  className="w-20 h-auto object-contain mix-blend-multiply mb-1.5" 
-                />
-                <span className="font-serif text-2xl tracking-[0.15em] text-black">
-                  ASTRANI
-                </span>
-                <div className="bg-gradient-to-r from-[#b58c2a] via-[#e2c775] to-[#b58c2a] px-2 py-1 mt-1.5 w-[95%] mx-auto">
-                  <span className="block text-[5.5px] font-semibold tracking-[0.1em] text-black uppercase text-center">
-                    Your Goal, Your Mindset : Shine.
-                  </span>
-                </div>
-              </div>
-            </Link>
-          </div>
         </div>
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 pt-10 text-[10px] uppercase tracking-[0.3em] text-cream/50">
           <p>{copyright}</p>
