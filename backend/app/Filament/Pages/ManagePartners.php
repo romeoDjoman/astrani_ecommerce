@@ -127,4 +127,10 @@ class ManagePartners extends Page implements HasForms
             ->success()
             ->send();
     }
+
+    public function getTranslatableLocales(): array
+    {
+        return filament('spatie-laravel-translatable')->getDefaultLocales();
+    }
 }
+

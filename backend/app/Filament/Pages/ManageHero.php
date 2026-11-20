@@ -130,4 +130,10 @@ class ManageHero extends Page implements HasForms
             ->send();
     }
 
+
+    public function getTranslatableLocales(): array
+    {
+        return filament('spatie-laravel-translatable')->getDefaultLocales();
+    }
 }
+

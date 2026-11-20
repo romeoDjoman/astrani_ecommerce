@@ -41,10 +41,12 @@ class ArticleResource extends Resource
                             Forms\Components\Select::make('categorie_id')
                                 ->label('Catégorie Principale')
                                 ->relationship('categorie', 'categorie')
+                                ->getOptionLabelFromRecordUsing(fn ($record) => $record->getTranslation('categorie', 'fr', false) ?: $record->categorie)
                                 ->required(),
                             Forms\Components\Select::make('sous_categorie_id')
                                 ->label('Sous-catégorie')
                                 ->relationship('sousCategorie', 'sous_categorie')
+                                ->getOptionLabelFromRecordUsing(fn ($record) => $record->getTranslation('sous_categorie', 'fr', false) ?: $record->sous_categorie)
                                 ->required(),
                             Forms\Components\RichEditor::make('description')
                                 ->label('Description du produit')
@@ -73,12 +75,22 @@ class ArticleResource extends Resource
                                 ->label('Image Principale (Packshot - Accueil & Collection)')
                                 ->image()
                                 ->directory('products')
+                                ->getUploadedFileNameForStorageUsing(
+                                    fn (\Livewire\Features\SupportFileUploads\TemporaryUploadedFile $file, callable $get): string => (string) str($get('nom') ? $get('nom') . '-packshot' : 'packshot')
+                                        ->slug()
+                                        ->append('-', uniqid(), '.', $file->getClientOriginalExtension())
+                                )
                                 ->imageEditor()
                                 ->columnSpanFull(),
                             Forms\Components\FileUpload::make('image_lifestyle')
                                 ->label('Image d\'ambiance (Lifestyle - Optionnel)')
                                 ->image()
                                 ->directory('products')
+                                ->getUploadedFileNameForStorageUsing(
+                                    fn (\Livewire\Features\SupportFileUploads\TemporaryUploadedFile $file, callable $get): string => (string) str($get('nom') ? $get('nom') . '-lifestyle' : 'lifestyle')
+                                        ->slug()
+                                        ->append('-', uniqid(), '.', $file->getClientOriginalExtension())
+                                )
                                 ->imageEditor()
                                 ->columnSpanFull(),
                             Forms\Components\Repeater::make('pictures')
@@ -89,6 +101,11 @@ class ArticleResource extends Resource
                                         ->label('Image')
                                         ->image()
                                         ->directory('products')
+                                        ->getUploadedFileNameForStorageUsing(
+                                            fn (\Livewire\Features\SupportFileUploads\TemporaryUploadedFile $file, callable $get): string => (string) str($get('../../nom') ? $get('../../nom') . '-galerie' : 'galerie')
+                                                ->slug()
+                                                ->append('-', uniqid(), '.', $file->getClientOriginalExtension())
+                                        )
                                         ->imageEditor()
                                         ->required(),
                                     Forms\Components\TextInput::make('color_tag')
@@ -144,6 +161,39 @@ class ArticleResource extends Resource
                             Forms\Components\DateTimePicker::make('date_modification')
                                 ->label('Dernière modification')
                                 ->default(now()),
+                        ]),
+
+                    Forms\Components\Section::make('Contacts')
+                        ->schema([
+                            Forms\Components\TextInput::make('whatsapp_link')
+                                ->label('Lien ou numéro WhatsApp')
+                                ->placeholder('Ex: https://wa.me/22500000000')
+                                ->helperText('Lien WhatsApp spécifique pour ce produit (traduisible).'),
+                        ]),
+
+                    Forms\Components\Section::make('Avantages Produit (Réassurance)')
+                        ->schema([
+                            Forms\Components\Repeater::make('perks_data')
+                                ->label('Liste des avantages')
+                                ->schema([
+                                    Forms\Components\TextInput::make('title')
+                                        ->label('Titre')
+                                        ->placeholder('Ex: Livraison offerte')
+                                        ->required(),
+                                    Forms\Components\TextInput::make('description')
+                                        ->label('Description')
+                                        ->placeholder('Ex: dès 500€')
+                                        ->required(),
+                                    Forms\Components\TextInput::make('icon')
+                                        ->label('Nom de l\'icône (Lucide)')
+                                        ->placeholder('Ex: truck, rotate-ccw, hammer')
+                                        ->helperText('Utilisez les noms d\'icônes de lucide.dev (en anglais)')
+                                        ->required(),
+                                ])
+                                ->columns(3)
+                                ->defaultItems(0)
+                                ->reorderable(true)
+                                ->collapsible(),
                         ]),
                 ])->columnSpan(['lg' => 1]),
             ])->columns(3);

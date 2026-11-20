@@ -18,9 +18,13 @@
     # --- Règles normales de l'application (pour vous) ---
     
     # Rediriger l'API vers le backend
-    RewriteRule ^api/(.*)$ /api-backend/public/index.php?$1 [L,QSA]
-    RewriteRule ^admin(.*)$ /api-backend/public/index.php?$1 [L,QSA]
-    RewriteRule ^livewire/(.*)$ /api-backend/public/index.php?$1 [L,QSA]
+    RewriteRule ^api/(.*)$ /api-backend/public/index.php [L,QSA]
+    RewriteRule ^admin(.*)$ /api-backend/public/index.php [L,QSA]
+    RewriteRule ^livewire/(.*)$ /api-backend/public/index.php [L,QSA]
+
+    # Rediriger les assets de Filament vers le backend
+    RewriteRule ^css/filament/(.*)$ /api-backend/public/css/filament/$1 [L]
+    RewriteRule ^js/filament/(.*)$ /api-backend/public/js/filament/$1 [L]
 
     # Rediriger le reste vers le Frontend React
     RewriteCond %{REQUEST_FILENAME} !-f

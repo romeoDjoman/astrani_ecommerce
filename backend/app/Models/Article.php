@@ -10,7 +10,7 @@ class Article extends Model
 {
     use HasTranslations, SoftDeletes;
 
-    public $translatable = ['nom', 'description', 'perks_data'];
+    public $translatable = ['nom', 'description', 'perks_data', 'whatsapp_link'];
 
     public $timestamps = false;
     protected $table = 'articles';
@@ -32,6 +32,7 @@ class Article extends Model
         'date_ajout',
         'date_modification',
         'perks_data',
+        'whatsapp_link',
     ];
 
     protected $casts = [
@@ -40,6 +41,7 @@ class Article extends Model
         'date_ajout' => 'datetime',
         'date_modification' => 'datetime',
         'perks_data' => 'array',
+        'whatsapp_link' => 'array',
     ];
 
     public function pictures()

@@ -40,11 +40,13 @@ class HomeCollectionSettingController extends Controller
                 
                 return [
                     'id' => (string) $article->id,
-                    'slug' => \Illuminate\Support\Str::slug($article->nom),
-                    'name' => $article->nom,
+                    'slug' => \Illuminate\Support\Str::slug($article->nom ?: $article->getTranslation('nom', 'fr', false)),
+                    'name' => $article->nom ?: $article->getTranslation('nom', 'fr', false),
                     'tagline' => $article->marque,
-                    'desc' => $article->description,
-                    'story' => "Produit ajouté le " . ($article->date_ajout ? $article->date_ajout->format('d/m/Y') : ''),
+                    'desc' => $article->description ?: $article->getTranslation('description', 'fr', false),
+                    'story' => app()->getLocale() === 'en' 
+                        ? "Added on " . ($article->date_ajout ? $article->date_ajout->format('m/d/Y') : '')
+                        : "Produit ajouté le " . ($article->date_ajout ? $article->date_ajout->format('d/m/Y') : ''),
                     'price' => $article->prix,
                     'mainImage' => $mainImg,
                     'pictures' => $mappedPictures,

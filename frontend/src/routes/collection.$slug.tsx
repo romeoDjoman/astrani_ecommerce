@@ -11,7 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useConfigStore } from "@/store/config";
 import { useCartStore } from "@/store/cart";
 import { useTranslation } from "react-i18next";
-
+import { sanitizeHtml } from "@/lib/sanitize";
 export const Route = createFileRoute("/collection/$slug")({
   loader: async ({ params }) => {
     try {
@@ -156,7 +156,11 @@ function ProductPage() {
                   )}
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {[product.packshot_url, product.lifestyle_url].filter(Boolean).map((img, idx) => (
+                  {[
+                    product.packshot_url, 
+                    product.lifestyle_url, 
+                    ...(product.pictures?.map(p => p.url) || [])
+                  ].filter(Boolean).map((img, idx) => (
                     <button
                       key={idx}
                       onClick={() => setActiveImage(img)}
@@ -188,9 +192,10 @@ function ProductPage() {
                       : t('product.out_of_stock')}
                 </p>
               )}
-              <p className="text-sm text-espresso/70 leading-relaxed max-w-md whitespace-pre-line">
-                {product.description}
-              </p>
+              <div 
+                className="text-sm text-espresso/80 leading-relaxed max-w-md prose prose-sm prose-espresso"
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description) }} 
+              />
               
               <p className="text-sm text-espresso/80 leading-relaxed mt-4">
                 {product.story}
@@ -270,7 +275,7 @@ function ProductPage() {
                       : t('product.add_to_cart_no_size')}
                 </button>
                 <a
-                  href={`https://wa.me/22500000000?text=${encodeURIComponent(
+                  href={product.whatsapp_link || `https://wa.me/22500000000?text=${encodeURIComponent(
                     t('product.whatsapp_message', { name: product.name, size: size || t('product.size_unspecified'), price: formatPrice(product.price) })
                   )}`}
                   target="_blank"

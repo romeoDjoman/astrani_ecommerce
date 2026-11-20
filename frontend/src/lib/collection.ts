@@ -18,6 +18,7 @@ export interface Product {
   sub_category?: string | null;
   pictures?: { url: string; color?: string | null }[];
   perks_data?: { title: string; description: string; icon: string }[];
+  whatsapp_link?: string;
 }
 
 import { apiFetch } from "./api";
@@ -52,5 +53,6 @@ function formatProduct(p: any): Product {
     pictures: p.pictures || [],
     stock: p.stock ?? null,
     perks_data: p.perks_data || [],
+    whatsapp_link: p.whatsapp_link || "",
   };
 }

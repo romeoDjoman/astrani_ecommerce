@@ -84,10 +84,10 @@ class ProductController extends Controller
             
             return [
                 'id' => (string) $article->id,
-                'slug' => \Illuminate\Support\Str::slug($article->nom),
-                'name' => $article->nom,
+                'slug' => \Illuminate\Support\Str::slug($article->nom ?: $article->getTranslation('nom', 'fr', false)),
+                'name' => $article->nom ?: $article->getTranslation('nom', 'fr', false),
                 'tagline' => $article->marque,
-                'desc' => $article->description,
+                'desc' => $article->description ?: $article->getTranslation('description', 'fr', false),
                 'story' => app()->getLocale() === 'en' 
                     ? "Added on " . $article->date_ajout?->format('m/d/Y')
                     : "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
@@ -102,7 +102,8 @@ class ProductController extends Controller
                 'parent_category' => $article->categorie ? $article->categorie->categorie : null,
                 'sub_category' => $article->sousCategorie ? $article->sousCategorie->sous_categorie : null,
                 'category' => $article->categorie ? $article->categorie->categorie : null, // keep backward compatibility
-                'perks_data' => $article->perks_data ?? [],
+                'perks_data' => !empty($article->perks_data) ? $article->perks_data : ($article->getTranslation('perks_data', 'fr', false) ?? []),
+                'whatsapp_link' => $article->whatsapp_link ?: $article->getTranslation('whatsapp_link', 'fr', false),
             ];
         });
 
@@ -116,7 +117,8 @@ class ProductController extends Controller
         }, 'categorie', 'sousCategorie'])->get();
 
         $article = $articles->first(function ($item) use ($slug) {
-            return \Illuminate\Support\Str::slug($item->nom) === $slug;
+            $nom = $item->nom ?: $item->getTranslation('nom', 'fr', false);
+            return \Illuminate\Support\Str::slug($nom) === $slug;
         });
 
         if (!$article) {
@@ -151,10 +153,10 @@ class ProductController extends Controller
 
         return response()->json([
             'id' => (string) $article->id,
-            'slug' => \Illuminate\Support\Str::slug($article->nom),
-            'name' => $article->nom,
+            'slug' => \Illuminate\Support\Str::slug($article->nom ?: $article->getTranslation('nom', 'fr', false)),
+            'name' => $article->nom ?: $article->getTranslation('nom', 'fr', false),
             'tagline' => $article->marque,
-            'desc' => $article->description,
+            'desc' => $article->description ?: $article->getTranslation('description', 'fr', false),
             'story' => app()->getLocale() === 'en' 
                 ? "Added on " . $article->date_ajout?->format('m/d/Y')
                 : "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
@@ -169,7 +171,8 @@ class ProductController extends Controller
             'parent_category' => $article->categorie ? $article->categorie->categorie : null,
             'sub_category' => $article->sousCategorie ? $article->sousCategorie->sous_categorie : null,
             'category' => $article->categorie ? $article->categorie->categorie : null,
-            'perks_data' => $article->perks_data ?? [],
+            'perks_data' => !empty($article->perks_data) ? $article->perks_data : ($article->getTranslation('perks_data', 'fr', false) ?? []),
+            'whatsapp_link' => $article->whatsapp_link ?: $article->getTranslation('whatsapp_link', 'fr', false),
         ]);
     }
 }

@@ -54,6 +54,14 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
-            ->plugin(\Filament\SpatieLaravelTranslatablePlugin::make()->defaultLocales(['fr', 'en']));
+            ->plugin(
+                \Filament\SpatieLaravelTranslatablePlugin::make()
+                    ->defaultLocales(['fr', 'en'])
+                    ->getLocaleLabelUsing(fn ($locale) => match ($locale) {
+                        'fr' => 'Français',
+                        'en' => 'English',
+                        default => $locale,
+                    })
+            );
     }
 }
