@@ -58,7 +58,7 @@ export function SiteNav() {
   return (
     <>
       <header className="fixed top-0 z-50 w-full backdrop-blur-xl bg-cream/80 border-b border-espresso/10 transition-all duration-300">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-12 py-4 md:py-6">
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-12 py-3.5 md:py-4">
           <div className="flex items-center gap-6">
             <button
               className="md:hidden text-espresso hover:text-cognac transition-colors"
@@ -70,20 +70,17 @@ export function SiteNav() {
               <Menu strokeWidth={1.5} size={24} />
             </button>
             <Link to="/" className="flex flex-col items-start md:items-center group hover:opacity-80 transition-opacity">
-              <span className="font-serif text-3xl md:text-4xl font-medium tracking-[0.2em] text-espresso">
+              <span className="font-serif text-2xl md:text-3xl font-medium tracking-[0.2em] text-espresso">
                 ASTRANI
-              </span>
-              <span className="hidden md:block text-[8px] md:text-[9px] font-medium tracking-[0.2em] text-espresso/60 mt-1 uppercase">
-                Your goal, your mindset : shine
               </span>
             </Link>
           </div>
 
-          <nav className="hidden md:flex items-center gap-12">
+          <nav className="hidden md:flex items-center gap-8 lg:gap-12">
             <Link
               to="/"
-              className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4"
-              activeProps={{ className: "text-cognac" }}
+              className="text-[13px] font-medium tracking-[0.12em] uppercase text-espresso hover:text-cognac transition-colors py-2"
+              activeProps={{ className: "text-cognac font-semibold" }}
               activeOptions={{ exact: true }}
             >
               {t('nav.home', 'ACCUEIL')}
@@ -97,8 +94,8 @@ export function SiteNav() {
             >
               <Link
                 to="/collection"
-                className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4 inline-block"
-                activeProps={{ className: "text-cognac" }}
+                className="text-[13px] font-medium tracking-[0.12em] uppercase text-espresso hover:text-cognac transition-colors py-2 inline-block"
+                activeProps={{ className: "text-cognac font-semibold" }}
               >
                 {t('nav.collection')}
               </Link>
@@ -145,25 +142,25 @@ export function SiteNav() {
 
             <Link
               to="/la-marque"
-              className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4"
-              activeProps={{ className: "text-cognac" }}
+              className="text-[13px] font-medium tracking-[0.12em] uppercase text-espresso hover:text-cognac transition-colors py-2"
+              activeProps={{ className: "text-cognac font-semibold" }}
             >
               {t('nav.la_marque')}
             </Link>
 
             <Link
               to="/contact"
-              className="text-xs font-medium tracking-[0.2em] uppercase text-espresso hover:text-cognac transition-colors py-4"
-              activeProps={{ className: "text-cognac" }}
+              className="text-[13px] font-medium tracking-[0.12em] uppercase text-espresso hover:text-cognac transition-colors py-2"
+              activeProps={{ className: "text-cognac font-semibold" }}
             >
               {t('nav.contact', 'CONTACT')}
             </Link>
           </nav>
 
-          <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-3 mr-4">
+          <div className="flex items-center gap-4 lg:gap-6">
+            <div className="hidden md:flex items-center gap-2 lg:gap-3 mr-2">
               <DropdownMenu>
-                <DropdownMenuTrigger className="bg-transparent border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors px-3 py-1.5 rounded-none text-[10px] font-medium tracking-[0.2em] uppercase outline-none">
+                <DropdownMenuTrigger className="bg-transparent border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors px-2.5 py-1 rounded-none text-[10px] font-medium tracking-[0.15em] uppercase outline-none">
                   {language}
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="min-w-[80px] rounded-none border-espresso/20 shadow-xl bg-cream">
@@ -177,7 +174,7 @@ export function SiteNav() {
               </DropdownMenu>
 
               <DropdownMenu>
-                <DropdownMenuTrigger className="bg-transparent border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors px-3 py-1.5 rounded-none text-[10px] font-medium tracking-[0.2em] uppercase outline-none">
+                <DropdownMenuTrigger className="bg-transparent border border-espresso/20 text-espresso hover:border-cognac hover:text-cognac transition-colors px-2.5 py-1 rounded-none text-[10px] font-medium tracking-[0.15em] uppercase outline-none">
                   {currency}
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="min-w-[80px] rounded-none border-espresso/20 shadow-xl bg-cream">
@@ -193,14 +190,23 @@ export function SiteNav() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
-            <button onClick={() => setSearchOpen(true)} className="text-espresso hover:text-cognac transition-colors" aria-label="Recherche">
-              <Search strokeWidth={1} size={22} />
+            
+            <button 
+              onClick={() => setSearchOpen(true)} 
+              className="text-espresso hover:text-cognac transition-colors flex items-center gap-1.5 p-1" 
+              aria-label="Recherche"
+            >
+              <Search strokeWidth={1.5} size={20} />
+              <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">Recherche</span>
             </button>
 
             {user ? (
               <div className="relative group cursor-pointer hidden sm:block">
-                <User strokeWidth={1} size={22} className="text-espresso group-hover:text-cognac transition-colors" />
-                <div className="absolute top-full right-0 mt-4 w-48 bg-cream shadow-2xl border border-espresso/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-4">
+                <div className="flex items-center gap-1.5 p-1">
+                  <User strokeWidth={1.5} size={20} className="text-espresso group-hover:text-cognac transition-colors" />
+                  <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">Compte</span>
+                </div>
+                <div className="absolute top-full right-0 mt-2 w-48 bg-cream shadow-2xl border border-espresso/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-4 z-50">
                   <span className="text-xs text-center text-espresso font-medium tracking-wide mb-3 truncate px-4">{user.firstname}</span>
                   <Link
                     to="/profile"
@@ -223,14 +229,24 @@ export function SiteNav() {
                 </div>
               </div>
             ) : (
-              <Link to="/login" className="text-espresso hover:text-cognac transition-colors hidden sm:block" aria-label="Connexion">
-                <User strokeWidth={1} size={22} />
+              <Link 
+                to="/login" 
+                className="text-espresso hover:text-cognac transition-colors hidden sm:flex items-center gap-1.5 p-1" 
+                aria-label="Connexion"
+              >
+                <User strokeWidth={1.5} size={20} />
+                <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">Compte</span>
               </Link>
             )}
 
-            <button onClick={toggleCart} className="text-espresso hover:text-cognac transition-colors flex items-center gap-2 group" aria-label="Panier">
-              <ShoppingBag strokeWidth={1} size={22} className="group-hover:text-cognac transition-colors" />
-              <span className="text-[10px] tracking-widest font-medium">({totalItems()})</span>
+            <button 
+              onClick={toggleCart} 
+              className="text-espresso hover:text-cognac transition-colors flex items-center gap-1.5 p-1 group" 
+              aria-label="Panier"
+            >
+              <ShoppingBag strokeWidth={1.5} size={20} className="group-hover:text-cognac transition-colors" />
+              <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">Panier</span>
+              <span className="text-[11px] tracking-wider font-semibold">({totalItems()})</span>
             </button>
           </div>
         </div>
@@ -254,9 +270,6 @@ export function SiteNav() {
           >
             <span className="font-serif text-3xl tracking-[0.2em] text-espresso">
               ASTRANI
-            </span>
-            <span className="text-[8px] font-medium tracking-[0.15em] text-espresso/60 mt-1 uppercase">
-              Your goal, your mindset : shine
             </span>
           </Link>
           <button

@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { Link } from '@tanstack/react-router';
 import { apiFetch } from '@/lib/api';
 import { sanitizeHtml } from '@/lib/sanitize';
 
@@ -137,7 +138,7 @@ export function LegalPage({ slug }: { slug: string }) {
     );
   }
 
-  // Get the raw HTML content
+  // Get the raw HTML content and remove duplicate top h1 if already present
   let rawHtml = '';
   if (typeof page.content === 'string') {
     rawHtml = page.content;
@@ -145,32 +146,34 @@ export function LegalPage({ slug }: { slug: string }) {
     const richBlock = page.content.find(b => b.type === 'rich_text' || b.type === 'text_media_split');
     rawHtml = richBlock?.data?.content || '';
   }
-  const processedHtml = addIdsToHeadings(rawHtml);
+  // Strip duplicate <h1> from content since the header already displays page.title
+  const cleanedHtml = rawHtml.replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, '');
+  const processedHtml = addIdsToHeadings(cleanedHtml);
 
   return (
-    <div className="min-h-screen bg-cream">
-      {/* Hero Header */}
-      <header className="pt-32 pb-16 px-6 md:px-12 bg-espresso text-cream text-center">
+    <div className="min-h-screen bg-cream text-espresso">
+      {/* Refined Luxury Header with proper top spacing */}
+      <header className="pt-14 pb-12 px-6 md:px-12 text-center border-b border-espresso/10 bg-bone/40">
         <div className="mx-auto max-w-3xl">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-cognac mb-4 font-medium">Documents légaux</p>
-          <h1 className="font-serif text-4xl md:text-5xl">{page.title}</h1>
-          <div className="w-16 h-px bg-cognac mx-auto mt-8 opacity-60" />
+          <p className="text-[11px] uppercase tracking-[0.3em] text-cognac mb-3 font-medium">Maison Astrani • Information légale</p>
+          <h1 className="font-serif text-3xl md:text-5xl text-espresso tracking-tight">{page.title}</h1>
+          <div className="w-12 h-px bg-cognac mx-auto mt-6" />
         </div>
       </header>
 
       {/* Content Area */}
-      <div className="mx-auto max-w-[1200px] px-6 md:px-12 py-16 md:py-24 flex flex-col md:flex-row gap-12 lg:gap-24 items-start">
+      <div className="mx-auto max-w-[1200px] px-6 md:px-12 py-12 md:py-20 flex flex-col md:flex-row gap-12 lg:gap-20 items-start">
         {/* Sticky Sidebar TOC */}
         {toc.length > 0 && (
-          <aside className="md:w-64 shrink-0 md:sticky md:top-32 hidden md:block border-l border-espresso/10 pl-6">
-            <nav>
-              <p className="text-[10px] uppercase tracking-[0.3em] font-medium text-espresso mb-6">Sommaire</p>
-              <ul className="space-y-4">
+          <aside className="md:w-64 shrink-0 md:sticky md:top-28 hidden md:block border-l border-espresso/15 pl-6">
+            <nav aria-label="Sommaire du document">
+              <p className="text-[11px] uppercase tracking-[0.25em] font-medium text-espresso mb-5">Sommaire</p>
+              <ul className="space-y-3.5">
                 {toc.map((item) => (
-                  <li key={item.id} className={item.level === 3 ? 'ml-4' : ''}>
+                  <li key={item.id} className={item.level === 3 ? 'ml-3' : ''}>
                     <a
                       href={`#${item.id}`}
-                      className={`text-xs uppercase tracking-widest transition-colors ${activeId === item.id ? 'text-cognac font-medium' : 'text-espresso/60 hover:text-espresso'}`}
+                      className={`text-[12px] uppercase tracking-wider transition-colors block leading-relaxed ${activeId === item.id ? 'text-cognac font-semibold' : 'text-espresso/70 hover:text-espresso'}`}
                       onClick={(e) => {
                         e.preventDefault();
                         document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -189,23 +192,32 @@ export function LegalPage({ slug }: { slug: string }) {
         <main className="flex-1 min-w-0" ref={contentRef}>
           {rawHtml ? (
             <div
-              className="prose prose-neutral max-w-none text-sm text-espresso/80 leading-relaxed font-sans
+              className="prose prose-neutral max-w-none text-[15px] text-espresso/90 leading-relaxed font-sans
                 prose-headings:font-serif prose-headings:text-espresso prose-headings:font-normal
-                prose-h2:text-3xl prose-h2:mt-16 prose-h2:mb-6
-                prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4
-                prose-p:mb-6 prose-a:text-cognac hover:prose-a:text-espresso prose-a:transition-colors
-                prose-strong:text-espresso prose-strong:font-medium
+                prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:pt-4 prose-h2:border-t prose-h2:border-espresso/10
+                prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+                prose-p:mb-5 prose-a:text-cognac hover:prose-a:text-espresso prose-a:underline prose-a:transition-colors
+                prose-strong:text-espresso prose-strong:font-semibold
                 prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2
-                [&>*:first-child]:mt-0"
+                [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 [&>*:first-child]:border-t-0"
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(processedHtml) }}
             />
           ) : (
-            <p className="text-sm text-espresso/60 tracking-wide">Ce contenu est en cours de rédaction.</p>
+            <p className="text-sm text-espresso/60 tracking-wide">Ce document est en cours de mise à jour.</p>
           )}
-          <div className="mt-16 pt-8 border-t border-espresso/10">
-            <button onClick={() => window.history.back()} className="text-[10px] uppercase tracking-[0.25em] text-espresso hover:text-cognac transition-colors flex items-center gap-2">
-              <span className="transition-transform group-hover:-translate-x-1">←</span> Retour
-            </button>
+          <div className="mt-16 pt-8 border-t border-espresso/10 flex items-center justify-between">
+            <Link 
+              to="/" 
+              className="text-[11px] uppercase tracking-[0.2em] text-espresso hover:text-cognac transition-colors inline-flex items-center gap-2 font-medium"
+            >
+              ← Retour à l'accueil
+            </Link>
+            <Link 
+              to="/collection" 
+              className="text-[11px] uppercase tracking-[0.2em] text-cognac hover:text-espresso transition-colors inline-flex items-center gap-2 font-medium"
+            >
+              Découvrir nos souliers →
+            </Link>
           </div>
         </main>
       </div>

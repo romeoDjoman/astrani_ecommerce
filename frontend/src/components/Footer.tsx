@@ -77,20 +77,23 @@ export function Footer() {
     }
   };
 
-  const defaultDescription = "L'incarnation du Black Excellence. Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain.";
-  const defaultCopyright = "© 2024 ASTRANI";
+  const defaultDescription = "L'incarnation de la Black Excellence. Maison de souliers d'exception alliant cuirs nobles et héritage culturel africain.";
+  const defaultCopyright = `© ${new Date().getFullYear()} ASTRANI SARL. Tous droits réservés.`;
   
   const defaultColumns = [
-    { title: "Pages utiles", links: [
-      { label: "Produits", url: "/collection" }, 
-      { label: "Panier", action: toggleCart }, 
+    { title: "Boutique", links: [
+      { label: "Toute la collection", url: "/collection" }, 
+      { label: "Mocassins Homme", url: "/collection" }, 
+      { label: "Mon Panier", action: toggleCart }, 
     ]},
-    { title: "Maison", links: [
+    { title: "La Maison", links: [
       { label: "Notre histoire", url: "/la-marque" }, 
+      { label: "Le Savoir-Faire", url: "/la-marque" }, 
       { label: "Contact", url: "/contact" }
     ]},
-    { title: "Service", links: [
-      { label: "Suivre ma commande", url: "/suivi-commande" }
+    { title: "Aide & Service", links: [
+      { label: "Suivi de commande", url: "/suivi-commande" },
+      { label: "Livraison & Retours", url: "/cgv" },
     ]},
   ];
 
@@ -102,9 +105,9 @@ export function Footer() {
 
   const defaultBottomLinks = [
     { label: "Mentions légales", url: "/mentions-legales" },
-    { label: "Confidentialité", url: "/politique-confidentialite" },
-    { label: "Cookies", url: "/cookies" },
-    { label: "CGV", url: "/cgv" },
+    { label: "Politique de confidentialité", url: "/politique-confidentialite" },
+    { label: "Gestion des cookies", url: "/cookies" },
+    { label: "Conditions Générales de Vente", url: "/cgv" },
   ];
 
   const description = settings?.brand_description || defaultDescription;
@@ -127,52 +130,54 @@ export function Footer() {
         <div className="grid md:grid-cols-5 gap-16 pb-20 border-b border-cream/10">
           <div className="md:col-span-2">
             <Link to="/" className="inline-block mb-6 hover:opacity-80 transition-opacity">
-              <div className="bg-white rounded-2xl w-36 h-36 flex flex-col items-center justify-center p-3 shadow-xl border border-[#d4af37]/30">
-                <img 
-                  src="/images/logo-footer.png" 
-                  alt="ASTRANI Diamond" 
-                  className="w-16 h-auto object-contain mix-blend-multiply mb-1" 
-                />
-                <span className="font-serif text-xl tracking-[0.15em] text-black leading-none mt-1">
-                  ASTRANI
-                </span>
-                <div className="bg-gradient-to-r from-[#b58c2a] via-[#e2c775] to-[#b58c2a] px-1.5 py-1 mt-1.5 w-[95%] mx-auto rounded-sm">
-                  <span className="block text-[5px] font-semibold tracking-wider text-black uppercase text-center leading-tight">
-                    Your Goal, Your Mindset : Shine.
-                  </span>
-                </div>
-              </div>
+              <span className="font-serif text-3xl md:text-4xl tracking-[0.25em] text-cream uppercase block">
+                ASTRANI
+              </span>
+              <span className="text-[9px] uppercase tracking-[0.35em] text-[#d4af37] font-medium block mt-1">
+                Maison de Souliers d'Exception
+              </span>
             </Link>
-            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light">
+            <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light mb-8">
               {description}
             </p>
-            <form onSubmit={handleNewsletterSubmit} className="mt-12 flex border-b border-cream/30 max-w-md relative transition-colors focus-within:border-cognac">
-              <input 
-                type="email" 
-                placeholder={t('footer.newsletter_placeholder')} 
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 bg-transparent py-4 text-sm placeholder:text-cream/50 focus:outline-none" 
-              />
-              <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="text-xs uppercase tracking-[0.25em] px-4 hover:text-cognac transition-colors disabled:opacity-50"
-              >
-                {isSubmitting ? '...' : t('footer.subscribe')}
-              </button>
-            </form>
-            {status && (
-              <p className={`mt-3 text-xs tracking-wide ${status.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
-                {status.message}
+
+            <div className="max-w-md border-t border-cream/15 pt-6">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-[#d4af37] font-medium mb-1">Privilège Client</p>
+              <p className="font-serif text-base text-cream mb-1">Recevez -10 % sur votre première commande</p>
+              <p className="text-xs text-cream/60 font-light mb-4 leading-relaxed">
+                Inscrivez-vous pour découvrir en avant-première nos créations artisanales et éditions limitées.
               </p>
-            )}
+              <form onSubmit={handleNewsletterSubmit} className="flex border-b border-cream/30 relative transition-colors focus-within:border-cognac">
+                <input 
+                  type="email" 
+                  placeholder={t('footer.newsletter_placeholder')} 
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 bg-transparent py-3 text-sm placeholder:text-cream/40 focus:outline-none text-cream" 
+                />
+                <button 
+                  type="submit" 
+                  disabled={isSubmitting}
+                  className="text-xs uppercase tracking-[0.2em] px-4 hover:text-[#d4af37] transition-colors disabled:opacity-50 font-medium"
+                >
+                  {isSubmitting ? '...' : t('footer.subscribe')}
+                </button>
+              </form>
+              <p className="text-[10px] text-cream/40 mt-2 font-light leading-normal">
+                En vous abonnant, vous acceptez de recevoir nos communications. Désinscription possible à tout moment.
+              </p>
+              {status && (
+                <p className={`mt-3 text-xs tracking-wide ${status.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
+                  {status.message}
+                </p>
+              )}
+            </div>
           </div>
           {columns.map((c: any) => (
             <div key={c.title}>
-              <p className="text-xs uppercase tracking-[0.3em] mb-8 text-cream/50 font-medium">{c.title}</p>
-              <ul className="space-y-4 text-sm font-light">
+              <p className="text-xs uppercase tracking-[0.25em] mb-6 text-cream/90 font-medium">{c.title}</p>
+              <ul className="space-y-3.5 text-sm font-light text-cream/75">
                 {c.links.map((x: any) => (
                   <li key={x.label}>
                     {x.url && x.url !== '#panier' ? (

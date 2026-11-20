@@ -80,11 +80,15 @@ function LaMarque() {
             </FadeIn>
           </div>
 
-          {/* Scroll Down Indicator */}
-          <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-70 animate-pulse">
-            <span className="text-[10px] uppercase tracking-[0.3em] text-white writing-vertical-rl">Découvrir</span>
-            <ArrowDown className="w-4 h-4 text-white" />
-          </div>
+          {/* Scroll Down Action Button */}
+          <button 
+            type="button"
+            onClick={() => window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'smooth' })}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-espresso/80 hover:bg-espresso text-cream px-6 py-3 border border-cream/20 backdrop-blur-md transition-all duration-300 group shadow-lg cursor-pointer"
+          >
+            <span className="text-[11px] uppercase tracking-[0.25em] font-medium">Découvrir la Maison</span>
+            <ArrowDown className="w-3.5 h-3.5 text-accent transition-transform group-hover:translate-y-0.5" />
+          </button>
         </section>
       )}
 
@@ -122,9 +126,7 @@ function LaMarque() {
                       />
                       
                       <div 
-                        className="prose prose-sm md:prose-base prose-p:text-espresso/70 prose-p:leading-[1.8] prose-p:font-light 
-                                   [&>p:first-child]:first-letter:text-6xl [&>p:first-child]:first-letter:font-serif [&>p:first-child]:first-letter:float-left 
-                                   [&>p:first-child]:first-letter:pr-4 [&>p:first-child]:first-letter:pt-2 [&>p:first-child]:first-letter:text-espresso"
+                        className="prose prose-base text-espresso/90 prose-p:leading-[1.8] prose-p:font-normal"
                         dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
                       />
                       
@@ -188,7 +190,7 @@ function LaMarque() {
                             {String(i + 1).padStart(2, '0')}
                           </span>
                           <div className="pl-8 border-l border-cognac/20 pt-4">
-                            <p className="text-lg md:text-xl leading-relaxed text-espresso/80 font-light font-serif italic">
+                            <p className="text-lg md:text-xl leading-relaxed text-espresso font-normal font-serif italic">
                               "{item.text}"
                             </p>
                           </div>

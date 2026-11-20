@@ -65,15 +65,17 @@
     },
     "hero": {
       "subtitle": "L'Héritage Astrani",
-      "title": "L'incarnation du <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
-      "desc": "Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain, façonnées pour sublimer votre parcours.",
-      "cta": "Découvrir la collection"
+      "title": "L'incarnation de la <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
+      "desc": "Mocassins et souliers d'exception façonnés dans des cuirs nobles italiens par nos maîtres artisans, célébrant l'élégance contemporaine et l'héritage culturel africain.",
+      "cta": "Découvrir la collection",
+      "cta_secondary": "Notre histoire"
     },
     "hero2": {
       "subtitle": "Savoir-Faire Unique",
       "title": "L'art de la <br class='hidden md:block'/><em class='text-accent'>Matière</em>.",
-      "desc": "Un cuir rigoureusement sélectionné et travaillé à la main par nos maîtres artisans pour garantir confort et durabilité absolue.",
-      "cta": "Voir l'artisanat"
+      "desc": "Des cuirs pleine fleur rigoureusement sélectionnés et travaillés à la main pour garantir souplesse, distinction et durabilité absolue.",
+      "cta": "Découvrir la collection",
+      "cta_secondary": "L'artisanat"
     }
   },
   "product": {

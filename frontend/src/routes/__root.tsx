@@ -77,11 +77,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ASTRANI — L'Excellence de l'Artisanat Africain" },
-      { name: "description", content: "Découvrez ASTRANI, l'incarnation du Black Excellence et de l'artisanat africain d'exception." },
+      { title: "ASTRANI — Maison de Souliers & Artisanat d'Art" },
+      { name: "description", content: "Découvrez ASTRANI, l'incarnation de la Black Excellence. Souliers et mocassins d'exception alliant cuirs nobles et savoir-faire africain." },
       { name: "author", content: "ASTRANI" },
-      { property: "og:title", content: "ASTRANI — L'Excellence" },
-      { property: "og:description", content: "Découvrez ASTRANI, l'incarnation du Black Excellence et de l'artisanat africain d'exception." },
+      { property: "og:title", content: "ASTRANI — L'Excellence du Soulier d'Art" },
+      { property: "og:description", content: "Découvrez ASTRANI, l'incarnation de la Black Excellence. Souliers et mocassins d'exception alliant cuirs nobles et savoir-faire africain." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -117,6 +117,7 @@ function RootShell({ children }: { children: ReactNode }) {
 import { CartDrawer } from "../components/CartDrawer";
 import { SiteNav } from "../components/site-nav";
 import { Footer } from "../components/Footer";
+import { CookieBanner } from "../components/CookieBanner";
 import { Toaster } from "@/components/ui/sonner";
 
 import { useConfigStore } from "@/store/config";
@@ -183,6 +184,7 @@ function RootComponent() {
         <Footer />
         <CartDrawer />
         <Toaster />
+        <CookieBanner />
       </div>
     </QueryClientProvider>
   );

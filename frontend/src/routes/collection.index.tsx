@@ -274,13 +274,26 @@ function CollectionPage() {
                   </div>
 
                   <div className="text-center px-4">
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-espresso/50 mb-3 font-medium">
-                      {product.sub_category || product.category || product.parent_category}
-                    </p>
-                    <h2 className="font-serif text-3xl text-espresso mb-3 group-hover:text-cognac transition-colors">
+                    <div className="flex items-center justify-center gap-2 mb-2 flex-wrap">
+                      {product.couleurs && product.couleurs.length > 0 ? (
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-cognac font-medium">
+                          {product.couleurs.slice(0, 3).join(' • ')}
+                        </span>
+                      ) : (
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-cognac font-medium">
+                          Cuir d'exception • Fait main
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="font-serif text-2xl md:text-3xl text-espresso mb-2 group-hover:text-cognac transition-colors">
                       {product.name}
                     </h2>
-                    <p className="text-sm font-light text-espresso/70 tracking-wide">
+                    {product.tailles && product.tailles.length > 0 && (
+                      <p className="text-[11px] tracking-wider text-espresso/60 mb-2 font-mono">
+                        Pointures : {product.tailles.slice(0, 5).join(' · ')}{product.tailles.length > 5 ? ' +' : ''}
+                      </p>
+                    )}
+                    <p className="font-serif text-xl text-espresso font-medium tracking-wide">
                       {formatPrice(product.price)}
                     </p>
                   </div>

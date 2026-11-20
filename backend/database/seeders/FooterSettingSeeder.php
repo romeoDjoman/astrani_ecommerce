@@ -12,55 +12,63 @@ class FooterSettingSeeder extends Seeder
         FooterSetting::truncate();
         FooterSetting::create([
             'brand_description' => [
-                'fr' => "L'incarnation du Black Excellence. Des créations authentiques qui marient l'élégance intemporelle à l'héritage culturel africain.",
-                'en' => "The embodiment of Black Excellence. Authentic creations that marry timeless elegance with African cultural heritage.",
+                'fr' => "L'incarnation de la Black Excellence. Maison de souliers d'exception alliant cuirs nobles et héritage culturel africain.",
+                'en' => "The embodiment of Black Excellence. Exceptional footwear house combining noble leathers and African cultural heritage.",
             ],
             'copyright_text' => [
-                'fr' => '© 2024 ASTRANI. Tous droits réservés.',
-                'en' => '© 2024 ASTRANI. All rights reserved.',
+                'fr' => '© ' . date('Y') . ' ASTRANI SARL. Tous droits réservés.',
+                'en' => '© ' . date('Y') . ' ASTRANI LLC. All rights reserved.',
             ],
             'columns_data' => [
                 'fr' => [
                     [
-                        'title' => 'Pages utiles',
+                        'title' => 'Boutique',
                         'links' => [
-                            ['label' => 'Produits', 'url' => '/collection'],
-                            ['label' => 'Panier', 'url' => '#panier'],
+                            ['label' => 'Toute la collection', 'url' => '/collection'],
+                            ['label' => 'Mocassins Homme', 'url' => '/collection'],
+                            ['label' => 'Suivre mon panier', 'url' => '#panier'],
                         ]
                     ],
                     [
-                        'title' => 'Maison',
+                        'title' => 'La Maison',
                         'links' => [
                             ['label' => 'Notre histoire', 'url' => '/la-marque'],
-                            ['label' => 'Contact', 'url' => '/contact'],
+                            ['label' => 'Le Savoir-Faire', 'url' => '/la-marque'],
+                            ['label' => 'Nous contacter', 'url' => '/contact'],
                         ]
                     ],
                     [
-                        'title' => 'Service',
+                        'title' => 'Aide & Services',
                         'links' => [
-                            ['label' => 'Suivre ma commande', 'url' => '/suivi-commande'],
+                            ['label' => 'Suivi de commande', 'url' => '/suivi-commande'],
+                            ['label' => 'Guide des tailles', 'url' => '/collection'],
+                            ['label' => 'Livraison & Retours', 'url' => '/cgv'],
                         ]
                     ],
                 ],
                 'en' => [
                     [
-                        'title' => 'Useful Pages',
+                        'title' => 'Boutique',
                         'links' => [
-                            ['label' => 'Products', 'url' => '/collection'],
-                            ['label' => 'Cart', 'url' => '#panier'],
+                            ['label' => 'All Collection', 'url' => '/collection'],
+                            ['label' => 'Men Loafers', 'url' => '/collection'],
+                            ['label' => 'My Cart', 'url' => '#panier'],
                         ]
                     ],
                     [
-                        'title' => 'House',
+                        'title' => 'The House',
                         'links' => [
                             ['label' => 'Our Story', 'url' => '/la-marque'],
-                            ['label' => 'Contact', 'url' => '/contact'],
+                            ['label' => 'Craftsmanship', 'url' => '/la-marque'],
+                            ['label' => 'Contact Us', 'url' => '/contact'],
                         ]
                     ],
                     [
-                        'title' => 'Service',
+                        'title' => 'Help & Services',
                         'links' => [
-                            ['label' => 'Track my order', 'url' => '/suivi-commande'],
+                            ['label' => 'Order Tracking', 'url' => '/suivi-commande'],
+                            ['label' => 'Size Guide', 'url' => '/collection'],
+                            ['label' => 'Shipping & Returns', 'url' => '/cgv'],
                         ]
                     ],
                 ],
@@ -73,14 +81,14 @@ class FooterSettingSeeder extends Seeder
             'bottom_links' => [
                 'fr' => [
                     ['label' => 'Mentions légales', 'url' => '/mentions-legales'],
-                    ['label' => 'Confidentialité', 'url' => '/politique-confidentialite'],
-                    ['label' => 'Cookies', 'url' => '/cookies'],
-                    ['label' => 'CGV', 'url' => '/cgv'],
+                    ['label' => 'Politique de confidentialité', 'url' => '/politique-confidentialite'],
+                    ['label' => 'Gestion des cookies', 'url' => '/cookies'],
+                    ['label' => 'Conditions Générales de Vente', 'url' => '/cgv'],
                 ],
                 'en' => [
                     ['label' => 'Legal Notice', 'url' => '/mentions-legales'],
                     ['label' => 'Privacy Policy', 'url' => '/politique-confidentialite'],
-                    ['label' => 'Cookies', 'url' => '/cookies'],
+                    ['label' => 'Cookie Management', 'url' => '/cookies'],
                     ['label' => 'Terms & Conditions', 'url' => '/cgv'],
                 ],
             ],

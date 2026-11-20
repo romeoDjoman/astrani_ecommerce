@@ -65,13 +65,14 @@ export const useConfigStore = create<ConfigState>()(
         }
 
         const converted = numericPrice * rate;
+        const rounded = Math.round(converted);
 
         if (currency === "EUR") {
-          return `€${converted.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          return `${rounded.toLocaleString("fr-FR")} €`;
         } else if (currency === "USD") {
-          return `$${converted.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+          return `$${rounded.toLocaleString("en-US")}`;
         } else {
-          return `${converted.toLocaleString("fr-FR", { maximumFractionDigits: 0 })} FCFA`;
+          return `${rounded.toLocaleString("fr-FR")} FCFA`;
         }
       },
     }),

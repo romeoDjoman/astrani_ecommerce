@@ -18,16 +18,16 @@ class HeroSettingSeeder extends Seeder
                         'media_url' => '',
                         'subtitle' => 'SAVOIR-FAIRE UNIQUE',
                         'title' => "L'art de la <br/><em class=\"text-accent\">Matière</em>.",
-                        'description' => 'Un cuir rigoureusement sélectionné et travaillé à la main par nos maîtres artisans pour garantir confort et durabilité absolue.',
-                        'cta_label' => 'VOIR L\'ARTISANAT',
+                        'description' => 'Des cuirs pleine fleur rigoureusement sélectionnés et travaillés à la main par nos maîtres artisans pour garantir souplesse, distinction et durabilité absolue.',
+                        'cta_label' => 'Découvrir la collection',
                         'cta_url' => '/collection',
                     ],
                     [
                         'type' => 'image',
                         'media_url' => '',
                         'subtitle' => 'L\'Héritage Astrani',
-                        'title' => "L'incarnation du <br/><em class=\"text-accent\">Black Excellence</em>.",
-                        'description' => 'Des créations authentiques qui marient l\'élégance intemporelle à l\'héritage culturel africain, façonnées pour sublimer votre parcours.',
+                        'title' => "L'incarnation de la <br/><em class=\"text-accent\">Black Excellence</em>.",
+                        'description' => 'Mocassins et souliers d\'exception façonnés dans des cuirs nobles italiens par nos maîtres artisans, célébrant l\'élégance contemporaine et l\'héritage culturel africain.',
                         'cta_label' => 'Découvrir la collection',
                         'cta_url' => '/collection',
                     ]
@@ -36,10 +36,10 @@ class HeroSettingSeeder extends Seeder
                     [
                         'type' => 'image',
                         'media_url' => '',
-                        'subtitle' => 'UNIQUE CRAFTSMANSHIP',
+                        'subtitle' => 'EXCEPTIONAL CRAFTSMANSHIP',
                         'title' => "The art of <br/><em class=\"text-accent\">Material</em>.",
-                        'description' => 'Rigorously selected leather, hand-crafted by our master artisans to guarantee absolute comfort and durability.',
-                        'cta_label' => 'DISCOVER CRAFTSMANSHIP',
+                        'description' => 'Full-grain leathers rigorously selected and hand-crafted by our master artisans to guarantee unmatched comfort, distinction and longevity.',
+                        'cta_label' => 'Explore the collection',
                         'cta_url' => '/collection',
                     ],
                     [
@@ -47,7 +47,7 @@ class HeroSettingSeeder extends Seeder
                         'media_url' => '',
                         'subtitle' => 'The Astrani Heritage',
                         'title' => "The embodiment of <br/><em class=\"text-accent\">Black Excellence</em>.",
-                        'description' => 'Authentic creations that marry timeless elegance with African cultural heritage, crafted to elevate your journey.',
+                        'description' => 'Exceptional loafers and footwear hand-crafted in noble Italian leathers by master artisans, bridging contemporary elegance with African cultural heritage.',
                         'cta_label' => 'Explore the collection',
                         'cta_url' => '/collection',
                     ]

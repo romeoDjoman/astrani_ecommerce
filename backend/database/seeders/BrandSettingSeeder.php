@@ -11,24 +11,24 @@ class BrandSettingSeeder extends Seeder
     {
         BrandSetting::truncate();
 
-        $frHeroContent = 'Nous croyons que l\'excellence reside dans l\'authenticite et l\'originalite. Pour nos "Astres", nous racontons des histoires qui transcendent les tendances ephemereres et leur offrent un morceau d\'Afrique dans chaque creation. Notre promesse : des produits de qualite superieure, une histoire et l\'occasion d\'incarner le "Black Excellence".';
+        $frHeroContent = 'Nous croyons que l\'excellence réside dans l\'authenticité et l\'originalité. Pour nos clients, que nous appelons nos « Astres » car ils rayonnent par leur élégance et leur singularité, nous concevons des pièces qui transcendent les tendances éphémères et offrent un morceau d\'Afrique dans chaque création. Notre promesse : des souliers d\'une qualité supérieure, une histoire inspirante et l\'occasion d\'incarner la « Black Excellence ».';
 
-        $frVisionContent = 'ASTRANI est le resultat d\'une volonte profonde de promouvoir le "Black Excellence", afin de rendre hommage a la Terre Mere, notre chere Afrique, en redorant son blason sur la scene internationale. Nous aspirons a devenir une reference dans le secteur du luxe et un modele entrepreneurial de "succes-story made by Africa".';
+        $frVisionContent = 'ASTRANI est le résultat d\'une volonté profonde de promouvoir la « Black Excellence », afin de rendre hommage à la Terre Mère, notre chère Afrique, en valorisant son savoir-faire d\'exception sur la scène internationale. Nous aspirons à devenir une référence majeure du soulier haut de gamme et un modèle entrepreneurial de « success-story made by Africa ».';
 
-        $frHistoireContent = 'ASTRANI est l\'histoire de deux juristes africains, Paul et Andre, qui, animes par leur passion pour la mode et leur desir de valoriser l\'artisanat africain, ont cree une marque de luxe melant tradition et modernite. De leur expatriation academique a Paris est nee une amitie solide et une vision partagee.';
+        $frHistoireContent = 'ASTRANI est l\'histoire de deux juristes africains, Paul et André, qui, animés par leur passion pour l\'élégance et leur désir de valoriser l\'artisanat africain, ont créé une maison de souliers mêlant tradition et modernité. De leur parcours académique à Paris est née une amitié solide et une vision partagée.';
 
-        $enHeroContent = 'We believe that true excellence lies in authenticity and originality. For our "Stars", we tell stories that transcend ephemeral trends and offer them a piece of Africa in every creation. Our promise: superior quality products, a story, and the opportunity to embody "Black Excellence".';
+        $enHeroContent = 'We believe that true excellence lies in authenticity and originality. For our clients, whom we proudly call our "Stars" as they radiate elegance and distinction, we craft pieces that transcend ephemeral trends and offer a piece of Africa in every creation. Our promise: superior quality footwear, an inspiring story, and the opportunity to embody "Black Excellence".';
 
-        $enVisionContent = 'ASTRANI is the result of a deep desire to promote "Black Excellence", to pay a well-deserved tribute to the Mother Land, our beloved Africa, by restoring its reputation on the international stage. We aspire to become a major reference in the luxury sector and an entrepreneurial model of a "success-story made by Africa".';
+        $enVisionContent = 'ASTRANI is born from a profound desire to champion "Black Excellence", paying tribute to the Motherland, our beloved Africa, by elevating its exceptional craftsmanship on the international stage. We aspire to become a leading reference in premium footwear and an entrepreneurial model of a "success story made by Africa".';
 
-        $enHistoireContent = 'ASTRANI is the story of two African jurists, Paul and Andre, who, driven by their passion for fashion and their desire to promote African craftsmanship, created a luxury brand blending tradition and modernity. From their academic stay in Paris was born a solid friendship and a shared vision.';
+        $enHistoireContent = 'ASTRANI is the story of two African legal professionals, Paul and André, whose shared passion for elegance and African craftsmanship led them to found a premium footwear house bridging heritage and contemporary design. Their academic journey in Paris fostered an enduring friendship and a unified vision.';
 
         $contentFr = [
             [
                 'type' => 'hero',
                 'data' => [
                     'subtitle' => 'La Maison',
-                    'title' => 'Savoir-Faire &amp; Heritage',
+                    'title' => 'Savoir-Faire &amp; Héritage',
                     'image_url' => null,
                 ]
             ],
@@ -36,8 +36,8 @@ class BrandSettingSeeder extends Seeder
                 'type' => 'text_image',
                 'data' => [
                     'image_position' => 'right',
-                    'subtitle' => null,
-                    'title' => 'Chez ASTRANI,',
+                    'subtitle' => 'Notre Philosophie',
+                    'title' => 'Chez ASTRANI',
                     'content' => '<p>' . $frHeroContent . '</p>',
                     'quote' => null,
                     'image_url' => null,
@@ -47,9 +47,9 @@ class BrandSettingSeeder extends Seeder
                 'type' => 'values',
                 'data' => [
                     'items' => [
-                        ['text' => 'En quete d\'excellence et d\'elegance authentique, nous avons fait du "100% cuir" notre marque de fabrique, refletant ce que nous appelons "L\'Esthetisme Eloquent" alliant confort, finesse et grace.'],
-                        ['text' => 'Nous aspirons a evoluer vers des pratiques de production ethiques et durables, respectueuses de l\'environnement et des communautes locales, afin de creer un impact positif a long terme.'],
-                        ['text' => 'Portes par le desir d\'etre identifies comme l\'avant-garde de l\'innovation dans la mode en Afrique, nous veillons avec minutie au respect de nos process de fabrication.'],
+                        ['text' => 'En quête d\'excellence et d\'élégance authentique, nous avons fait du « 100% cuir » notre signature, incarnant ce que nous appelons « L\'Esthétisme Éloquent », alliant confort absolu, finesse et distinction.'],
+                        ['text' => 'Nous nous engageons dans des méthodes de confection éthiques et durables, respectueuses des artisans et des matériaux nobles, pour créer un impact positif et durable.'],
+                        ['text' => 'Portés par l\'exigence du détail et l\'audace créative, nous veillons avec une rigueur absolue au respect de nos procédés de fabrication artisanale.'],
                     ]
                 ]
             ],
@@ -57,7 +57,7 @@ class BrandSettingSeeder extends Seeder
                 'type' => 'text_image',
                 'data' => [
                     'image_position' => 'left',
-                    'subtitle' => null,
+                    'subtitle' => 'Notre Engagement',
                     'title' => 'Notre Vision',
                     'content' => '<p>' . $frVisionContent . '</p>',
                     'quote' => null,
@@ -68,8 +68,8 @@ class BrandSettingSeeder extends Seeder
                 'type' => 'text_image',
                 'data' => [
                     'image_position' => 'right',
-                    'subtitle' => null,
-                    'title' => 'Notre histoire',
+                    'subtitle' => 'Les Origines',
+                    'title' => 'Notre Histoire',
                     'content' => '<p>' . $frHistoireContent . '</p>',
                     'quote' => null,
                     'image_url' => null,
