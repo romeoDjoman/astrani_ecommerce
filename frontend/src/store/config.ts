@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import i18n from '../i18n';
 
 export type Language = 'fr' | 'en';
 export type Currency = 'FCFA' | 'EUR' | 'USD';
@@ -37,7 +38,10 @@ export const useConfigStore = create<ConfigState>()(
       currency: 'FCFA',
       rates: [],
       autoDetected: false,
-      setLanguage: (language) => set({ language }),
+      setLanguage: (language) => {
+        i18n.changeLanguage(language);
+        set({ language });
+      },
       setCurrency: (currency) => set({ currency, autoDetected: true }),
       setRates: (rates) => set({ rates }),
       setAutoDetected: (autoDetected) => set({ autoDetected }),

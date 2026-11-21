@@ -67,13 +67,15 @@
       "subtitle": "The Astrani Heritage",
       "title": "The embodiment of <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
       "desc": "Authentic creations that blend timeless elegance with African cultural heritage, crafted to sublimate your journey.",
-      "cta": "Discover the collection"
+      "cta": "Discover the collection",
+      "cta_secondary": "Our story"
     },
     "hero2": {
       "subtitle": "Unique Know-How",
       "title": "The art of <br class='hidden md:block'/><em class='text-accent'>Material</em>.",
       "desc": "Leather rigorously selected and handcrafted by our master artisans to ensure absolute comfort and durability.",
-      "cta": "See craftsmanship"
+      "cta": "See craftsmanship",
+      "cta_secondary": "Craftsmanship"
     }
   },
   "product": {

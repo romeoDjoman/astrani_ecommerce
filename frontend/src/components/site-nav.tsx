@@ -17,10 +17,15 @@ export function SiteNav() {
   const { toggleCart, totalItems } = useCartStore();
   const { user, logout } = useAuthStore();
   const { language, currency, setLanguage, setCurrency } = useConfigStore();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const handleSetLanguage = (lang: "fr" | "en") => {
+    setLanguage(lang);
+    i18n.changeLanguage(lang);
+  };
 
   const toggleLanguage = () => {
-    setLanguage(language === "fr" ? "en" : "fr");
+    handleSetLanguage(language === "fr" ? "en" : "fr");
   };
 
   const toggleCurrency = () => {
@@ -164,10 +169,10 @@ export function SiteNav() {
                   {language}
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="min-w-[80px] rounded-none border-espresso/20 shadow-xl bg-cream">
-                  <DropdownMenuItem onClick={() => setLanguage('fr')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
+                  <DropdownMenuItem onClick={() => handleSetLanguage('fr')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
                     FR
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setLanguage('en')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
+                  <DropdownMenuItem onClick={() => handleSetLanguage('en')} className="text-xs uppercase tracking-widest cursor-pointer focus:bg-bone focus:text-espresso">
                     EN
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -389,10 +394,10 @@ export function SiteNav() {
                 {t('common.language')} : {language}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center" className="min-w-[120px] rounded-none border-espresso/20 shadow-xl bg-cream">
-                <DropdownMenuItem onClick={() => setLanguage('fr')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
+                <DropdownMenuItem onClick={() => handleSetLanguage('fr')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
                   FR
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLanguage('en')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
+                <DropdownMenuItem onClick={() => handleSetLanguage('en')} className="text-xs uppercase tracking-widest cursor-pointer justify-center focus:bg-bone focus:text-espresso">
                   EN
                 </DropdownMenuItem>
               </DropdownMenuContent>

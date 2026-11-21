@@ -48,6 +48,7 @@ const fetchHeroSettings = async () => {
 
 function Hero() {
   const { t } = useTranslation();
+  const { language } = useConfigStore();
   
   const defaultSlides = [
     {
@@ -71,7 +72,7 @@ function Hero() {
   ];
 
   const { data: settings, isLoading } = useQuery({
-    queryKey: ["heroSettings"],
+    queryKey: ["heroSettings", language],
     queryFn: fetchHeroSettings,
   });
 
@@ -223,16 +224,17 @@ const fetchMarqueeSettings = async () => {
 };
 
 function Marquee() {
+  const { language } = useConfigStore();
   const defaultItems = [
     { texte: "BLACK EXCELLENCE" },
-    { texte: "DESIGN INNOVANT" },
-    { texte: "QUALITÉ SUPÉRIEURE" },
-    { texte: "ÉLÉGANCE INTEMPORELLE" },
-    { texte: "ARTISANAT AFRICAIN" }
+    { texte: language === 'en' ? "INNOVATIVE DESIGN" : "DESIGN INNOVANT" },
+    { texte: language === 'en' ? "SUPERIOR QUALITY" : "QUALITÉ SUPÉRIEURE" },
+    { texte: language === 'en' ? "TIMELESS ELEGANCE" : "ÉLÉGANCE INTEMPORELLE" },
+    { texte: language === 'en' ? "AFRICAN ARTISANSHIP" : "ARTISANAT AFRICAIN" }
   ];
 
   const { data: settings, isLoading } = useQuery({
-    queryKey: ["marqueeSettings"],
+    queryKey: ["marqueeSettings", language],
     queryFn: fetchMarqueeSettings,
   });
 
@@ -277,11 +279,11 @@ const fetchHomeCollection = async () => {
 
 function Collection() {
   const { t } = useTranslation();
+  const { formatPrice, language } = useConfigStore();
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["homeCollection"],
+    queryKey: ["homeCollection", language],
     queryFn: fetchHomeCollection,
   });
-  const { formatPrice } = useConfigStore();
 
   const products = data?.articles || [];
   const setting = data?.setting || {};
@@ -440,26 +442,27 @@ const IconMap: Record<string, any> = {
 };
 
 function Advantages() {
+  const { language } = useConfigStore();
   const defaultAdvantages = [
     { 
       icon: "Truck", 
-      title: "Fabrication et livraison", 
-      desc: "Production et livraison en 3 semaines maximum." 
+      title: language === 'en' ? "Craftsmanship & Delivery" : "Fabrication et livraison", 
+      desc: language === 'en' ? "Handmade production and delivery within 3 weeks maximum." : "Production et livraison en 3 semaines maximum." 
     },
     { 
       icon: "ShieldCheck", 
-      title: "Paiement Sécurisé", 
-      desc: "Transactions protégées à 100 %." 
+      title: language === 'en' ? "Secure Payment" : "Paiement Sécurisé", 
+      desc: language === 'en' ? "100% encrypted & protected transactions." : "Transactions protégées à 100 %." 
     },
     { 
       icon: "Headphones", 
-      title: "Service Client", 
-      desc: "Assistance disponible 6j/7." 
+      title: language === 'en' ? "Concierge & Support" : "Service Client", 
+      desc: language === 'en' ? "Assistance available 6 days a week." : "Assistance disponible 6j/7." 
     },
   ];
 
   const { data: settings, isLoading, isError } = useQuery({
-    queryKey: ["reassuranceSettings"],
+    queryKey: ["reassuranceSettings", language],
     queryFn: fetchReassuranceSettings,
   });
 
@@ -496,6 +499,7 @@ const fetchPartnerSettings = async () => {
 };
 
 function PartnersSection() {
+  const { language } = useConfigStore();
   const defaultPartnersList = [
     {
       name: "African Business Club",
@@ -504,7 +508,7 @@ function PartnersSection() {
   ];
 
   const { data: settings } = useQuery({
-    queryKey: ["partnerSettings"],
+    queryKey: ["partnerSettings", language],
     queryFn: fetchPartnerSettings,
   });
 
@@ -512,7 +516,7 @@ function PartnersSection() {
     ? settings.partners_list
     : defaultPartnersList;
 
-  const title = settings?.homepage_title || "Nos Partenaires";
+  const title = settings?.homepage_title || (language === 'en' ? "Our Partners" : "Nos Partenaires");
 
   return (
     <section className="w-full py-24 md:py-32 px-6 md:px-10 bg-[#FAF7F2] border-t border-border/40">

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
+import { useConfigStore } from "@/store/config";
 
 const fetchPromoSettings = async () => {
   const response = await apiFetch(`/settings/promo`);
@@ -11,8 +12,9 @@ const fetchPromoSettings = async () => {
 };
 
 export function FlashPromo() {
+  const { language } = useConfigStore();
   const { data: promo, isLoading } = useQuery({
-    queryKey: ["promoSettings"],
+    queryKey: ["promoSettings", language],
     queryFn: fetchPromoSettings,
   });
 
