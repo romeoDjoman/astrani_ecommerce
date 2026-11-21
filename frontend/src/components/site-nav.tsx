@@ -119,6 +119,7 @@ export function SiteNav() {
                   <Link
                     to="/collection"
                     search={{ category: "homme" }}
+                    onClick={() => setCollectionOpen(false)}
                     className="py-3 px-4 hover:bg-bone hover:text-cognac text-espresso transition-colors relative group"
                   >
                     <span className="relative inline-block">
@@ -129,6 +130,7 @@ export function SiteNav() {
                   <Link
                     to="/collection"
                     search={{ category: "femme" }}
+                    onClick={() => setCollectionOpen(false)}
                     className="py-3 px-4 hover:bg-bone hover:text-cognac text-espresso transition-colors relative group"
                   >
                     <span className="relative inline-block">
@@ -138,6 +140,7 @@ export function SiteNav() {
                   </Link>
                   <Link
                     to="/promotions"
+                    onClick={() => setCollectionOpen(false)}
                     className="py-3 px-4 hover:bg-bone hover:text-cognac text-espresso transition-colors relative group"
                   >
                     <span className="relative inline-block">

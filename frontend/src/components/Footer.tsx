@@ -83,7 +83,8 @@ export function Footer() {
   const defaultColumns = [
     { title: "Boutique", links: [
       { label: "Toute la collection", url: "/collection" }, 
-      { label: "Mocassins Homme", url: "/collection" }, 
+      { label: "Mocassins Homme", url: "/collection?category=homme" }, 
+      { label: "Mocassins Femme", url: "/collection?category=femme" }, 
       { label: "Mon Panier", action: toggleCart }, 
     ]},
     { title: "La Maison", links: [

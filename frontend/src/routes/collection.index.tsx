@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { useConfigStore } from "@/store/config";
@@ -24,8 +24,36 @@ export const Route = createFileRoute("/collection/")({
   component: CollectionPage,
 });
 
+const isSameGender = (productCategory: string | null | undefined, targetGender: string) => {
+  if (!targetGender || targetGender === "Tous") return true;
+  if (!productCategory) return false;
+  
+  const p = productCategory.toLowerCase().trim();
+  const t = targetGender.toLowerCase().trim();
+
+  const isTargetMen = t === "homme" || t === "men" || t === "man";
+  const isTargetWomen = t === "femme" || t === "women" || t === "woman";
+
+  if (isTargetMen) {
+    return p === "homme" || p === "men" || p === "man";
+  }
+  if (isTargetWomen) {
+    return p === "femme" || p === "women" || p === "woman";
+  }
+  return p === t;
+};
+
+const resolveGenderFromCategory = (cat?: string): string => {
+  if (!cat) return "Tous";
+  const lower = cat.toLowerCase().trim();
+  if (lower === "homme" || lower === "men" || lower === "man") return "Homme";
+  if (lower === "femme" || lower === "women" || lower === "woman") return "Femme";
+  return "Tous";
+};
+
 function CollectionPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { category: navCategory } = Route.useSearch();
   
   const title = `ASTRANI | Collection ${navCategory ? navCategory : ''}`;
@@ -34,11 +62,7 @@ function CollectionPage() {
   const { products } = Route.useLoaderData();
   const { formatPrice } = useConfigStore();
 
-  const initialGender = navCategory 
-    ? (navCategory.toLowerCase() === "homme" ? "Homme" : navCategory.toLowerCase() === "femme" ? "Femme" : "Tous")
-    : "Tous";
-
-  const [activeGender, setActiveGender] = useState<string>(initialGender);
+  const [activeGender, setActiveGender] = useState<string>(resolveGenderFromCategory(navCategory));
   const [activeType, setActiveType] = useState<string>("Tous");
   
   const [showFilters, setShowFilters] = useState(false);
@@ -47,10 +71,15 @@ function CollectionPage() {
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [selectedColor, setSelectedColor] = useState<string>("");
 
+  // Keep activeGender in sync whenever route search param changes
+  useEffect(() => {
+    setActiveGender(resolveGenderFromCategory(navCategory));
+  }, [navCategory]);
+
   const availableTypes = useMemo(() => {
     let subset = products;
     if (activeGender !== "Tous") {
-      subset = products.filter(p => p.parent_category?.toLowerCase() === activeGender.toLowerCase());
+      subset = products.filter(p => isSameGender(p.parent_category, activeGender));
     }
     const types = new Set<string>();
     subset.forEach(p => {
@@ -84,7 +113,7 @@ function CollectionPage() {
 
   const filteredProducts = useMemo(() => {
     return products.filter(p => {
-      if (activeGender !== "Tous" && p.parent_category?.toLowerCase() !== activeGender.toLowerCase()) {
+      if (activeGender !== "Tous" && !isSameGender(p.parent_category, activeGender)) {
         return false;
       }
       if (activeType !== "Tous") {
@@ -106,6 +135,10 @@ function CollectionPage() {
     setMaxPrice("");
     setSelectedSize("");
     setSelectedColor("");
+    navigate({
+      search: {},
+      replace: true,
+    });
   };
 
   return (
@@ -126,7 +159,16 @@ function CollectionPage() {
               {[{ key: "Tous", label: t('collection_index.all') }, { key: "Femme", label: t('collection_index.women') }, { key: "Homme", label: t('collection_index.men') }].map((gender) => (
                 <button
                   key={gender.key}
-                  onClick={() => setActiveGender(gender.key)}
+                  onClick={() => {
+                    setActiveGender(gender.key);
+                    navigate({
+                      search: (prev: any) => ({
+                        ...prev,
+                        category: gender.key === "Tous" ? undefined : gender.key.toLowerCase(),
+                      }),
+                      replace: true,
+                    });
+                  }}
                   className={`px-8 py-2.5 rounded-none text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
                     activeGender === gender.key 
                       ? "bg-espresso text-cream shadow-md" 
