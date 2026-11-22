@@ -28,7 +28,15 @@ if (!rootElement.innerHTML) {
     const bypassParam = urlParams.get('bypass')
     if (bypassParam === 'clear' || urlParams.get('lock') === 'true') {
       localStorage.removeItem('maintenance_bypass')
-    } else if (bypassParam === 'admin' || bypassParam === 'true' || bypassParam === 'dev' || bypassParam === '1') {
+    } else if (
+      bypassParam === 'admin' || 
+      bypassParam === 'true' || 
+      bypassParam === 'dev' || 
+      bypassParam === '1' || 
+      bypassParam === 'astrani' ||
+      urlParams.has('admin') || 
+      urlParams.has('bypass')
+    ) {
       localStorage.setItem('maintenance_bypass', 'true')
     }
 
@@ -38,16 +46,43 @@ if (!rootElement.innerHTML) {
 
     if (isMaintenance) {
       try {
-        const controller = new AbortController()
-        const timeoutId = setTimeout(() => controller.abort(), 4000)
-        let response = await fetch('https://api64.ipify.org?format=json', { signal: controller.signal })
-          .catch(() => fetch('https://api.ipify.org?format=json'))
-        clearTimeout(timeoutId)
+        let detectedIp: string | null = null
 
-        if (response) {
-          const data = await response.json()
-          const detectedIp = data?.ip?.toLowerCase()?.trim()
-          if (detectedIp && allowedIps.includes(detectedIp)) {
+        // Try IP detection with multiple robust providers in case adblockers block ipify
+        try {
+          const controller = new AbortController()
+          const tid = setTimeout(() => controller.abort(), 2500)
+          const r1 = await fetch('https://api64.ipify.org?format=json', { signal: controller.signal })
+          clearTimeout(tid)
+          const d1 = await r1.json()
+          detectedIp = d1?.ip?.toLowerCase()?.trim()
+        } catch {}
+
+        if (!detectedIp) {
+          try {
+            const controller = new AbortController()
+            const tid = setTimeout(() => controller.abort(), 2500)
+            const r2 = await fetch('https://api.ipify.org?format=json', { signal: controller.signal })
+            clearTimeout(tid)
+            const d2 = await r2.json()
+            detectedIp = d2?.ip?.toLowerCase()?.trim()
+          } catch {}
+        }
+
+        if (!detectedIp) {
+          try {
+            const controller = new AbortController()
+            const tid = setTimeout(() => controller.abort(), 2500)
+            const r3 = await fetch('https://ipapi.co/json/', { signal: controller.signal })
+            clearTimeout(tid)
+            const d3 = await r3.json()
+            detectedIp = d3?.ip?.toLowerCase()?.trim()
+          } catch {}
+        }
+
+        if (detectedIp) {
+          console.log("[Astrani Security] Client IP detected:", detectedIp)
+          if (allowedIps.includes(detectedIp)) {
             isMaintenance = false
           }
         }
