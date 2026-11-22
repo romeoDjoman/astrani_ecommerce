@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { FadeIn } from '@/components/FadeIn';
-import heroImgDefault from '@/assets/craft.jpg';
+import heroImgDefault from '@/assets/hero-savoir-faire.jpg';
 import { ArrowDown } from 'lucide-react';
 import { sanitizeHtml } from '@/lib/sanitize';
 import { apiFetch } from '@/lib/api';
