@@ -16,7 +16,8 @@ if (!rootElement.innerHTML) {
   const checkMaintenance = async () => {
     let isMaintenance = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
     const allowedIps = [
-      '85.171.86.29',   // New allowed IP
+      '85.171.86.29',   // User / client IP
+      '176.173.33.249', // User current public IP
       '178.21.179.54',  // User current connection IP
       '85.170.113.155', // User IP
       '85.170.113.11',  // User IP (backup)
@@ -24,6 +25,21 @@ if (!rootElement.innerHTML) {
       '2001:4860:7:22c::fd', // Bill IPv6
       '176.140.192.39', // Backup IP
     ].map(ip => ip.toLowerCase().trim())
+
+    const isAllowedIp = (ip: string) => {
+      if (!ip) return false
+      const cleanIp = ip.toLowerCase().trim()
+      return allowedIps.some(allowed => {
+        const cleanAllowed = allowed.toLowerCase().trim()
+        if (cleanIp === cleanAllowed) return true
+        if (cleanAllowed.includes('.') && cleanIp.includes('.')) {
+          const allowedSubnet = cleanAllowed.substring(0, cleanAllowed.lastIndexOf('.'))
+          const clientSubnet = cleanIp.substring(0, cleanIp.lastIndexOf('.'))
+          if (allowedSubnet === clientSubnet) return true
+        }
+        return false
+      })
+    }
 
     const urlParams = new URLSearchParams(window.location.search)
     const bypassParam = urlParams.get('bypass')
@@ -36,7 +52,10 @@ if (!rootElement.innerHTML) {
       bypassParam === '1' || 
       bypassParam === 'astrani' ||
       urlParams.has('admin') || 
-      urlParams.has('bypass')
+      urlParams.has('bypass') ||
+      urlParams.has('astrani') ||
+      window.location.hash.includes('admin') ||
+      window.location.hash.includes('bypass')
     ) {
       localStorage.setItem('maintenance_bypass', 'true')
     }
@@ -49,41 +68,33 @@ if (!rootElement.innerHTML) {
       try {
         let detectedIp: string | null = null
 
-        // Try IP detection with multiple robust providers in case adblockers block ipify
-        try {
-          const controller = new AbortController()
-          const tid = setTimeout(() => controller.abort(), 2500)
-          const r1 = await fetch('https://api64.ipify.org?format=json', { signal: controller.signal })
-          clearTimeout(tid)
-          const d1 = await r1.json()
-          detectedIp = d1?.ip?.toLowerCase()?.trim()
-        } catch {}
-
-        if (!detectedIp) {
+        // Fast parallel detection with immediate fallbacks
+        const fetchIp = async (url: string) => {
+          const ctrl = new AbortController()
+          const tid = setTimeout(() => ctrl.abort(), 1500)
           try {
-            const controller = new AbortController()
-            const tid = setTimeout(() => controller.abort(), 2500)
-            const r2 = await fetch('https://api.ipify.org?format=json', { signal: controller.signal })
+            const res = await fetch(url, { signal: ctrl.signal })
             clearTimeout(tid)
-            const d2 = await r2.json()
-            detectedIp = d2?.ip?.toLowerCase()?.trim()
-          } catch {}
+            const json = await res.json()
+            return json?.ip?.toLowerCase()?.trim() || null
+          } catch {
+            clearTimeout(tid)
+            return null
+          }
         }
 
+        detectedIp = await Promise.any([
+          fetchIp('https://api.ipify.org?format=json'),
+          fetchIp('https://api64.ipify.org?format=json'),
+        ]).catch(() => null)
+
         if (!detectedIp) {
-          try {
-            const controller = new AbortController()
-            const tid = setTimeout(() => controller.abort(), 2500)
-            const r3 = await fetch('https://ipapi.co/json/', { signal: controller.signal })
-            clearTimeout(tid)
-            const d3 = await r3.json()
-            detectedIp = d3?.ip?.toLowerCase()?.trim()
-          } catch {}
+          detectedIp = await fetchIp('https://ipapi.co/json/')
         }
 
         if (detectedIp) {
           console.log("[Astrani Security] Client IP detected:", detectedIp)
-          if (allowedIps.includes(detectedIp)) {
+          if (isAllowedIp(detectedIp)) {
             isMaintenance = false
           }
         }
