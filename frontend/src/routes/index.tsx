@@ -3,8 +3,8 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import heroImg from "@/assets/hero-moccasin2.png";
-import heroImg2 from "@/assets/hero-moccasin.jpg";
+import heroImg from "@/assets/hero-134A0573.jpg";
+import heroImg2 from "@/assets/hero-134A0557.jpg";
 import heroImg3 from "@/assets/craft.jpg";
 import craftImg from "@/assets/craft.jpg";
 import { Truck, ShieldCheck, Headphones, Star, Heart, CheckCircle, Package, RefreshCcw, ChevronLeft, ChevronRight } from "lucide-react";
@@ -113,13 +113,13 @@ function Hero() {
                 loop 
                 muted 
                 playsInline 
-                className="w-full h-full object-cover object-[70%_25%] md:object-center" 
+                className="w-full h-full object-cover object-[center_70%] md:object-[center_70%]" 
               />
             ) : (
               <img
                 src={mediaSrc}
                 alt={`Astrani Hero ${index + 1}`}
-                className="w-full h-full object-cover object-[70%_25%] md:object-center"
+                className="w-full h-full object-cover object-[center_70%] md:object-[center_70%]"
               />
             )}
 
