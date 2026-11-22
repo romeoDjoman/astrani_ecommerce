@@ -116,13 +116,13 @@ function Hero() {
                 loop 
                 muted 
                 playsInline 
-                className="w-full h-full object-cover object-[center_70%] md:object-[center_70%]" 
+                className="w-full h-full object-cover object-[center_30%] md:object-[center_70%]" 
               />
             ) : (
               <img
                 src={mediaSrc}
                 alt={`Astrani Hero ${index + 1}`}
-                className="w-full h-full object-cover object-[center_70%] md:object-[center_70%]"
+                className="w-full h-full object-cover object-[center_30%] md:object-[center_70%]"
               />
             )}
 
@@ -132,8 +132,8 @@ function Hero() {
         );
       })}
 
-      {/* Mobile-only gradient at the bottom so text remains perfectly legible over the image */}
-      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-background via-background/90 to-transparent md:hidden z-10 pointer-events-none" />
+      {/* Mobile-only protective gradient so text remains perfectly legible over any image */}
+      <div className="absolute inset-0 bg-gradient-to-t from-cream via-cream/95 via-60% to-cream/25 md:hidden z-[5] pointer-events-none" />
       
       {/* Navigation Arrows */}
       <div 
@@ -151,14 +151,14 @@ function Hero() {
         <ChevronRight size={36} strokeWidth={1.5} className="text-espresso/70 hover:text-espresso transition-colors" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 md:px-12 lg:px-16 py-20 md:py-28">
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-12 lg:px-16 py-12 md:py-28">
         <div className="relative grid">
           {slides.map((slide: any, index: number) => (
             <div
               key={`content-${index}`}
               className={`col-start-1 row-start-1 max-w-lg lg:max-w-xl transition-all duration-1000 ease-in-out ${
                 index === currentSlideIndex ? "opacity-100 translate-y-0 z-10 pointer-events-auto" : "opacity-0 translate-y-4 -z-10 pointer-events-none"
-              }`}
+              } bg-cream/92 backdrop-blur-md p-6 sm:p-8 md:p-0 md:bg-transparent md:backdrop-blur-none border border-espresso/10 md:border-none shadow-sm md:shadow-none`}
             >
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-8 h-px bg-accent"></span>

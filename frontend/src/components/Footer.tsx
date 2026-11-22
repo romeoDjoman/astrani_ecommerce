@@ -166,7 +166,7 @@ export function Footer() {
         <div className="grid md:grid-cols-5 gap-16 pb-20 border-b border-cream/10">
           <div className="md:col-span-2">
             <Link to="/" className="inline-block mb-6 hover:opacity-80 transition-opacity">
-              <span className="font-serif text-3xl md:text-4xl tracking-[0.25em] text-cream uppercase block">
+              <span translate="no" className="notranslate font-serif text-3xl md:text-4xl tracking-[0.25em] text-cream uppercase block">
                 ASTRANI
               </span>
               <span className="text-[9px] uppercase tracking-[0.35em] text-[#d4af37] font-medium block mt-1">

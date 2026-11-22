@@ -75,7 +75,7 @@ export function SiteNav() {
               <Menu strokeWidth={1.5} size={24} />
             </button>
             <Link to="/" className="flex flex-col items-start md:items-center group hover:opacity-80 transition-opacity">
-              <span className="font-serif text-2xl md:text-3xl font-medium tracking-[0.2em] text-espresso">
+              <span translate="no" className="notranslate font-serif text-2xl md:text-3xl font-medium tracking-[0.2em] text-espresso">
                 ASTRANI
               </span>
             </Link>
