@@ -299,12 +299,16 @@ function CollectionPage() {
                     <img 
                       src={product.packshot_url} 
                       alt={product.name} 
+                      loading={index < 3 ? "eager" : "lazy"}
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover z-10 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-0"
                     />
                     {product.lifestyle_url && (
                       <img 
                         src={product.lifestyle_url} 
                         alt={`${product.name} porté`} 
+                        loading="lazy"
+                        decoding="async"
                         className="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                     )}

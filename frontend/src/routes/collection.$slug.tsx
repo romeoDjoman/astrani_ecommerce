@@ -124,6 +124,7 @@ function ProductPage() {
         <meta property="og:description" content={description} />
         {product.packshot_url && <meta property="og:image" content={product.packshot_url} />}
         {product.packshot_url && <meta name="twitter:image" content={product.packshot_url} />}
+        {activeImage && <link rel="preload" as="image" href={activeImage} />}
       </Helmet>
       
       <SiteNav />
@@ -147,7 +148,9 @@ function ProductPage() {
                     key={activeImage}
                     src={activeImage}
                     alt={`${product.name}`}
-                    className="w-full h-full object-cover animate-in fade-in duration-700"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full h-full object-cover animate-in fade-in duration-500"
                   />
                   {product.tagline && (
                     <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.3em] bg-cream/95 text-espresso border border-espresso/10 backdrop-blur px-4 py-2 font-medium">
@@ -168,7 +171,13 @@ function ProductPage() {
                         img === activeImage ? "ring-1 ring-cognac" : "opacity-70 hover:opacity-100"
                       }`}
                     >
-                      <img src={img} alt="" className="w-full h-full object-cover" />
+                      <img 
+                        src={img} 
+                        alt={`${product.name} miniature ${idx + 1}`} 
+                        loading="lazy" 
+                        decoding="async" 
+                        className="w-full h-full object-cover" 
+                      />
                     </button>
                   ))}
                 </div>
