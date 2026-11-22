@@ -83,10 +83,12 @@ function ProductPage() {
     }
   };
 
+  const { language } = useConfigStore();
+
   const perks = product.perks_data && product.perks_data.length > 0 ? product.perks_data : [
-    { title: "Livraison offerte", description: "dès €500", icon: "truck" },
-    { title: "Retours étendus", description: "60 jours", icon: "rotate-ccw" },
-    { title: "Ressemelage", description: "à vie", icon: "hammer" }
+    { title: language === 'en' ? "Complimentary Delivery" : "Livraison offerte", description: language === 'en' ? "On all orders" : "Dès 300 000 FCFA", icon: "truck" },
+    { title: language === 'en' ? "Extended Returns" : "Retours étendus", description: language === 'en' ? "14 days" : "14 jours", icon: "rotate-ccw" },
+    { title: language === 'en' ? "Master Craftsmanship" : "Savoir-Faire d'Art", description: language === 'en' ? "Hand-stitched in leather" : "Cousu main en atelier", icon: "hammer" }
   ];
 
   const handleAddToCart = () => {
@@ -108,7 +110,7 @@ function ProductPage() {
 
   // Fetch all products to show "Autres silhouettes"
   const { data: allProducts } = useQuery({
-    queryKey: ["products"],
+    queryKey: ["products", language],
     queryFn: getProducts,
   });
 

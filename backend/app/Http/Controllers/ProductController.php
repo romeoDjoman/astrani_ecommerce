@@ -84,7 +84,7 @@ class ProductController extends Controller
             
             return [
                 'id' => (string) $article->id,
-                'slug' => \Illuminate\Support\Str::slug($article->nom ?: $article->getTranslation('nom', 'fr', false)),
+                'slug' => \Illuminate\Support\Str::slug($article->getTranslation('nom', 'fr', false) ?: $article->nom),
                 'name' => $article->nom ?: $article->getTranslation('nom', 'fr', false),
                 'tagline' => $article->marque,
                 'desc' => $article->description ?: $article->getTranslation('description', 'fr', false),
@@ -117,8 +117,19 @@ class ProductController extends Controller
         }, 'categorie', 'sousCategorie'])->get();
 
         $article = $articles->first(function ($item) use ($slug) {
-            $nom = $item->nom ?: $item->getTranslation('nom', 'fr', false);
-            return \Illuminate\Support\Str::slug($nom) === $slug;
+            if ((string)$item->id === (string)$slug) {
+                return true;
+            }
+            $nomFr = $item->getTranslation('nom', 'fr', false);
+            if ($nomFr && \Illuminate\Support\Str::slug($nomFr) === $slug) {
+                return true;
+            }
+            $nomEn = $item->getTranslation('nom', 'en', false);
+            if ($nomEn && \Illuminate\Support\Str::slug($nomEn) === $slug) {
+                return true;
+            }
+            $nom = $item->nom ?: $nomFr;
+            return $nom && \Illuminate\Support\Str::slug($nom) === $slug;
         });
 
         if (!$article) {
@@ -153,7 +164,7 @@ class ProductController extends Controller
 
         return response()->json([
             'id' => (string) $article->id,
-            'slug' => \Illuminate\Support\Str::slug($article->nom ?: $article->getTranslation('nom', 'fr', false)),
+            'slug' => \Illuminate\Support\Str::slug($article->getTranslation('nom', 'fr', false) ?: $article->nom),
             'name' => $article->nom ?: $article->getTranslation('nom', 'fr', false),
             'tagline' => $article->marque,
             'desc' => $article->description ?: $article->getTranslation('description', 'fr', false),

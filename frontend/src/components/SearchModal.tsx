@@ -1,9 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Search, X, Loader2, SlidersHorizontal } from 'lucide-react';
 import { useNavigate } from '@tanstack/react-router';
-import { API_URL } from '../lib/api';
+import { apiFetch } from '../lib/api';
+import { useTranslation } from 'react-i18next';
+import { useConfigStore } from '@/store/config';
 
 export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
+  const { t } = useTranslation();
+  const { formatPrice, language } = useConfigStore();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -38,11 +42,11 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        let url = `${API_URL}/products`;
+        let url = `/products`;
         if (query.trim().length >= 2) {
           url += `?q=${encodeURIComponent(query)}`;
         }
-        const res = await fetch(url);
+        const res = await apiFetch(url);
         let data = await res.json();
         // Fallback for wrapped data
         if (!Array.isArray(data) && data.data) {
@@ -64,7 +68,7 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [query, showFilters]);
+  }, [query, showFilters, language]);
 
   const filteredResults = useMemo(() => {
     return results.filter((p) => {
@@ -123,7 +127,7 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
           <input
             type="text"
             autoFocus
-            placeholder="Rechercher un produit, une catégorie..."
+            placeholder={t('search_modal.placeholder', 'Rechercher un produit, une catégorie...')}
             className="w-full bg-transparent border-none outline-none text-2xl font-serif text-espresso placeholder:text-espresso/30"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -134,7 +138,7 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
             className={`px-4 py-2 rounded-none transition-colors flex items-center gap-2 text-[10px] uppercase tracking-widest ${showFilters ? 'bg-espresso text-cream' : 'border border-espresso/20 hover:border-cognac text-espresso'}`}
           >
             <SlidersHorizontal className="w-4 h-4" />
-            <span className="hidden md:inline">Filtres</span>
+            <span className="hidden md:inline">{t('search_modal.filters', 'Filtres')}</span>
           </button>
           <button onClick={onClose} className="p-2 hover:bg-espresso/5 rounded-none transition-colors ml-2">
             <X className="w-6 h-6 text-espresso" />
@@ -144,18 +148,18 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
         {showFilters && (
           <div className="max-w-4xl mx-auto w-full grid grid-cols-2 md:grid-cols-5 gap-4 pt-4 border-t border-espresso/10">
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Catégorie</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">{t('search_modal.category', 'Catégorie')}</label>
               <select 
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] uppercase tracking-widest text-espresso focus:border-cognac rounded-none"
               >
-                <option value="">Toutes</option>
+                <option value="">{t('search_modal.all', 'Toutes')}</option>
                 {allCategories.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Prix Min</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">{t('search_modal.min_price', 'Prix Min')}</label>
               <input 
                 type="number" 
                 placeholder="0"
@@ -165,7 +169,7 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Prix Max</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">{t('search_modal.max_price', 'Prix Max')}</label>
               <input 
                 type="number" 
                 placeholder="1000000"
@@ -175,24 +179,24 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Pointure</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">{t('search_modal.size', 'Pointure')}</label>
               <select 
                 value={selectedSize}
                 onChange={(e) => setSelectedSize(e.target.value)}
                 className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] uppercase tracking-widest text-espresso focus:border-cognac rounded-none"
               >
-                <option value="">Toutes</option>
+                <option value="">{t('search_modal.all', 'Toutes')}</option>
                 {allSizes.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">Couleur</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">{t('search_modal.color', 'Couleur')}</label>
               <select 
                 value={selectedColor}
                 onChange={(e) => setSelectedColor(e.target.value)}
                 className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] uppercase tracking-widest text-espresso focus:border-cognac rounded-none"
               >
-                <option value="">Toutes</option>
+                <option value="">{t('search_modal.all', 'Toutes')}</option>
                 {allColors.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
@@ -204,8 +208,8 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
         <div className="max-w-4xl mx-auto">
           {((query.trim().length >= 2) || showFilters) && !loading && filteredResults.length === 0 && (
             <div className="text-center py-20">
-              <p className="font-serif text-2xl text-espresso">Aucun résultat trouvé.</p>
-              <p className="mt-4 text-[10px] uppercase tracking-widest text-espresso/60">Essayez d'autres mots-clés ou modifiez vos filtres.</p>
+              <p className="font-serif text-2xl text-espresso">{t('search_modal.no_results', 'Aucun résultat trouvé.')}</p>
+              <p className="mt-4 text-[10px] uppercase tracking-widest text-espresso/60">{t('search_modal.no_results_sub', "Essayez d'autres mots-clés ou modifiez vos filtres.")}</p>
             </div>
           )}
 
@@ -228,7 +232,7 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
                     />
                   </div>
                   <h3 className="text-sm font-medium uppercase tracking-widest truncate text-espresso">{product.name}</h3>
-                  <p className="text-[10px] tracking-widest text-espresso/70 mt-1">{Number(product.price).toLocaleString('fr-FR')} FCFA</p>
+                  <p className="text-[10px] tracking-widest text-espresso/70 mt-1">{formatPrice(product.price)}</p>
                 </div>
               ))}
             </div>

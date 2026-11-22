@@ -21,7 +21,7 @@ interface Promotion {
 
 import { FlashPromo } from '@/components/FlashPromo';
 import { useConfigStore } from '@/store/config';
-import { API_URL } from '../lib/api';
+import { apiFetch } from '../lib/api';
 
 
 const getLocalizedText = (text: any, lang: string) => {
@@ -33,9 +33,9 @@ const getLocalizedText = (text: any, lang: string) => {
 function PromotionsIndex() {
   const { language } = useConfigStore();
   const { data: promotions, isLoading } = useQuery<Promotion[]>({
-    queryKey: ['promotions'],
+    queryKey: ['promotions', language],
     queryFn: async () => {
-      const res = await fetch(`${API_URL}/promotions`);
+      const res = await apiFetch(`/promotions`);
       if (!res.ok) throw new Error('Failed to fetch promotions');
       return res.json();
     },

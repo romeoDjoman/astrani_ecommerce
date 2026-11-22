@@ -77,24 +77,44 @@ export function Footer() {
     }
   };
 
-  const defaultDescription = "L'incarnation de la Black Excellence. Maison de souliers d'exception alliant cuirs nobles et héritage culturel africain.";
-  const defaultCopyright = `© ${new Date().getFullYear()} ASTRANI SARL. Tous droits réservés.`;
+  const defaultDescription = i18n.language === 'en'
+    ? "The embodiment of Black Excellence. Exceptional footwear house combining noble leathers and African cultural heritage."
+    : "L'incarnation de la Black Excellence. Maison de souliers d'exception alliant cuirs nobles et héritage culturel africain.";
+  const defaultCopyright = i18n.language === 'en'
+    ? `© ${new Date().getFullYear()} ASTRANI LLC. All rights reserved.`
+    : `© ${new Date().getFullYear()} ASTRANI SARL. Tous droits réservés.`;
   
-  const defaultColumns = [
+  const defaultColumns = i18n.language === 'en' ? [
     { title: "Boutique", links: [
-      { label: "Toute la collection", url: "/collection" }, 
-      { label: "Mocassins Homme", url: "/collection?category=homme" }, 
-      { label: "Mocassins Femme", url: "/collection?category=femme" }, 
-      { label: "Mon Panier", action: toggleCart }, 
+      { label: t('footer.all_collection', 'All Collection'), url: "/collection" }, 
+      { label: t('footer.men_loafers', 'Men Loafers'), url: "/collection?category=homme" }, 
+      { label: t('footer.women_loafers', 'Women Loafers'), url: "/collection?category=femme" }, 
+      { label: t('footer.my_cart', 'My Cart'), action: toggleCart }, 
+    ]},
+    { title: "The House", links: [
+      { label: t('footer.our_story', 'Our Story'), url: "/la-marque" }, 
+      { label: t('footer.craftsmanship', 'Craftsmanship'), url: "/la-marque" }, 
+      { label: t('footer.contact_us', 'Contact Us'), url: "/contact" }
+    ]},
+    { title: "Help & Services", links: [
+      { label: t('footer.suivi_commande', 'Order Tracking'), url: "/suivi-commande" },
+      { label: t('footer.shipping_returns', 'Shipping & Returns'), url: "/cgv" },
+    ]},
+  ] : [
+    { title: "Boutique", links: [
+      { label: t('footer.all_collection', 'Toute la collection'), url: "/collection" }, 
+      { label: t('footer.men_loafers', 'Mocassins Homme'), url: "/collection?category=homme" }, 
+      { label: t('footer.women_loafers', 'Mocassins Femme'), url: "/collection?category=femme" }, 
+      { label: t('footer.my_cart', 'Mon Panier'), action: toggleCart }, 
     ]},
     { title: "La Maison", links: [
-      { label: "Notre histoire", url: "/la-marque" }, 
-      { label: "Le Savoir-Faire", url: "/la-marque" }, 
-      { label: "Contact", url: "/contact" }
+      { label: t('footer.our_story', 'Notre histoire'), url: "/la-marque" }, 
+      { label: t('footer.craftsmanship', 'Le Savoir-Faire'), url: "/la-marque" }, 
+      { label: t('footer.contact_us', 'Contact'), url: "/contact" }
     ]},
     { title: "Aide & Service", links: [
-      { label: "Suivi de commande", url: "/suivi-commande" },
-      { label: "Livraison & Retours", url: "/cgv" },
+      { label: t('footer.suivi_commande', 'Suivi de commande'), url: "/suivi-commande" },
+      { label: t('footer.shipping_returns', 'Livraison & Retours'), url: "/cgv" },
     ]},
   ];
 
@@ -104,11 +124,16 @@ export function Footer() {
     { platform: "Linkedin", url: "https://www.linkedin.com/company/astranigroup/" },
   ];
 
-  const defaultBottomLinks = [
-    { label: "Mentions légales", url: "/mentions-legales" },
-    { label: "Politique de confidentialité", url: "/politique-confidentialite" },
-    { label: "Gestion des cookies", url: "/cookies" },
-    { label: "Conditions Générales de Vente", url: "/cgv" },
+  const defaultBottomLinks = i18n.language === 'en' ? [
+    { label: t('footer.legal_notice', 'Legal Notice'), url: "/mentions-legales" },
+    { label: t('footer.privacy_policy', 'Privacy Policy'), url: "/politique-confidentialite" },
+    { label: t('footer.cookie_management', 'Cookie Management'), url: "/cookies" },
+    { label: t('footer.terms', 'Terms & Conditions'), url: "/cgv" },
+  ] : [
+    { label: t('footer.legal_notice', 'Mentions légales'), url: "/mentions-legales" },
+    { label: t('footer.privacy_policy', 'Politique de confidentialité'), url: "/politique-confidentialite" },
+    { label: t('footer.cookie_management', 'Gestion des cookies'), url: "/cookies" },
+    { label: t('footer.terms', 'Conditions Générales de Vente'), url: "/cgv" },
   ];
 
   const description = settings?.brand_description || defaultDescription;
@@ -135,7 +160,7 @@ export function Footer() {
                 ASTRANI
               </span>
               <span className="text-[9px] uppercase tracking-[0.35em] text-[#d4af37] font-medium block mt-1">
-                Maison de Souliers d'Exception
+                {t('footer.subtitle', "Maison de Souliers d'Exception")}
               </span>
             </Link>
             <p className="text-sm text-cream/70 max-w-sm leading-relaxed font-light mb-8">
@@ -143,10 +168,10 @@ export function Footer() {
             </p>
 
             <div className="max-w-md border-t border-cream/15 pt-6">
-              <p className="text-[10px] uppercase tracking-[0.25em] text-[#d4af37] font-medium mb-1">Privilège Client</p>
-              <p className="font-serif text-base text-cream mb-1">Recevez -10 % sur votre première commande</p>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-[#d4af37] font-medium mb-1">{t('footer.privilege', 'Privilège Client')}</p>
+              <p className="font-serif text-base text-cream mb-1">{t('footer.discount_title', 'Recevez -10 % sur votre première commande')}</p>
               <p className="text-xs text-cream/60 font-light mb-4 leading-relaxed">
-                Inscrivez-vous pour découvrir en avant-première nos créations artisanales et éditions limitées.
+                {t('footer.discount_desc', 'Inscrivez-vous pour découvrir en avant-première nos créations artisanales et éditions limitées.')}
               </p>
               <form onSubmit={handleNewsletterSubmit} className="flex border-b border-cream/30 relative transition-colors focus-within:border-cognac">
                 <input 
@@ -166,7 +191,7 @@ export function Footer() {
                 </button>
               </form>
               <p className="text-[10px] text-cream/40 mt-2 font-light leading-normal">
-                En vous abonnant, vous acceptez de recevoir nos communications. Désinscription possible à tout moment.
+                {t('footer.consent', 'En vous abonnant, vous acceptez de recevoir nos communications. Désinscription possible à tout moment.')}
               </p>
               {status && (
                 <p className={`mt-3 text-xs tracking-wide ${status.type === 'success' ? 'text-green-400' : 'text-red-400'}`}>
@@ -208,7 +233,7 @@ export function Footer() {
               </Link>
             ))}
             <a href="https://api.group-astrani.com/admin" target="_blank" rel="noopener noreferrer" className="hover:text-cognac transition-colors">
-              Administration
+              {t('footer.admin', 'Administration')}
             </a>
           </div>
         </div>

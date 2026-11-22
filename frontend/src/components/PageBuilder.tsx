@@ -134,10 +134,10 @@ function FlashPromoBlock({ data }: { data: any }) {
 function ProductGridBlock({ data }: { data: any }) {
   const limit = data.limit || 4;
   const categorySlug = data.category_slug || '';
-  const { formatPrice } = useConfigStore();
+  const { formatPrice, language } = useConfigStore();
 
   const { data: response } = useQuery({
-    queryKey: ["products", categorySlug, limit],
+    queryKey: ["products", categorySlug, limit, language],
     queryFn: async () => {
       const url = categorySlug ? `/products?category=${categorySlug}&limit=${limit}` : `/products?limit=${limit}`;
       const res = await apiFetch(url);

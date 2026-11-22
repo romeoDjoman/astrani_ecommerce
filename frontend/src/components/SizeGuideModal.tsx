@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { useTranslation } from "react-i18next";
+import { useConfigStore } from "@/store/config";
 
 interface SizeGuideData {
   name: string;
@@ -17,6 +19,8 @@ export function SizeGuideModal({
   isOpen: boolean; 
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
+  const { language } = useConfigStore();
   const [data, setData] = useState<SizeGuideData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -43,7 +47,7 @@ export function SizeGuideModal({
     };
 
     fetchGuide();
-  }, [isOpen, categoryId]);
+  }, [isOpen, categoryId, language]);
 
   if (!isOpen) return null;
 
@@ -58,17 +62,17 @@ export function SizeGuideModal({
         </button>
 
         <h2 className="font-serif text-3xl mb-4 text-espresso">
-          {data?.name || "Guide des tailles"}
+          {data?.name || t('size_guide.title', 'Guide des tailles')}
         </h2>
 
         {loading ? (
-          <div className="py-12 text-center text-[10px] uppercase tracking-widest text-espresso/60">Chargement...</div>
+          <div className="py-12 text-center text-[10px] uppercase tracking-widest text-espresso/60">{t('size_guide.loading', 'Chargement...')}</div>
         ) : error ? (
           <div className="py-12 text-center text-red-800 text-xs tracking-widest uppercase">{error}</div>
         ) : data ? (
           <div>
             <p className="text-[10px] uppercase tracking-widest text-espresso/60 mb-8 leading-relaxed">
-              {data.description || "Trouvez la pointure idéale grâce à notre guide des mesures."}
+              {data.description || t('size_guide.default_desc', 'Trouvez la pointure idéale grâce à notre guide des mesures.')}
             </p>
 
             {data.guide_data && data.guide_data.length > 0 ? (
@@ -97,16 +101,29 @@ export function SizeGuideModal({
                 </table>
               </div>
             ) : (
-              <p className="text-espresso/60 text-xs">Aucune donnée disponible.</p>
+              <p className="text-espresso/60 text-xs">{t('size_guide.no_data', 'Aucune donnée disponible.')}</p>
             )}
 
             <div className="mt-8 pt-8 border-t border-espresso/20">
-              <h4 className="font-serif text-xl mb-4 text-espresso">Comment mesurer ?</h4>
+              <h4 className="font-serif text-xl mb-4 text-espresso">
+                {language === 'en' ? "How to measure?" : "Comment mesurer ?"}
+              </h4>
               <ol className="list-decimal list-inside space-y-4 text-[11px] uppercase tracking-widest text-espresso/70 leading-relaxed">
-                <li>Placez votre pied nu sur une feuille de papier vierge.</li>
-                <li>Tracez un trait au niveau de votre talon et un autre au bout de votre orteil le plus long.</li>
-                <li>Mesurez la distance entre les deux traits en centimètres.</li>
-                <li>Référez-vous au tableau ci-dessus pour trouver votre pointure ASTRANI.</li>
+                {language === 'en' ? (
+                  <>
+                    <li>Place your bare foot on a blank sheet of paper.</li>
+                    <li>Draw a mark at your heel and another at the tip of your longest toe.</li>
+                    <li>Measure the exact distance between the two lines in centimeters.</li>
+                    <li>Refer to the chart above to select your perfect ASTRANI size.</li>
+                  </>
+                ) : (
+                  <>
+                    <li>Placez votre pied nu sur une feuille de papier vierge.</li>
+                    <li>Tracez un trait au niveau de votre talon et un autre au bout de votre orteil le plus long.</li>
+                    <li>Mesurez la distance entre les deux traits en centimètres.</li>
+                    <li>Référez-vous au tableau ci-dessus pour trouver votre pointure ASTRANI.</li>
+                  </>
+                )}
               </ol>
             </div>
           </div>

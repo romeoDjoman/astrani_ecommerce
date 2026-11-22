@@ -2,6 +2,8 @@ import { useEffect, useState, useRef } from 'react';
 import { Link } from '@tanstack/react-router';
 import { apiFetch } from '@/lib/api';
 import { sanitizeHtml } from '@/lib/sanitize';
+import { useTranslation } from 'react-i18next';
+import { useConfigStore } from '@/store/config';
 
 interface PageData {
   title: string;
@@ -37,6 +39,8 @@ function addIdsToHeadings(html: string): string {
 }
 
 export function LegalPage({ slug }: { slug: string }) {
+  const { t } = useTranslation();
+  const { language } = useConfigStore();
   const [page, setPage] = useState<PageData | null>(null);
   const [loading, setLoading] = useState(true);
   const [toc, setToc] = useState<TocItem[]>([]);
@@ -69,7 +73,7 @@ export function LegalPage({ slug }: { slug: string }) {
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [slug]);
+  }, [slug, language]);
 
   // Intersection observer for active TOC highlight
   useEffect(() => {
@@ -105,9 +109,9 @@ export function LegalPage({ slug }: { slug: string }) {
   if (!page) {
     return (
       <div className="legal-not-found">
-        <h1>Page introuvable</h1>
-        <p>La page « {slug} » n'existe pas ou a été supprimée.</p>
-        <button onClick={() => window.history.back()}>← Retour</button>
+        <h1>{t('legal.not_found_title', 'Page introuvable')}</h1>
+        <p>{t('legal.not_found_desc', "La page « {{slug}} » n'existe pas ou a été supprimée.", { slug })}</p>
+        <button onClick={() => window.history.back()}>{t('legal.back', '← Retour')}</button>
       </div>
     );
   }
@@ -129,7 +133,7 @@ export function LegalPage({ slug }: { slug: string }) {
       {/* Refined Luxury Header with proper top spacing */}
       <header className="pt-14 pb-12 px-6 md:px-12 text-center border-b border-espresso/10 bg-bone/40">
         <div className="mx-auto max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-cognac mb-3 font-medium">Maison Astrani • Information légale</p>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-cognac mb-3 font-medium">{t('legal.badge', 'Maison Astrani • Information légale')}</p>
           <h1 className="font-serif text-3xl md:text-5xl text-espresso tracking-tight">{page.title}</h1>
           <div className="w-12 h-px bg-cognac mx-auto mt-6" />
         </div>
@@ -141,7 +145,7 @@ export function LegalPage({ slug }: { slug: string }) {
         {toc.length > 0 && (
           <aside className="md:w-72 shrink-0 md:sticky md:top-28 hidden md:block border-l border-espresso/15 pl-6">
             <nav aria-label="Sommaire du document">
-              <p className="text-[11px] uppercase tracking-[0.25em] font-medium text-cognac mb-5">Sommaire</p>
+              <p className="text-[11px] uppercase tracking-[0.25em] font-medium text-cognac mb-5">{t('legal.toc', 'Sommaire')}</p>
               <ul className="space-y-3">
                 {toc.map((item) => (
                   <li key={item.id} className={item.level === 3 ? 'ml-3' : ''}>
@@ -174,20 +178,20 @@ export function LegalPage({ slug }: { slug: string }) {
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(processedHtml) }}
             />
           ) : (
-            <p className="text-sm text-espresso/60 tracking-wide">Ce document est en cours de mise à jour.</p>
+            <p className="text-sm text-espresso/60 tracking-wide">{t('legal.updating', 'Ce document est en cours de mise à jour.')}</p>
           )}
           <div className="mt-16 pt-8 border-t border-espresso/10 flex items-center justify-between">
             <Link 
               to="/" 
               className="text-[11px] uppercase tracking-[0.2em] text-espresso hover:text-cognac transition-colors inline-flex items-center gap-2 font-medium"
             >
-              ← Retour à l'accueil
+              {t('legal.back_home', "← Retour à l'accueil")}
             </Link>
             <Link 
               to="/collection" 
               className="text-[11px] uppercase tracking-[0.2em] text-cognac hover:text-espresso transition-colors inline-flex items-center gap-2 font-medium"
             >
-              Découvrir nos souliers →
+              {t('legal.discover_shoes', 'Découvrir nos souliers →')}
             </Link>
           </div>
         </main>

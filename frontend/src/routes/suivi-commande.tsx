@@ -2,17 +2,21 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { SiteNav } from "@/components/site-nav";
 import { Package, Clock, CheckCircle } from "lucide-react";
-import { API_URL } from '../lib/api';
-
+import { apiFetch } from '../lib/api';
+import { useTranslation } from "react-i18next";
+import { useConfigStore } from "@/store/config";
 
 export const Route = createFileRoute("/suivi-commande")({
   component: SuiviCommande,
 });
 
 function SuiviCommande() {
+  const { t } = useTranslation();
+  const { language } = useConfigStore();
+
   useEffect(() => {
-    document.title = "Astrani | Suivre ma commande";
-  }, []);
+    document.title = language === 'en' ? "Astrani | Track My Order" : "Astrani | Suivre ma commande";
+  }, [language]);
 
   const [orderId, setOrderId] = useState("");
   const [email, setEmail] = useState("");
@@ -27,15 +31,14 @@ function SuiviCommande() {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_URL}/track-order`, {
+      const res = await apiFetch(`/track-order`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ order_id: orderId, email }),
       });
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || data.error || "Erreur lors de la recherche de la commande.");
+        throw new Error(data.message || data.error || (language === 'en' ? "Error while searching for order." : "Erreur lors de la recherche de la commande."));
       }
 
       setOrderData(data.order);
@@ -56,11 +59,12 @@ function SuiviCommande() {
 
   const getStatusText = (status: string) => {
     switch (status) {
-      case 'pending': return "En attente";
-      case 'processing': return "En préparation";
-      case 'shipped': return "Expédiée";
-      case 'completed': return "Livrée";
-      case 'cancelled': return "Annulée";
+      case 'pending': return t('tracking.status_pending', "En attente de paiement");
+      case 'processing': return t('tracking.status_preparing', "En cours de confection");
+      case 'shipped': return t('tracking.status_shipped', "Expédiée");
+      case 'completed': return t('tracking.status_delivered', "Livrée");
+      case 'cancelled': return t('tracking.status_cancelled', "Annulée");
+      case 'refunded': return t('tracking.status_refunded', "Remboursée");
       default: return status;
     }
   };
@@ -70,7 +74,7 @@ function SuiviCommande() {
   const handleDownloadInvoice = async () => {
     try {
       const params = new URLSearchParams({ order_id: orderId, email });
-      const res = await fetch(`${API_URL}/track-order/invoice?${params}`);
+      const res = await apiFetch(`/track-order/invoice?${params}`);
       
       if (!res.ok) throw new Error("Erreur lors du téléchargement");
       
@@ -84,24 +88,23 @@ function SuiviCommande() {
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
     } catch (err) {
-      alert("Impossible de télécharger la facture.");
+      alert(language === 'en' ? "Unable to download invoice." : "Impossible de télécharger la facture.");
     }
   };
 
   const handleEmailInvoice = async () => {
     try {
       setSendingEmail(true);
-      const res = await fetch(`${API_URL}/track-order/email-invoice`, {
+      const res = await apiFetch(`/track-order/email-invoice`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ order_id: orderId, email }),
       });
       const data = await res.json();
       
       if (!res.ok) throw new Error(data.message || "Erreur d'envoi");
-      alert("La facture a bien été envoyée à votre adresse email.");
+      alert(t('tracking.invoice_sent', "La facture a bien été envoyée à votre adresse email."));
     } catch (err: any) {
-      alert(err.message || "Impossible d'envoyer la facture.");
+      alert(err.message || t('tracking.invoice_error', "Impossible d'envoyer la facture."));
     } finally {
       setSendingEmail(false);
     }
@@ -110,28 +113,28 @@ function SuiviCommande() {
   return (
     <div className="min-h-[calc(100vh-80px)] bg-cream flex items-center justify-center py-16 px-6 md:px-10">
       <div className="w-full max-w-lg bg-bone p-10 md:p-14 border border-espresso/10">
-          <h1 className="text-3xl md:text-4xl font-serif text-center mb-10 text-espresso">Suivre ma commande</h1>
+          <h1 className="text-3xl md:text-4xl font-serif text-center mb-10 text-espresso">{t('tracking.title', 'Suivre ma commande')}</h1>
           
           {!orderData ? (
             <form onSubmit={handleSubmit} className="flex flex-col gap-8">
               {error && <div className="bg-red-50/50 text-red-500 border border-red-200 p-4 mb-2 text-sm text-center">{error}</div>}
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Numéro de suivi</label>
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">{t('tracking.order_number', 'Numéro de suivi')}</label>
                 <input
                   type="text"
                   required
-                  placeholder="Ex: ASTR-1A2B3C4D"
+                  placeholder={t('tracking.order_placeholder', 'Ex: ASTR-1A2B3C4D')}
                   className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso placeholder:text-espresso/30 rounded-none"
                   value={orderId}
                   onChange={(e) => setOrderId(e.target.value)}
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">Adresse e-mail</label>
+                <label className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">{t('checkout.email', 'Adresse e-mail')}</label>
                 <input
                   type="email"
                   required
-                  placeholder="L'e-mail utilisé lors de l'achat"
+                  placeholder={language === 'en' ? "The email used during purchase" : "L'e-mail utilisé lors de l'achat"}
                   className="border-b border-espresso/20 bg-transparent py-2 focus:outline-none focus:border-espresso transition-colors w-full text-espresso placeholder:text-espresso/30 rounded-none"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -142,13 +145,13 @@ function SuiviCommande() {
                 disabled={loading}
                 className="mt-4 bg-espresso text-cream py-4 text-xs font-medium uppercase tracking-[0.3em] hover:bg-cognac transition-colors disabled:opacity-50 w-full rounded-none"
               >
-                {loading ? "Recherche en cours..." : "Suivre la livraison"}
+                {loading ? t('tracking.loading', "Recherche en cours...") : t('tracking.search', "Suivre la livraison")}
               </button>
             </form>
           ) : (
             <div className="space-y-12">
               <div className="text-center">
-                <p className="text-[10px] text-espresso/60 uppercase tracking-[0.2em] mb-4">Statut actuel</p>
+                <p className="text-[10px] text-espresso/60 uppercase tracking-[0.2em] mb-4">{t('tracking.status', 'Statut actuel')}</p>
                 <div className="flex flex-col items-center justify-center gap-4 text-espresso">
                   {getStatusIcon(orderData.order_status)}
                   <h2 className="text-2xl font-serif">{getStatusText(orderData.order_status)}</h2>
@@ -156,7 +159,7 @@ function SuiviCommande() {
               </div>
 
               <div className="border-t border-espresso/10 pt-8">
-                <h3 className="text-[10px] uppercase tracking-[0.2em] text-espresso/60 mb-6 text-center">Historique de livraison</h3>
+                <h3 className="text-[10px] uppercase tracking-[0.2em] text-espresso/60 mb-6 text-center">{t('tracking.timeline', 'Historique de livraison')}</h3>
                 <div className="space-y-6">
                   {orderData.status_histories && orderData.status_histories.length > 0 ? (
                     orderData.status_histories.map((history: any) => (
@@ -165,13 +168,13 @@ function SuiviCommande() {
                         <div>
                           <p className="text-sm font-medium uppercase tracking-widest">{getStatusText(history.status)}</p>
                           <p className="text-xs text-espresso/60 tracking-widest mt-1">
-                            {new Date(history.created_at).toLocaleString('fr-FR')}
+                            {new Date(history.created_at).toLocaleString(language === 'en' ? 'en-US' : 'fr-FR')}
                           </p>
                         </div>
                       </div>
                     ))
                   ) : (
-                    <p className="text-sm text-center text-espresso/60 tracking-widest">Aucun historique disponible pour le moment.</p>
+                    <p className="text-sm text-center text-espresso/60 tracking-widest">{language === 'en' ? "No tracking history yet." : "Aucun historique disponible pour le moment."}</p>
                   )}
                 </div>
               </div>
@@ -181,14 +184,14 @@ function SuiviCommande() {
                   onClick={handleDownloadInvoice}
                   className="w-full bg-espresso text-cream py-4 text-xs font-medium uppercase tracking-[0.2em] hover:bg-cognac transition-colors rounded-none"
                 >
-                  Télécharger la facture PDF
+                  {t('tracking.download_invoice', 'Télécharger la facture')}
                 </button>
                 <button
                   onClick={handleEmailInvoice}
                   disabled={sendingEmail}
                   className="w-full bg-transparent border border-espresso/20 text-espresso py-4 text-xs font-medium uppercase tracking-[0.2em] hover:border-espresso hover:bg-espresso/5 transition-colors disabled:opacity-50 rounded-none"
                 >
-                  {sendingEmail ? "Envoi en cours..." : "Recevoir la facture par e-mail"}
+                  {sendingEmail ? t('contact.sending', "Envoi en cours...") : t('tracking.email_invoice', "Envoyer la facture par email")}
                 </button>
               </div>
 
@@ -196,7 +199,7 @@ function SuiviCommande() {
                 onClick={() => setOrderData(null)}
                 className="w-full bg-transparent text-espresso/60 py-4 text-xs font-medium uppercase tracking-[0.2em] hover:text-espresso transition-colors rounded-none"
               >
-                Chercher une autre commande
+                {language === 'en' ? "Track another order" : "Chercher une autre commande"}
               </button>
             </div>
           )}

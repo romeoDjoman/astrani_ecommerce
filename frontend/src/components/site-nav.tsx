@@ -202,17 +202,17 @@ export function SiteNav() {
             <button 
               onClick={() => setSearchOpen(true)} 
               className="text-espresso hover:text-cognac transition-colors flex items-center gap-1.5 p-1" 
-              aria-label="Recherche"
+              aria-label={t('nav.search', 'Recherche')}
             >
               <Search strokeWidth={1.5} size={20} />
-              <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">Recherche</span>
+              <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">{t('nav.search', 'Recherche')}</span>
             </button>
 
             {user ? (
               <div className="relative group cursor-pointer hidden sm:block">
                 <div className="flex items-center gap-1.5 p-1">
                   <User strokeWidth={1.5} size={20} className="text-espresso group-hover:text-cognac transition-colors" />
-                  <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">Compte</span>
+                  <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">{t('nav.account', 'Compte')}</span>
                 </div>
                 <div className="absolute top-full right-0 mt-2 w-48 bg-cream shadow-2xl border border-espresso/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col py-4 z-50">
                   <span className="text-xs text-center text-espresso font-medium tracking-wide mb-3 truncate px-4">{user.firstname}</span>
@@ -240,20 +240,20 @@ export function SiteNav() {
               <Link 
                 to="/login" 
                 className="text-espresso hover:text-cognac transition-colors hidden sm:flex items-center gap-1.5 p-1" 
-                aria-label="Connexion"
+                aria-label={t('common.login', 'Connexion')}
               >
                 <User strokeWidth={1.5} size={20} />
-                <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">Compte</span>
+                <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">{t('nav.account', 'Compte')}</span>
               </Link>
             )}
 
             <button 
               onClick={toggleCart} 
               className="text-espresso hover:text-cognac transition-colors flex items-center gap-1.5 p-1 group" 
-              aria-label="Panier"
+              aria-label={t('nav.cart', 'Panier')}
             >
               <ShoppingBag strokeWidth={1.5} size={20} className="group-hover:text-cognac transition-colors" />
-              <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">Panier</span>
+              <span className="hidden xl:inline text-[11px] font-medium tracking-[0.1em] uppercase">{t('nav.cart', 'Panier')}</span>
               <span className="text-[11px] tracking-wider font-semibold">({totalItems()})</span>
             </button>
           </div>

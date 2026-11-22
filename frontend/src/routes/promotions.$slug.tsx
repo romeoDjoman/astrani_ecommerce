@@ -21,7 +21,7 @@ interface Promotion {
 }
 
 import { useConfigStore } from '@/store/config';
-import { API_URL } from '../lib/api';
+import { apiFetch } from '../lib/api';
 
 
 const getLocalizedText = (text: any, lang: string) => {
@@ -35,9 +35,9 @@ function PromotionDetail() {
   const { slug } = Route.useParams();
 
   const { data: promo, isLoading, error } = useQuery<Promotion>({
-    queryKey: ['promotion', slug],
+    queryKey: ['promotion', slug, language],
     queryFn: async () => {
-      const res = await fetch(`${API_URL}/promotions/${slug}`);
+      const res = await apiFetch(`/promotions/${slug}`);
       if (!res.ok) throw new Error('Promotion non trouvée');
       return res.json();
     },

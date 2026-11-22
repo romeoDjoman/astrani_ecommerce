@@ -5,26 +5,27 @@ import { FadeIn } from '@/components/FadeIn';
 import heroImgDefault from '@/assets/craft.jpg';
 import { ArrowDown } from 'lucide-react';
 import { sanitizeHtml } from '@/lib/sanitize';
-import { API_URL } from '../lib/api';
+import { apiFetch } from '@/lib/api';
 import { useConfigStore } from '@/store/config';
-
+import { useTranslation } from 'react-i18next';
 
 export const Route = createFileRoute('/la-marque')({
   component: LaMarque,
 });
 
 const fetchBrandSettings = async () => {
-  const res = await fetch(`${API_URL}/settings/brand`);
+  const res = await apiFetch(`/settings/brand`);
   if (!res.ok) throw new Error('Failed to fetch brand settings');
   return res.json();
 };
 
 function LaMarque() {
-  useEffect(() => {
-    document.title = "Astrani | La Marque";
-  }, []);
-
+  const { t } = useTranslation();
   const language = useConfigStore((state) => state.language);
+
+  useEffect(() => {
+    document.title = language === 'en' ? "Astrani | The House" : "Astrani | La Marque";
+  }, [language]);
 
   const { data: settings, isLoading } = useQuery({
     queryKey: ['brandSettings', language],
@@ -86,7 +87,7 @@ function LaMarque() {
             onClick={() => window.scrollTo({ top: window.innerHeight * 0.9, behavior: 'smooth' })}
             className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-espresso/80 hover:bg-espresso text-cream px-6 py-3 border border-cream/20 backdrop-blur-md transition-all duration-300 group shadow-lg cursor-pointer"
           >
-            <span className="text-[11px] uppercase tracking-[0.25em] font-medium">Découvrir la Maison</span>
+            <span className="text-[11px] uppercase tracking-[0.25em] font-medium">{t('brand.discover', 'Découvrir la Maison')}</span>
             <ArrowDown className="w-3.5 h-3.5 text-accent transition-transform group-hover:translate-y-0.5" />
           </button>
         </section>
@@ -176,7 +177,7 @@ function LaMarque() {
                   <FadeIn direction="up">
                     <div className="flex items-center gap-4 mb-16 justify-center">
                       <span className="w-12 h-px bg-cognac/50"></span>
-                      <p className="text-[10px] uppercase tracking-[0.3em] text-cognac font-medium">Nos Valeurs</p>
+                      <p className="text-[10px] uppercase tracking-[0.3em] text-cognac font-medium">{t('brand.values', 'Nos Valeurs')}</p>
                       <span className="w-12 h-px bg-cognac/50"></span>
                     </div>
                   </FadeIn>

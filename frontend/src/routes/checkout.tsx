@@ -62,8 +62,8 @@ function Checkout() {
     if (items.length === 0) {
       navigate({ to: "/cart" });
     }
-    document.title = "Astrani | Finaliser la commande";
-  }, [user, token, items, navigate]);
+    document.title = language === 'en' ? "Astrani | Checkout" : "Astrani | Finaliser la commande";
+  }, [user, token, items, navigate, language]);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -198,7 +198,7 @@ function Checkout() {
               Étape finale
             </p>
             <h1 className="font-serif text-3xl md:text-5xl tracking-wide">
-              Finaliser la commande
+              {t("checkout.title", "Finaliser la commande")}
             </h1>
           </div>
 
@@ -221,11 +221,11 @@ function Checkout() {
                 <section>
                   <div className="checkout-section-header">
                     <span className="checkout-section-number">01</span>
-                    <h2 className="checkout-section-title">Adresse de facturation</h2>
+                    <h2 className="checkout-section-title">{language === 'en' ? 'Billing Address' : 'Adresse de facturation'}</h2>
                   </div>
 
                   <div className="checkout-fields">
-                    <Field label="Prénom et Nom">
+                    <Field label={language === 'en' ? 'Full Name' : 'Prénom et Nom'}>
                       <CheckoutInput
                         type="text"
                         defaultValue={`${user.firstname ?? ""} ${user.lastname ?? ""}`.trim()}
@@ -234,18 +234,18 @@ function Checkout() {
                       />
                     </Field>
 
-                    <Field label="Adresse postale">
+                    <Field label={t("checkout.address", "Adresse postale")}>
                       <CheckoutInput
                         type="text"
                         required
-                        placeholder="13 Avenue des Champs-Élysées"
+                        placeholder={language === 'en' ? "123 Fifth Avenue" : "13 Avenue des Champs-Élysées"}
                         value={billingAddress}
                         onChange={(e) => setBillingAddress(e.target.value)}
                       />
                     </Field>
 
                     <div className="checkout-row">
-                      <Field label="Code postal">
+                      <Field label={t("checkout.postal_code", "Code postal")}>
                         <CheckoutInput
                           type="text"
                           required
@@ -254,11 +254,11 @@ function Checkout() {
                           onChange={(e) => setBillingPostalCode(e.target.value)}
                         />
                       </Field>
-                      <Field label="Ville">
+                      <Field label={t("checkout.city", "Ville")}>
                         <CheckoutInput
                           type="text"
                           required
-                          placeholder="Paris"
+                          placeholder={language === 'en' ? "New York" : "Paris"}
                           value={billingCity}
                           onChange={(e) => setBillingCity(e.target.value)}
                         />
@@ -266,7 +266,7 @@ function Checkout() {
                     </div>
 
                     <div className="checkout-row">
-                      <Field label="Pays">
+                      <Field label={t("checkout.country", "Pays")}>
                         <CheckoutSelect
                           value={billingCountry}
                           onChange={(e) => setBillingCountry(e.target.value)}
@@ -277,7 +277,7 @@ function Checkout() {
                           ))}
                         </CheckoutSelect>
                       </Field>
-                      <Field label="Téléphone">
+                      <Field label={t("checkout.phone", "Téléphone")}>
                         <CheckoutInput
                           type="tel"
                           required
@@ -294,7 +294,7 @@ function Checkout() {
                 <section>
                   <div className="checkout-section-header">
                     <span className="checkout-section-number">02</span>
-                    <h2 className="checkout-section-title">Adresse de livraison</h2>
+                    <h2 className="checkout-section-title">{language === 'en' ? 'Shipping Address' : 'Adresse de livraison'}</h2>
                     <label className="checkout-same-toggle">
                       <span
                         className={`checkout-toggle-track ${sameAsBilling ? "checkout-toggle-active" : ""}`}
@@ -303,7 +303,7 @@ function Checkout() {
                         <span className="checkout-toggle-thumb" />
                       </span>
                       <span className="checkout-same-label">
-                        Identique à la facturation
+                        {language === 'en' ? 'Same as billing' : 'Identique à la facturation'}
                       </span>
                     </label>
                   </div>
@@ -311,17 +311,17 @@ function Checkout() {
                   {!sameAsBilling && (
                     <FadeIn>
                       <div className="checkout-fields">
-                        <Field label="Adresse postale">
+                        <Field label={t("checkout.address", "Adresse postale")}>
                           <CheckoutInput
                             type="text"
                             required
-                            placeholder="Adresse de livraison"
+                            placeholder={language === 'en' ? "Shipping address" : "Adresse de livraison"}
                             value={shippingAddress}
                             onChange={(e) => setShippingAddress(e.target.value)}
                           />
                         </Field>
                         <div className="checkout-row">
-                          <Field label="Code postal">
+                          <Field label={t("checkout.postal_code", "Code postal")}>
                             <CheckoutInput
                               type="text"
                               required
@@ -329,7 +329,7 @@ function Checkout() {
                               onChange={(e) => setShippingPostalCode(e.target.value)}
                             />
                           </Field>
-                          <Field label="Ville">
+                          <Field label={t("checkout.city", "Ville")}>
                             <CheckoutInput
                               type="text"
                               required
@@ -338,7 +338,7 @@ function Checkout() {
                             />
                           </Field>
                         </div>
-                        <Field label="Pays">
+                        <Field label={t("checkout.country", "Pays")}>
                           <CheckoutSelect
                             value={shippingCountry}
                             onChange={(e) => setShippingCountry(e.target.value)}
@@ -358,15 +358,15 @@ function Checkout() {
                 <div className="checkout-reassurance">
                   <div className="checkout-reassurance-item">
                     <svg className="w-4 h-4 text-cognac" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
-                    <span>Livraison offerte dès 150 €</span>
+                    <span>{language === 'en' ? 'Complimentary delivery from €150' : 'Livraison offerte dès 150 €'}</span>
                   </div>
                   <div className="checkout-reassurance-item">
                     <svg className="w-4 h-4 text-cognac" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
-                    <span>Retours sous 30 jours</span>
+                    <span>{language === 'en' ? '30-day returns' : 'Retours sous 30 jours'}</span>
                   </div>
                   <div className="checkout-reassurance-item">
                     <svg className="w-4 h-4 text-cognac" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
-                    <span>Paiement 100% sécurisé</span>
+                    <span>{language === 'en' ? '100% secure payment' : 'Paiement 100% sécurisé'}</span>
                   </div>
                 </div>
 
@@ -416,7 +416,7 @@ function Checkout() {
                 {/* Promo code */}
                 <div className="border-t border-cream/10 pt-6 mb-6">
                   <label className="text-[9px] uppercase tracking-[0.3em] opacity-50 mb-3 block">
-                    Code promotionnel
+                    {language === 'en' ? 'Promo code' : 'Code promotionnel'}
                   </label>
                   <div className="flex gap-0">
                     <input
@@ -433,7 +433,7 @@ function Checkout() {
                       disabled={isApplyingPromo || !promoCode}
                       className="bg-cream/10 hover:bg-cream/20 border border-cream/15 px-6 text-[9px] uppercase tracking-[0.2em] font-medium transition-colors disabled:opacity-30 hover:border-cognac rounded-none"
                     >
-                      {isApplyingPromo ? "…" : "Appliquer"}
+                      {isApplyingPromo ? "…" : t('checkout.promo_apply', 'Appliquer')}
                     </button>
                   </div>
                   {promoError && <p className="text-red-400 text-[10px] mt-2">{promoError}</p>}
@@ -443,19 +443,19 @@ function Checkout() {
                 {/* Totals */}
                 <div className="space-y-4 border-t border-cream/10 pt-6">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] uppercase tracking-[0.2em] opacity-50">Sous-total</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] opacity-50">{t('checkout.subtotal', 'Sous-total')}</span>
                     <span className="text-sm tracking-wide">{formatPrice(totalPrice())}</span>
                   </div>
                   {discountAmount > 0 && (
                     <div className="flex justify-between items-center text-cognac">
                       <span className="text-[10px] uppercase tracking-[0.2em]">
-                        Réduction ({validPromoCode})
+                        {t('checkout.discount', 'Réduction')} ({validPromoCode})
                       </span>
                       <span className="text-sm tracking-wide">− {formatPrice(discountAmount)}</span>
                     </div>
                   )}
                   <div className="flex justify-between items-end pt-4 border-t border-cream/10 mt-4">
-                    <span className="text-[10px] uppercase tracking-[0.2em] font-medium">Total à payer</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-medium">{t('checkout.total', 'Total à payer')}</span>
                     <span className="font-serif text-3xl tracking-wide">{formatPrice(finalTotal)}</span>
                   </div>
                 </div>
@@ -474,10 +474,10 @@ function Checkout() {
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
                         </svg>
-                        Redirection en cours…
+                        {language === 'en' ? 'Redirecting…' : 'Redirection en cours…'}
                       </span>
                     ) : (
-                      "Continuer vers le paiement →"
+                      language === 'en' ? "Proceed to payment →" : "Continuer vers le paiement →"
                     )}
                   </span>
                 </button>
@@ -487,7 +487,7 @@ function Checkout() {
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
-                  <p className="text-[9px] uppercase tracking-[0.2em]">Paiement sécurisé via Stripe</p>
+                  <p className="text-[9px] uppercase tracking-[0.2em]">{language === 'en' ? 'Secure payment via Stripe' : 'Paiement sécurisé via Stripe'}</p>
                 </div>
 
               </div>

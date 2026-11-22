@@ -57,11 +57,11 @@ interface ContactSettings {
 }
 
 function ContactPage() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
-    document.title = "Astrani | Contact";
-  }, []);
+    document.title = i18n.language === 'en' ? "Astrani | Contact Us" : "Astrani | Contact";
+  }, [i18n.language]);
 
   const { data: settings } = useQuery<ContactSettings>({
     queryKey: ['contact-settings', i18n.language],
@@ -88,25 +88,21 @@ function ContactPage() {
     setStatus(null);
 
     try {
-      const response = await fetch(`${API_URL}/contact`, {
+      const response = await apiFetch(`/contact`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
         body: JSON.stringify(formData)
       });
 
       const data = await response.json();
 
       if (response.ok) {
-        setStatus({ type: 'success', message: data.message || "Votre message a bien été envoyé." });
+        setStatus({ type: 'success', message: data.message || t('contact.success', "Votre message a bien été envoyé.") });
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
-        setStatus({ type: 'error', message: data.message || "Une erreur est survenue." });
+        setStatus({ type: 'error', message: data.message || t('contact.error', "Une erreur est survenue.") });
       }
     } catch (error) {
-      setStatus({ type: 'error', message: "Erreur réseau. Veuillez vérifier votre connexion." });
+      setStatus({ type: 'error', message: t('footer.network_error', "Erreur réseau. Veuillez vérifier votre connexion.") });
     } finally {
       setIsSubmitting(false);
     }

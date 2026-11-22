@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { apiFetch } from "@/lib/api";
 import { PageBuilder } from "@/components/PageBuilder";
 import { SiteNav } from "@/components/site-nav";
+import { useConfigStore } from "@/store/config";
 
 export const Route = createFileRoute("/partenaires")({
   component: Partenaires,
@@ -18,8 +19,10 @@ const fetchPartenairesPage = async () => {
 };
 
 function Partenaires() {
+  const { language } = useConfigStore();
+
   const { data: page, isLoading, error } = useQuery({
-    queryKey: ["page", "partenaires"],
+    queryKey: ["page", "partenaires", language],
     queryFn: fetchPartenairesPage,
   });
 
