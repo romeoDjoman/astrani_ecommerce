@@ -94,7 +94,7 @@ function Hero() {
   const prevSlide = () => setCurrentSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
-    <section className="relative min-h-[90vh] md:min-h-screen w-full overflow-hidden bg-background flex items-center">
+    <section className="relative min-h-[92vh] md:min-h-screen w-full overflow-hidden bg-background flex flex-col justify-end md:justify-center">
       {slides.map((slide: any, index: number) => {
         const isActive = index === currentSlideIndex;
         const mediaSrc = slide.media_url 
@@ -104,7 +104,7 @@ function Hero() {
         return (
           <div 
             key={`media-${index}`} 
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${isActive ? "opacity-100 z-0" : "opacity-0 -z-10"}`}
+            className={`absolute inset-0 md:left-auto md:right-0 md:w-[62%] lg:w-[60%] xl:w-[58%] h-full transition-opacity duration-1000 ease-in-out ${isActive ? "opacity-100 z-0" : "opacity-0 -z-10"}`}
           >
             {slide.type === 'video' ? (
               <video 
@@ -113,22 +113,24 @@ function Hero() {
                 loop 
                 muted 
                 playsInline 
-                className="w-full h-full object-cover object-right md:object-center" 
+                className="w-full h-full object-cover object-[70%_25%] md:object-center" 
               />
             ) : (
               <img
                 src={mediaSrc}
                 alt={`Astrani Hero ${index + 1}`}
-                className="w-full h-full object-cover object-right md:object-center"
+                className="w-full h-full object-cover object-[70%_25%] md:object-center"
               />
             )}
+
+            {/* Elegant feather blend on the left edge of the image on desktop */}
+            <div className="hidden md:block absolute inset-y-0 left-0 w-24 lg:w-40 bg-gradient-to-r from-background via-background/60 to-transparent pointer-events-none" />
           </div>
         );
       })}
 
-      {/* Subtle localized vignette: keeps the shoe on the right vibrant and sharp */}
-      <div className="absolute inset-y-0 left-0 w-full md:w-3/5 bg-gradient-to-r from-background via-background/85 to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent md:hidden z-10 pointer-events-none" />
+      {/* Mobile-only gradient at the bottom so text remains perfectly legible over the image */}
+      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-background via-background/90 to-transparent md:hidden z-10 pointer-events-none" />
       
       {/* Navigation Arrows */}
       <div 
@@ -146,12 +148,12 @@ function Hero() {
         <ChevronRight size={36} strokeWidth={1.5} className="text-espresso/70 hover:text-espresso transition-colors" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 md:px-16 lg:px-20 py-24 md:py-32">
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 md:px-12 lg:px-16 py-20 md:py-28">
         <div className="relative grid">
           {slides.map((slide: any, index: number) => (
             <div
               key={`content-${index}`}
-              className={`col-start-1 row-start-1 max-w-xl lg:max-w-2xl transition-all duration-1000 ease-in-out ${
+              className={`col-start-1 row-start-1 max-w-lg lg:max-w-xl transition-all duration-1000 ease-in-out ${
                 index === currentSlideIndex ? "opacity-100 translate-y-0 z-10 pointer-events-auto" : "opacity-0 translate-y-4 -z-10 pointer-events-none"
               }`}
             >
@@ -163,11 +165,11 @@ function Hero() {
               </div>
 
               <h1 
-                className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-espresso [&>em]:text-accent drop-shadow-sm"
+                className="font-serif text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-[4.25rem] leading-[1.08] text-espresso [&>em]:text-accent drop-shadow-sm"
                 dangerouslySetInnerHTML={{ __html: slide.title || '' }}
               />
 
-              <p className="mt-6 text-sm md:text-base text-espresso/85 leading-relaxed max-w-lg font-light">
+              <p className="mt-5 text-sm md:text-base text-espresso/85 leading-relaxed max-w-md font-light">
                 {slide.description}
               </p>
 
