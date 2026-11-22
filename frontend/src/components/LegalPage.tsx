@@ -72,7 +72,21 @@ export function LegalPage({ slug }: { slug: string }) {
         }
         setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => {
+        if (slug === 'guide-des-tailles') {
+          const isEn = language === 'en';
+          const defaultData: PageData = {
+            title: isEn ? 'Size & Fit Guide' : 'Guide des Tailles',
+            content: isEn 
+              ? "<h1>Size &amp; Fit Guide</h1><p><em>Maison ASTRANI • Master Craftsmanship</em></p><div style=\"background: rgba(228, 222, 213, 0.45); padding: 1.5rem; border-left: 3px solid #8B5A2B; margin: 2rem 0;\"><p style=\"font-size: 1.1rem; font-style: italic; margin: 0; line-height: 1.8;\"><strong>Important Notice:</strong> Our official interactive Size and Measurement Guide is currently being prepared and will be available very soon to assist you with the highest precision in selecting your exceptional footwear.</p></div><h2>European Sizing Standard</h2><p>All ASTRANI shoes and loafers are crafted in accordance with standard European sizing (EU). We recommend selecting your customary European shoe size for all silhouettes.</p><h2>How to Measure Your Foot</h2><p>While our interactive tool is being finalized, our master artisans recommend the following method:</p><ol><li>Place a sheet of blank paper on a hard floor against a straight wall.</li><li>Stand upright with your bare foot flat and your heel touching the wall.</li><li>Mark the longest point of your foot with a pencil.</li><li>Measure the distance from the wall to the mark in centimeters.</li></ol><h2>Personalized Advice &amp; Concierge</h2><p>Should you hesitate between two sizes or wish for tailored guidance regarding a specific silhouette, our concierge service is at your complete disposal:</p><ul><li>Via WhatsApp: direct assistance from our advisors.</li><li>Via email: <strong>contact@group-astrani.com</strong></li></ul>"
+              : "<h1>Guide des Tailles &amp; Pointures</h1><p><em>Maison ASTRANI • Savoir-Faire d'Artisanat</em></p><div style=\"background: rgba(228, 222, 213, 0.45); padding: 1.5rem; border-left: 3px solid #8B5A2B; margin: 2rem 0;\"><p style=\"font-size: 1.1rem; font-style: italic; margin: 0; line-height: 1.8;\"><strong>Information importante :</strong> Notre guide interactif officiel des pointures et des mesures d'atelier est actuellement en cours d'élaboration et sera disponible très prochainement afin de vous accompagner avec la plus grande précision dans le choix de vos souliers.</p></div><h2>Chaussant &amp; Pointures Européennes</h2><p>Tous les souliers et mocassins ASTRANI sont façonnés dans le respect des pointures standard européennes (EU). Nous vous recommandons de choisir votre pointure habituelle pour l'ensemble de nos silhouettes.</p><h2>Comment mesurer votre pied</h2><p>En attendant la mise en ligne complète de notre guide interactif, nos maîtres artisans vous conseillent la méthode suivante :</p><ol><li>Placez une feuille de papier blanc au sol contre un mur droit.</li><li>Posez votre pied nu bien à plat sur la feuille, le talon appuyé contre le mur.</li><li>Tracez un repère précis à l'aide d'un crayon devant l'extrémité de votre orteil le plus long.</li><li>Mesurez avec précision la distance en centimètres entre le bord de la feuille et votre tracé.</li></ol><h2>Conseil personnalisé &amp; Conciergerie</h2><p>Si vous hésitez entre deux pointures ou désirez une recommandation sur mesure selon le cou-de-pied de votre modèle préféré, notre service conciergerie est à votre entière écoute :</p><ul><li>Par WhatsApp : assistance directe et conseils de nos conseillers.</li><li>Par email : <strong>contact@group-astrani.com</strong></li></ul>"
+          };
+          setPage(defaultData);
+          document.title = `Astrani | ${defaultData.title}`;
+          setToc(buildToc(defaultData.content as string));
+        }
+        setLoading(false);
+      });
   }, [slug, language]);
 
   // Intersection observer for active TOC highlight

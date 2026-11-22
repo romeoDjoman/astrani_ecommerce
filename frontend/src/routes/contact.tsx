@@ -211,7 +211,13 @@ function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-serif text-xl mb-2 text-espresso">{settings.contact_details.phone_title}</h3>
-                  <a href={`tel:${settings.contact_details.phone_number.replace(/\s+/g, '')}`} className="text-[10px] uppercase tracking-widest text-espresso/60 hover:text-cognac transition-colors">{settings.contact_details.phone_number}</a>
+                  {(() => {
+                    const rawPhone = settings.contact_details?.phone_number;
+                    const phoneToDisplay = (rawPhone && !rawPhone.includes('00 00 00') && rawPhone.trim() !== '') ? rawPhone : '+33 6 27 04 99 85';
+                    return (
+                      <a href={`tel:${phoneToDisplay.replace(/\s+/g, '')}`} className="text-[10px] uppercase tracking-widest text-espresso/60 hover:text-cognac transition-colors">{phoneToDisplay}</a>
+                    );
+                  })()}
                 </div>
               </div>
 

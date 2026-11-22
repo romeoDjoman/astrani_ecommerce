@@ -97,9 +97,12 @@ function Hero() {
     <section className="relative min-h-[92vh] md:min-h-screen w-full overflow-hidden bg-background flex flex-col justify-end md:justify-center">
       {slides.map((slide: any, index: number) => {
         const isActive = index === currentSlideIndex;
-        const mediaSrc = slide.media_url 
-          ? (slide.media_url.startsWith('hero/') ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${slide.media_url}` : slide.media_url)
-          : (defaultSlides[index]?.media_url || heroImg);
+        const defaultHeroList = [heroImg, heroImg2];
+        const rawMedia = slide.media_url;
+        const isOldOrEmpty = !rawMedia || rawMedia === '' || rawMedia.includes('hero-moccasin') || rawMedia.includes('hero-moccasin2');
+        const mediaSrc = isOldOrEmpty
+          ? (defaultSlides[index]?.media_url || defaultHeroList[index % defaultHeroList.length] || heroImg)
+          : (rawMedia.startsWith('hero/') ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${rawMedia}` : rawMedia);
 
         return (
           <div 
@@ -366,8 +369,8 @@ function Craft() {
     );
   }
 
-  const imageUrl = savoirFaire?.image_url 
-    ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${savoirFaire.image_url}` 
+  const imageUrl = (savoirFaire?.image_url && !savoirFaire.image_url.includes('null') && savoirFaire.image_url !== '') 
+    ? (savoirFaire.image_url.startsWith('http') ? savoirFaire.image_url : `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${savoirFaire.image_url}`) 
     : craftImg;
 
   return (

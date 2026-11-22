@@ -2,7 +2,10 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { FadeIn } from '@/components/FadeIn';
-import heroImgDefault from '@/assets/hero-savoir-faire.jpg';
+import heroImgDefault from '@/assets/brand/hero-savoir-faire.jpg';
+import philosophieImgDefault from '@/assets/brand/philosophie-craft.jpg';
+import visionImgDefault from '@/assets/brand/vision-craft.jpg';
+import histoireImgDefault from '@/assets/brand/histoire-craft.jpg';
 import { ArrowDown } from 'lucide-react';
 import { sanitizeHtml } from '@/lib/sanitize';
 import { apiFetch } from '@/lib/api';
@@ -46,6 +49,24 @@ export function LaMarque() {
   const heroBlock = blocks.find((b: any) => b.type === 'hero')?.data;
   const contentBlocks = blocks.filter((b: any) => b.type !== 'hero');
 
+  const resolveBrandImage = (url: string | null | undefined, fallback: string) => {
+    if (!url || url.includes('null')) return fallback;
+    if (url.includes('hero-savoir-faire')) return heroImgDefault;
+    if (url.includes('philosophie')) return philosophieImgDefault;
+    if (url.includes('vision')) return visionImgDefault;
+    if (url.includes('histoire')) return histoireImgDefault;
+    if (url.startsWith('http://') || url.startsWith('https://')) return url;
+    return `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${url}`;
+  };
+
+  const defaultEditorialImages = [philosophieImgDefault, visionImgDefault, histoireImgDefault];
+  const defaultSubtitles = [
+    language === 'en' ? 'Our Philosophy' : 'Notre Philosophie',
+    language === 'en' ? 'Our Commitment' : 'Notre Engagement',
+    language === 'en' ? 'The Origins' : 'Les Origines',
+  ];
+  let textImageCount = 0;
+
   return (
     <div className="min-h-screen bg-cream text-espresso">
       
@@ -55,7 +76,7 @@ export function LaMarque() {
           {/* Subtle slow zoom animation on the image */}
           <div className="absolute inset-0 animate-[kenburns_20s_ease-out_forwards]">
             <img 
-              src={heroBlock.image_url ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${heroBlock.image_url}` : heroImgDefault} 
+              src={resolveBrandImage(heroBlock.image_url, heroImgDefault)} 
               alt="La Marque Astrani" 
               className="w-full h-full object-cover opacity-90"
             />
@@ -68,7 +89,7 @@ export function LaMarque() {
               <div className="flex items-center gap-4 justify-center mb-8">
                 <span className="w-12 h-px bg-white/40"></span>
                 <p className="text-xs md:text-sm uppercase tracking-[0.4em] text-white/80">
-                  {heroBlock.subtitle}
+                  {heroBlock.subtitle || (language === 'en' ? 'The House' : 'La Maison')}
                 </p>
                 <span className="w-12 h-px bg-white/40"></span>
               </div>
@@ -102,7 +123,10 @@ export function LaMarque() {
           // ----------------------------------------------------------------
           if (block.type === 'text_image') {
             const { image_position, subtitle, title, content, quote, image_url } = block.data;
+            const currentIdx = textImageCount++;
             const isRight = image_position === 'right';
+            const displaySubtitle = subtitle || defaultSubtitles[currentIdx % defaultSubtitles.length];
+            const displayImage = resolveBrandImage(image_url, defaultEditorialImages[currentIdx % defaultEditorialImages.length]);
             
             return (
               <section key={index} className="py-24 md:py-32 lg:py-40 relative">
@@ -114,10 +138,10 @@ export function LaMarque() {
                   {/* TEXT BLOCK */}
                   <div className={`lg:col-span-5 flex flex-col justify-center ${isRight ? 'lg:order-1' : 'lg:order-3 lg:col-start-8'}`}>
                     <FadeIn direction={isRight ? "right" : "left"}>
-                      {subtitle && (
+                      {displaySubtitle && (
                         <div className="flex items-center gap-4 mb-6">
                           <span className="w-8 h-px bg-cognac"></span>
-                          <p className="text-[10px] uppercase tracking-[0.3em] text-cognac font-medium">{subtitle}</p>
+                          <p className="text-[10px] uppercase tracking-[0.3em] text-cognac font-medium">{displaySubtitle}</p>
                         </div>
                       )}
                       
@@ -152,8 +176,8 @@ export function LaMarque() {
                       <div className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden group">
                         <div className="absolute inset-0 bg-espresso/5 transition-opacity duration-500 group-hover:opacity-0 z-10"></div>
                         <img 
-                          src={image_url ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${image_url}` : heroImgDefault} 
-                          alt={title.replace(/(<([^>]+)>)/gi, "")} 
+                          src={displayImage} 
+                          alt={title ? title.replace(/(<([^>]+)>)/gi, "") : "Astrani Savoir-Faire"} 
                           className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
                         />
                       </div>
