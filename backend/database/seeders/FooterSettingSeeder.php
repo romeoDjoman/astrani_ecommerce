@@ -41,7 +41,7 @@ class FooterSettingSeeder extends Seeder
                         'title' => 'Aide & Services',
                         'links' => [
                             ['label' => 'Suivi de commande', 'url' => '/suivi-commande'],
-                            ['label' => 'Guide des tailles', 'url' => '/collection'],
+                            ['label' => 'Guide des tailles', 'url' => '/guide-des-tailles'],
                             ['label' => 'Livraison & Retours', 'url' => '/cgv'],
                         ]
                     ],
@@ -67,7 +67,7 @@ class FooterSettingSeeder extends Seeder
                         'title' => 'Help & Services',
                         'links' => [
                             ['label' => 'Order Tracking', 'url' => '/suivi-commande'],
-                            ['label' => 'Size Guide', 'url' => '/collection'],
+                            ['label' => 'Size Guide', 'url' => '/guide-des-tailles'],
                             ['label' => 'Shipping & Returns', 'url' => '/cgv'],
                         ]
                     ],

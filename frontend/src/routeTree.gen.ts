@@ -23,6 +23,7 @@ import { Route as NotreHistoireRouteImport } from './routes/notre-histoire'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LaMarqueRouteImport } from './routes/la-marque'
+import { Route as GuideDesTaillesRouteImport } from './routes/guide-des-tailles'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -113,6 +114,11 @@ const LoginRoute = LoginRouteImport.update({
 const LaMarqueRoute = LaMarqueRouteImport.update({
   id: '/la-marque',
   path: '/la-marque',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideDesTaillesRoute = GuideDesTaillesRouteImport.update({
+  id: '/guide-des-tailles',
+  path: '/guide-des-tailles',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/guide-des-tailles': typeof GuideDesTaillesRoute
   '/la-marque': typeof LaMarqueRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
@@ -261,6 +268,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/guide-des-tailles': typeof GuideDesTaillesRoute
   '/la-marque': typeof LaMarqueRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
@@ -297,6 +305,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/guide-des-tailles': typeof GuideDesTaillesRoute
   '/la-marque': typeof LaMarqueRoute
   '/login': typeof LoginRoute
   '/mentions-legales': typeof MentionsLegalesRoute
@@ -335,6 +344,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/forgot-password'
+    | '/guide-des-tailles'
     | '/la-marque'
     | '/login'
     | '/mentions-legales'
@@ -371,6 +381,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/forgot-password'
+    | '/guide-des-tailles'
     | '/la-marque'
     | '/login'
     | '/mentions-legales'
@@ -406,6 +417,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/forgot-password'
+    | '/guide-des-tailles'
     | '/la-marque'
     | '/login'
     | '/mentions-legales'
@@ -443,6 +455,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  GuideDesTaillesRoute: typeof GuideDesTaillesRoute
   LaMarqueRoute: typeof LaMarqueRoute
   LoginRoute: typeof LoginRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
@@ -564,6 +577,13 @@ declare module '@tanstack/react-router' {
       path: '/la-marque'
       fullPath: '/la-marque'
       preLoaderRoute: typeof LaMarqueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide-des-tailles': {
+      id: '/guide-des-tailles'
+      path: '/guide-des-tailles'
+      fullPath: '/guide-des-tailles'
+      preLoaderRoute: typeof GuideDesTaillesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -737,6 +757,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  GuideDesTaillesRoute: GuideDesTaillesRoute,
   LaMarqueRoute: LaMarqueRoute,
   LoginRoute: LoginRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,

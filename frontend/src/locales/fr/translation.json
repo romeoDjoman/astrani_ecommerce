@@ -170,7 +170,8 @@
     "title": "Guide des tailles",
     "default_desc": "Trouvez la pointure idéale grâce à notre guide des mesures.",
     "loading": "Chargement...",
-    "no_data": "Aucune donnée disponible."
+    "no_data": "Aucune donnée disponible.",
+    "coming_soon": "Notre guide interactif des pointures est actuellement en cours d'élaboration et sera disponible très prochainement. Nos créations taillent fidèlement aux pointures européennes standard (EU)."
   },
   "cookie_banner": {
     "title": "Respect de votre vie privée",

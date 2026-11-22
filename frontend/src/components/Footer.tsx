@@ -98,6 +98,7 @@ export function Footer() {
     ]},
     { title: "Help & Services", links: [
       { label: t('footer.suivi_commande', 'Order Tracking'), url: "/suivi-commande" },
+      { label: t('footer.size_guide', 'Size Guide'), url: "/guide-des-tailles" },
       { label: t('footer.shipping_returns', 'Shipping & Returns'), url: "/cgv" },
     ]},
   ] : [
@@ -114,6 +115,7 @@ export function Footer() {
     ]},
     { title: "Aide & Service", links: [
       { label: t('footer.suivi_commande', 'Suivi de commande'), url: "/suivi-commande" },
+      { label: t('footer.size_guide', 'Guide des tailles'), url: "/guide-des-tailles" },
       { label: t('footer.shipping_returns', 'Livraison & Retours'), url: "/cgv" },
     ]},
   ];

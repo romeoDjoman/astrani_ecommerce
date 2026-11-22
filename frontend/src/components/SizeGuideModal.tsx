@@ -101,7 +101,11 @@ export function SizeGuideModal({
                 </table>
               </div>
             ) : (
-              <p className="text-espresso/60 text-xs">{t('size_guide.no_data', 'Aucune donnée disponible.')}</p>
+              <div className="bg-bone/40 p-5 border-l-2 border-cognac mb-6">
+                <p className="text-xs font-serif italic text-espresso leading-relaxed">
+                  {t('size_guide.coming_soon', "Notre guide interactif des pointures est actuellement en cours d'élaboration et sera disponible très prochainement. Nos créations taillent fidèlement aux pointures européennes standard (EU).")}
+                </p>
+              </div>
             )}
 
             <div className="mt-8 pt-8 border-t border-espresso/20">
