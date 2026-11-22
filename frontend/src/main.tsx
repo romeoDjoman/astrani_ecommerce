@@ -16,6 +16,7 @@ if (!rootElement.innerHTML) {
   const checkMaintenance = async () => {
     let isMaintenance = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
     const allowedIps = [
+      '85.171.86.29',   // New allowed IP
       '178.21.179.54',  // User current connection IP
       '85.170.113.155', // User IP
       '85.170.113.11',  // User IP (backup)
