@@ -16,6 +16,7 @@ if (!rootElement.innerHTML) {
   const checkMaintenance = async () => {
     let isMaintenance = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
     const allowedIps = [
+      '178.21.179.54',  // User current connection IP
       '85.170.113.155', // User IP
       '85.170.113.11',  // User IP (backup)
       '89.93.70.140',   // André IP
@@ -24,9 +25,10 @@ if (!rootElement.innerHTML) {
     ].map(ip => ip.toLowerCase().trim())
 
     const urlParams = new URLSearchParams(window.location.search)
-    if (urlParams.get('bypass') === 'clear' || urlParams.get('lock') === 'true') {
+    const bypassParam = urlParams.get('bypass')
+    if (bypassParam === 'clear' || urlParams.get('lock') === 'true') {
       localStorage.removeItem('maintenance_bypass')
-    } else if (urlParams.get('bypass') === 'admin') {
+    } else if (bypassParam === 'admin' || bypassParam === 'true' || bypassParam === 'dev' || bypassParam === '1') {
       localStorage.setItem('maintenance_bypass', 'true')
     }
 
