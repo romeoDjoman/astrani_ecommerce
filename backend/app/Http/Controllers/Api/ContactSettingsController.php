@@ -11,16 +11,17 @@ class ContactSettingsController extends Controller
 {
     public function index(): JsonResponse
     {
-        $locale = request()->header('Accept-Language', 'fr');
+        $rawLocale = request()->header('Accept-Language', 'fr');
+        $locale = str_starts_with(strtolower($rawLocale), 'en') ? 'en' : 'fr';
         app()->setLocale($locale);
 
-        $settings = Cache::rememberForever('site_contact_' . $locale, function () {
+        $settings = Cache::rememberForever('site_contact_' . $locale, function () use ($locale) {
             $setting = ContactSetting::first();
             return $setting ? [
                 'id' => $setting->id,
-                'header_data' => $setting->header_data,
-                'form_data' => $setting->form_data,
-                'contact_details' => $setting->contact_details,
+                'header_data' => $setting->getTranslation('header_data', $locale, false),
+                'form_data' => $setting->getTranslation('form_data', $locale, false),
+                'contact_details' => $setting->getTranslation('contact_details', $locale, false),
             ] : null;
         });
         

@@ -211,7 +211,7 @@ function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-serif text-xl mb-2 text-espresso">{settings.contact_details.phone_title}</h3>
-                  <p className="text-[10px] uppercase tracking-widest text-espresso/60">{settings.contact_details.phone_number}</p>
+                  <a href={`tel:${settings.contact_details.phone_number.replace(/\s+/g, '')}`} className="text-[10px] uppercase tracking-widest text-espresso/60 hover:text-cognac transition-colors">{settings.contact_details.phone_number}</a>
                 </div>
               </div>
 

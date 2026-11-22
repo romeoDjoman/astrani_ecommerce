@@ -162,6 +162,9 @@ class ManageContact extends Page implements HasForms
         $settings->fill($state);
         $settings->save();
 
+        Cache::forget('site_contact_fr');
+        Cache::forget('site_contact_en');
+
         Notification::make()
             ->title('Sauvegardé avec succès')
             ->success()
