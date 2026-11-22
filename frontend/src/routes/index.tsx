@@ -107,7 +107,7 @@ function Hero() {
         return (
           <div 
             key={`media-${index}`} 
-            className={`absolute inset-0 md:left-auto md:right-0 md:w-[62%] lg:w-[60%] xl:w-[58%] h-full transition-opacity duration-1000 ease-in-out ${isActive ? "opacity-100 z-0" : "opacity-0 -z-10"}`}
+            className={`absolute inset-x-0 top-0 h-[48vh] sm:h-[50vh] md:h-full md:left-auto md:right-0 md:w-[62%] lg:w-[60%] xl:w-[58%] transition-opacity duration-1000 ease-in-out ${isActive ? "opacity-100 z-0" : "opacity-0 -z-10"}`}
           >
             {slide.type === 'video' ? (
               <video 
@@ -116,15 +116,18 @@ function Hero() {
                 loop 
                 muted 
                 playsInline 
-                className="w-full h-full object-cover object-[center_30%] md:object-[center_70%]" 
+                className="w-full h-full object-cover object-bottom md:object-[center_70%]" 
               />
             ) : (
               <img
                 src={mediaSrc}
                 alt={`Astrani Hero ${index + 1}`}
-                className="w-full h-full object-cover object-[center_30%] md:object-[center_70%]"
+                className="w-full h-full object-cover object-bottom md:object-[center_70%]"
               />
             )}
+
+            {/* Subtle bottom fade on mobile into the cream background */}
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background to-transparent md:hidden pointer-events-none" />
 
             {/* Elegant feather blend on the left edge of the image on desktop */}
             <div className="hidden md:block absolute inset-y-0 left-0 w-24 lg:w-40 bg-gradient-to-r from-background via-background/60 to-transparent pointer-events-none" />
@@ -132,8 +135,8 @@ function Hero() {
         );
       })}
 
-      {/* Mobile-only protective gradient so text remains perfectly legible over any image */}
-      <div className="absolute inset-0 bg-gradient-to-t from-cream via-cream/95 via-60% to-cream/25 md:hidden z-[5] pointer-events-none" />
+      {/* Mobile-only background fill */}
+      <div className="absolute inset-x-0 bottom-0 h-[56vh] bg-background md:hidden -z-10" />
       
       {/* Navigation Arrows */}
       <div 
@@ -151,7 +154,7 @@ function Hero() {
         <ChevronRight size={36} strokeWidth={1.5} className="text-espresso/70 hover:text-espresso transition-colors" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-12 lg:px-16 py-12 md:py-28">
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-12 lg:px-16 py-6 sm:py-12 md:py-28">
         <div className="relative grid">
           {slides.map((slide: any, index: number) => (
             <div
