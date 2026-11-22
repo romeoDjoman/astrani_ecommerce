@@ -7,11 +7,20 @@ import { useConfigStore } from '@/store/config';
 
 export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
   const { t } = useTranslation();
-  const { formatPrice, language } = useConfigStore();
+  const { formatPrice, language, currency, rates } = useConfigStore();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  const currentRate = useMemo(() => {
+    if (currency === 'FCFA') return 1;
+    const foundRate = rates.find(r => r.code === currency);
+    if (foundRate) return foundRate.rate;
+    if (currency === 'EUR') return 1 / 655.957;
+    if (currency === 'USD') return 1 / 600;
+    return 1;
+  }, [currency, rates]);
 
   const [showFilters, setShowFilters] = useState(false);
   const [minPrice, setMinPrice] = useState<string>("");
@@ -72,8 +81,9 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
 
   const filteredResults = useMemo(() => {
     return results.filter((p) => {
-      if (minPrice && Number(p.price) < Number(minPrice)) return false;
-      if (maxPrice && Number(p.price) > Number(maxPrice)) return false;
+      const convertedPrice = Number(p.price) * currentRate;
+      if (minPrice && convertedPrice < Number(minPrice)) return false;
+      if (maxPrice && convertedPrice > Number(maxPrice)) return false;
       if (selectedSize && p.tailles) {
         const t = typeof p.tailles === "string" ? p.tailles.split(",").map((s:string)=>s.trim()) : p.tailles;
         if (!t.includes(selectedSize)) return false;
@@ -88,7 +98,7 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
       }
       return true;
     });
-  }, [results, minPrice, maxPrice, selectedSize, selectedColor, selectedCategory]);
+  }, [results, minPrice, maxPrice, selectedSize, selectedColor, selectedCategory, currentRate]);
 
   const allSizes = useMemo(() => {
     const sizes = new Set<string>();
@@ -159,7 +169,9 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
               </select>
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">{t('search_modal.min_price', 'Prix Min')}</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">
+                {t('search_modal.min_price', 'Prix Min')} ({currency})
+              </label>
               <input 
                 type="number" 
                 placeholder="0"
@@ -169,10 +181,12 @@ export function SearchModal({ isOpen, onClose }: { isOpen: boolean, onClose: () 
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">{t('search_modal.max_price', 'Prix Max')}</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-2 text-espresso/60">
+                {t('search_modal.max_price', 'Prix Max')} ({currency})
+              </label>
               <input 
                 type="number" 
-                placeholder="1000000"
+                placeholder={currency === 'FCFA' ? '1000000' : '1500'}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 className="w-full bg-transparent border-b border-espresso/20 pb-1 outline-none text-[10px] tracking-widest text-espresso focus:border-cognac rounded-none"

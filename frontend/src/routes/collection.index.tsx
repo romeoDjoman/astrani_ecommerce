@@ -60,7 +60,16 @@ function CollectionPage() {
   const description = `Découvrez notre collection ${navCategory ? navCategory : ''} de chaussures de luxe ASTRANI.`;
 
   const { products } = Route.useLoaderData();
-  const { formatPrice } = useConfigStore();
+  const { formatPrice, currency, rates } = useConfigStore();
+
+  const currentRate = useMemo(() => {
+    if (currency === 'FCFA') return 1;
+    const foundRate = rates.find(r => r.code === currency);
+    if (foundRate) return foundRate.rate;
+    if (currency === 'EUR') return 1 / 655.957;
+    if (currency === 'USD') return 1 / 600;
+    return 1;
+  }, [currency, rates]);
 
   const [activeGender, setActiveGender] = useState<string>(resolveGenderFromCategory(navCategory));
   const [activeType, setActiveType] = useState<string>("Tous");
@@ -120,13 +129,14 @@ function CollectionPage() {
         const pType = p.sub_category || p.category;
         if (pType !== activeType) return false;
       }
-      if (minPrice && p.price < Number(minPrice)) return false;
-      if (maxPrice && p.price > Number(maxPrice)) return false;
+      const convertedPrice = Number(p.price) * currentRate;
+      if (minPrice && convertedPrice < Number(minPrice)) return false;
+      if (maxPrice && convertedPrice > Number(maxPrice)) return false;
       if (selectedSize && p.tailles && !p.tailles.includes(selectedSize)) return false;
       if (selectedColor && p.couleurs && !p.couleurs.includes(selectedColor)) return false;
       return true;
     });
-  }, [products, activeGender, activeType, minPrice, maxPrice, selectedSize, selectedColor]);
+  }, [products, activeGender, activeType, minPrice, maxPrice, selectedSize, selectedColor, currentRate]);
 
   const resetFilters = () => {
     setActiveGender("Tous");
@@ -218,7 +228,9 @@ function CollectionPage() {
         {showFilters && (
           <FadeIn className="py-8 grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-espresso/20 bg-cream/30 p-6 mt-4 rounded-none">
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-4 text-espresso/50">{t('collection_index.min_price')}</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-4 text-espresso/50">
+                {t('collection_index.min_price')} ({currency})
+              </label>
               <input 
                 type="number" 
                 placeholder="0"
@@ -228,10 +240,12 @@ function CollectionPage() {
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] mb-4 text-espresso/50">{t('collection_index.max_price')}</label>
+              <label className="block text-[10px] uppercase tracking-[0.2em] mb-4 text-espresso/50">
+                {t('collection_index.max_price')} ({currency})
+              </label>
               <input 
                 type="number" 
-                placeholder="1000000"
+                placeholder={currency === 'FCFA' ? '1000000' : '1500'}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 className="w-full bg-transparent border-b border-espresso/20 pb-2 outline-none text-sm focus:border-espresso transition-colors rounded-none"
