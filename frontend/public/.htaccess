@@ -1,0 +1,35 @@
+<IfModule LiteSpeed>
+    CacheDisable public /
+    RewriteOptions inherit
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # 1. FORCER LE HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # --- Règles normales de l'application ---
+    
+    # Rediriger l'API vers le backend
+    RewriteRule ^api/(.*)$ /api-backend/public/index.php [L,QSA]
+    RewriteRule ^admin(.*)$ /api-backend/public/index.php [L,QSA]
+    RewriteRule ^livewire/(.*)$ /api-backend/public/index.php [L,QSA]
+
+    # Rediriger les assets de Filament vers le backend
+    RewriteRule ^css/filament/(.*)$ /api-backend/public/css/filament/$1 [L]
+    RewriteRule ^js/filament/(.*)$ /api-backend/public/js/filament/$1 [L]
+
+    # Rediriger le reste vers le Frontend React
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.html [QSA,L]
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “alt-php84” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php84 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
