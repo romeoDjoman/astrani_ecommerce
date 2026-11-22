@@ -156,12 +156,86 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "kern";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, .font-serif {
+  h1, h2, h3, h4, h5, h6, .font-serif {
     font-family: var(--font-serif);
     font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--color-espresso);
+  }
+
+  /* Universal Prose / Rich Text Luxury Typography */
+  .prose {
+    font-family: var(--font-sans);
+    color: var(--color-espresso);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--color-espresso);
     letter-spacing: -0.01em;
+  }
+
+  .prose h2 {
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    margin-top: 2.75rem;
+    margin-bottom: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid color-mix(in oklab, var(--color-espresso) 12%, transparent);
+  }
+
+  .prose h3 {
+    font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .prose p {
+    margin-bottom: 1.25rem;
+    color: color-mix(in oklab, var(--color-espresso) 88%, transparent);
+  }
+
+  .prose strong {
+    color: var(--color-espresso);
+    font-weight: 600;
+  }
+
+  .prose a {
+    color: var(--color-cognac);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+
+  .prose a:hover {
+    color: var(--color-espresso);
+  }
+
+  .prose ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.5rem;
+    color: color-mix(in oklab, var(--color-espresso) 88%, transparent);
+  }
+
+  .prose blockquote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    border-left: 2px solid var(--color-cognac);
+    padding-left: 1.25rem;
+    color: var(--color-espresso);
   }
 }
 

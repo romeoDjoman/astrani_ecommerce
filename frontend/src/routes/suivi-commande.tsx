@@ -108,10 +108,8 @@ function SuiviCommande() {
   };
 
   return (
-    <div className="min-h-screen bg-cream flex flex-col">
-      <SiteNav />
-      <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
-        <div className="w-full max-w-lg bg-bone p-10 md:p-14 border border-espresso/10">
+    <div className="min-h-[calc(100vh-80px)] bg-cream flex items-center justify-center py-16 px-6 md:px-10">
+      <div className="w-full max-w-lg bg-bone p-10 md:p-14 border border-espresso/10">
           <h1 className="text-3xl md:text-4xl font-serif text-center mb-10 text-espresso">Suivre ma commande</h1>
           
           {!orderData ? (
@@ -203,7 +201,6 @@ function SuiviCommande() {
             </div>
           )}
         </div>
-      </main>
     </div>
   );
 }

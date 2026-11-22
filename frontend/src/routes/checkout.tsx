@@ -189,9 +189,7 @@ function Checkout() {
 
   return (
     <div className="min-h-screen bg-cream text-espresso flex flex-col font-sans">
-      <SiteNav />
-
-      <main className="flex-grow pt-28 pb-0 w-full">
+      <div className="pt-8 md:pt-12 pb-0 w-full">
         <FadeIn direction="up">
 
           {/* ── Page header ────────────────────────────────────────── */}
@@ -497,7 +495,7 @@ function Checkout() {
 
           </div>
         </FadeIn>
-      </main>
+      </div>
     </div>
   );
 }

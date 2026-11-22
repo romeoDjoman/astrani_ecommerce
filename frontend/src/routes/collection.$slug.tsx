@@ -45,8 +45,7 @@ function ProductNotFound() {
   const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-cream text-espresso">
-      <SiteNav />
-      <div className="pt-40 px-6 md:px-10 mx-auto max-w-2xl text-center">
+      <div className="pt-24 px-6 md:px-10 mx-auto max-w-2xl text-center">
         <p className="text-[10px] uppercase tracking-[0.35em] text-cognac mb-6 font-medium">{t('product.not_found')}</p>
         <h1 className="font-serif text-5xl mb-6">{t('product.not_exist')}</h1>
         <Link to="/collection" className="text-[10px] uppercase tracking-[0.25em] border-b border-espresso/40 pb-1 hover:text-cognac transition-colors">
@@ -126,10 +125,8 @@ function ProductPage() {
         {product.packshot_url && <meta name="twitter:image" content={product.packshot_url} />}
         {activeImage && <link rel="preload" as="image" href={activeImage} />}
       </Helmet>
-      
-      <SiteNav />
 
-      <section className="pt-32 pb-24 lg:pb-32 px-6 md:px-10">
+      <section className="pt-8 md:pt-12 pb-24 lg:pb-32 px-6 md:px-10">
         <div className="mx-auto max-w-[1400px]">
           <nav className="mb-10 text-[10px] uppercase tracking-[0.3em] text-espresso/50">
             <Link to="/" className="hover:text-cognac transition-colors">{t('product.home')}</Link>

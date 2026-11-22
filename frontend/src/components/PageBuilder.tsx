@@ -350,7 +350,7 @@ function ValuesListBlock({ data }: { data: any }) {
             {items.map((item: any, i: number) => (
               <li key={i} className="flex gap-4 items-start">
                 <span className="text-cognac mt-1">✦</span>
-                <p className="text-sm text-espresso/80 leading-relaxed font-serif tracking-wide">{item.text}</p>
+                <p className="text-sm text-espresso/85 leading-relaxed font-sans font-light">{item.text}</p>
               </li>
             ))}
           </ul>

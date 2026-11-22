@@ -36,32 +36,6 @@ function addIdsToHeadings(html: string): string {
   });
 }
 
-function TableOfContents({ items, activeId }: { items: TocItem[]; activeId: string }) {
-  if (items.length === 0) return null;
-
-  return (
-    <nav className="legal-toc">
-      <p className="legal-toc-title">Sommaire</p>
-      <ul>
-        {items.map((item) => (
-          <li key={item.id} className={item.level === 3 ? 'legal-toc-sub' : ''}>
-            <a
-              href={`#${item.id}`}
-              className={activeId === item.id ? 'active' : ''}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-            >
-              {item.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
 export function LegalPage({ slug }: { slug: string }) {
   const [page, setPage] = useState<PageData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -165,15 +139,19 @@ export function LegalPage({ slug }: { slug: string }) {
       <div className="mx-auto max-w-[1200px] px-6 md:px-12 py-12 md:py-20 flex flex-col md:flex-row gap-12 lg:gap-20 items-start">
         {/* Sticky Sidebar TOC */}
         {toc.length > 0 && (
-          <aside className="md:w-64 shrink-0 md:sticky md:top-28 hidden md:block border-l border-espresso/15 pl-6">
+          <aside className="md:w-72 shrink-0 md:sticky md:top-28 hidden md:block border-l border-espresso/15 pl-6">
             <nav aria-label="Sommaire du document">
-              <p className="text-[11px] uppercase tracking-[0.25em] font-medium text-espresso mb-5">Sommaire</p>
-              <ul className="space-y-3.5">
+              <p className="text-[11px] uppercase tracking-[0.25em] font-medium text-cognac mb-5">Sommaire</p>
+              <ul className="space-y-3">
                 {toc.map((item) => (
                   <li key={item.id} className={item.level === 3 ? 'ml-3' : ''}>
                     <a
                       href={`#${item.id}`}
-                      className={`text-[12px] uppercase tracking-wider transition-colors block leading-relaxed ${activeId === item.id ? 'text-cognac font-semibold' : 'text-espresso/70 hover:text-espresso'}`}
+                      className={`text-[13px] leading-snug transition-all block ${
+                        activeId === item.id 
+                          ? 'text-cognac font-medium translate-x-1' 
+                          : 'text-espresso/70 hover:text-espresso font-light'
+                      }`}
                       onClick={(e) => {
                         e.preventDefault();
                         document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -192,14 +170,7 @@ export function LegalPage({ slug }: { slug: string }) {
         <main className="flex-1 min-w-0" ref={contentRef}>
           {rawHtml ? (
             <div
-              className="prose prose-neutral max-w-none text-[15px] text-espresso/90 leading-relaxed font-sans
-                prose-headings:font-serif prose-headings:text-espresso prose-headings:font-normal
-                prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:pt-4 prose-h2:border-t prose-h2:border-espresso/10
-                prose-h3:text-lg md:prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-                prose-p:mb-5 prose-a:text-cognac hover:prose-a:text-espresso prose-a:underline prose-a:transition-colors
-                prose-strong:text-espresso prose-strong:font-semibold
-                prose-ul:list-disc prose-ul:pl-6 prose-li:mb-2
-                [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 [&>*:first-child]:border-t-0"
+              className="prose max-w-none [&>*:first-child]:mt-0 [&>*:first-child]:pt-0 [&>*:first-child]:border-t-0"
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(processedHtml) }}
             />
           ) : (

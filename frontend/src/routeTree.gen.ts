@@ -27,6 +27,7 @@ import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CgvRouteImport } from './routes/cgv'
+import { Route as CguRouteImport } from './routes/cgu'
 import { Route as CancelRouteImport } from './routes/cancel'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PromotionsIndexRouteImport } from './routes/promotions.index'
@@ -133,6 +134,11 @@ const CgvRoute = CgvRouteImport.update({
   path: '/cgv',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CguRoute = CguRouteImport.update({
+  id: '/cgu',
+  path: '/cgu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CancelRoute = CancelRouteImport.update({
   id: '/cancel',
   path: '/cancel',
@@ -207,6 +213,7 @@ const ProfileOrdersIdRoute = ProfileOrdersIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cancel': typeof CancelRoute
+  '/cgu': typeof CguRoute
   '/cgv': typeof CgvRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -241,6 +248,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cancel': typeof CancelRoute
+  '/cgu': typeof CguRoute
   '/cgv': typeof CgvRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -275,6 +283,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cancel': typeof CancelRoute
+  '/cgu': typeof CguRoute
   '/cgv': typeof CgvRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -311,6 +320,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cancel'
+    | '/cgu'
     | '/cgv'
     | '/checkout'
     | '/contact'
@@ -345,6 +355,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cancel'
+    | '/cgu'
     | '/cgv'
     | '/checkout'
     | '/contact'
@@ -378,6 +389,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/cancel'
+    | '/cgu'
     | '/cgv'
     | '/checkout'
     | '/contact'
@@ -413,6 +425,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CancelRoute: typeof CancelRoute
+  CguRoute: typeof CguRoute
   CgvRoute: typeof CgvRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
@@ -568,6 +581,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CgvRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cgu': {
+      id: '/cgu'
+      path: '/cgu'
+      fullPath: '/cgu'
+      preLoaderRoute: typeof CguRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cancel': {
       id: '/cancel'
       path: '/cancel'
@@ -691,6 +711,7 @@ const ProfileRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CancelRoute: CancelRoute,
+  CguRoute: CguRoute,
   CgvRoute: CgvRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
