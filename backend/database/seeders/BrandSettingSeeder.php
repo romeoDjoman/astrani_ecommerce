@@ -29,7 +29,7 @@ class BrandSettingSeeder extends Seeder
                 'data' => [
                     'subtitle' => 'La Maison',
                     'title' => 'Savoir-Faire &amp; Héritage',
-                    'image_url' => null,
+                    'image_url' => 'brand/hero-savoir-faire.jpg',
                 ]
             ],
             [
@@ -40,7 +40,7 @@ class BrandSettingSeeder extends Seeder
                     'title' => 'Chez ASTRANI',
                     'content' => '<p>' . $frHeroContent . '</p>',
                     'quote' => null,
-                    'image_url' => null,
+                    'image_url' => 'brand/philosophie-craft.jpg',
                 ]
             ],
             [
@@ -61,7 +61,7 @@ class BrandSettingSeeder extends Seeder
                     'title' => 'Notre Vision',
                     'content' => '<p>' . $frVisionContent . '</p>',
                     'quote' => null,
-                    'image_url' => null,
+                    'image_url' => 'brand/vision-craft.jpg',
                 ]
             ],
             [
@@ -72,7 +72,7 @@ class BrandSettingSeeder extends Seeder
                     'title' => 'Notre Histoire',
                     'content' => '<p>' . $frHistoireContent . '</p>',
                     'quote' => null,
-                    'image_url' => null,
+                    'image_url' => 'brand/histoire-craft.jpg',
                 ]
             ]
         ];
@@ -83,18 +83,18 @@ class BrandSettingSeeder extends Seeder
                 'data' => [
                     'subtitle' => 'The House',
                     'title' => 'Craftsmanship &amp; Heritage',
-                    'image_url' => null,
+                    'image_url' => 'brand/hero-savoir-faire.jpg',
                 ]
             ],
             [
                 'type' => 'text_image',
                 'data' => [
                     'image_position' => 'right',
-                    'subtitle' => null,
+                    'subtitle' => 'Our Philosophy',
                     'title' => 'At ASTRANI,',
                     'content' => '<p>' . $enHeroContent . '</p>',
                     'quote' => null,
-                    'image_url' => null,
+                    'image_url' => 'brand/philosophie-craft.jpg',
                 ]
             ],
             [
@@ -111,22 +111,22 @@ class BrandSettingSeeder extends Seeder
                 'type' => 'text_image',
                 'data' => [
                     'image_position' => 'left',
-                    'subtitle' => null,
+                    'subtitle' => 'Our Commitment',
                     'title' => 'Our Vision',
                     'content' => '<p>' . $enVisionContent . '</p>',
                     'quote' => null,
-                    'image_url' => null,
+                    'image_url' => 'brand/vision-craft.jpg',
                 ]
             ],
             [
                 'type' => 'text_image',
                 'data' => [
                     'image_position' => 'right',
-                    'subtitle' => null,
+                    'subtitle' => 'The Origins',
                     'title' => 'Our Story',
                     'content' => '<p>' . $enHistoireContent . '</p>',
                     'quote' => null,
-                    'image_url' => null,
+                    'image_url' => 'brand/histoire-craft.jpg',
                 ]
             ]
         ];

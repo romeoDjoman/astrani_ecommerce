@@ -19,7 +19,7 @@ const fetchBrandSettings = async () => {
   return res.json();
 };
 
-function LaMarque() {
+export function LaMarque() {
   const { t } = useTranslation();
   const language = useConfigStore((state) => state.language);
 

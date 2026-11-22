@@ -13,6 +13,7 @@ import { Route as VerifyEmailNoticeRouteImport } from './routes/verify-email-not
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as SuiviCommandeRouteImport } from './routes/suivi-commande'
 import { Route as SuccessRouteImport } from './routes/success'
+import { Route as SavoirFaireRouteImport } from './routes/savoir-faire'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -61,6 +62,11 @@ const SuiviCommandeRoute = SuiviCommandeRouteImport.update({
 const SuccessRoute = SuccessRouteImport.update({
   id: '/success',
   path: '/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavoirFaireRoute = SavoirFaireRouteImport.update({
+  id: '/savoir-faire',
+  path: '/savoir-faire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -228,6 +234,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
   '/suivi-commande': typeof SuiviCommandeRoute
   '/verify-email': typeof VerifyEmailRoute
@@ -262,6 +269,7 @@ export interface FileRoutesByTo {
   '/politique-confidentialite': typeof PolitiqueConfidentialiteRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
   '/suivi-commande': typeof SuiviCommandeRoute
   '/verify-email': typeof VerifyEmailRoute
@@ -298,6 +306,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/savoir-faire': typeof SavoirFaireRoute
   '/success': typeof SuccessRoute
   '/suivi-commande': typeof SuiviCommandeRoute
   '/verify-email': typeof VerifyEmailRoute
@@ -335,6 +344,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/register'
     | '/reset-password'
+    | '/savoir-faire'
     | '/success'
     | '/suivi-commande'
     | '/verify-email'
@@ -369,6 +379,7 @@ export interface FileRouteTypes {
     | '/politique-confidentialite'
     | '/register'
     | '/reset-password'
+    | '/savoir-faire'
     | '/success'
     | '/suivi-commande'
     | '/verify-email'
@@ -404,6 +415,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/register'
     | '/reset-password'
+    | '/savoir-faire'
     | '/success'
     | '/suivi-commande'
     | '/verify-email'
@@ -440,6 +452,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SavoirFaireRoute: typeof SavoirFaireRoute
   SuccessRoute: typeof SuccessRoute
   SuiviCommandeRoute: typeof SuiviCommandeRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
@@ -481,6 +494,13 @@ declare module '@tanstack/react-router' {
       path: '/success'
       fullPath: '/success'
       preLoaderRoute: typeof SuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/savoir-faire': {
+      id: '/savoir-faire'
+      path: '/savoir-faire'
+      fullPath: '/savoir-faire'
+      preLoaderRoute: typeof SavoirFaireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -726,6 +746,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRouteWithChildren,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SavoirFaireRoute: SavoirFaireRoute,
   SuccessRoute: SuccessRoute,
   SuiviCommandeRoute: SuiviCommandeRoute,
   VerifyEmailRoute: VerifyEmailRoute,

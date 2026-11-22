@@ -11,14 +11,13 @@ use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Resources\Concerns\HasActiveLocaleSwitcher;
 use Filament\Actions\LocaleSwitcher;
 use Filament\Notifications\Notification;
-use Filament\Forms\Components\Tabs;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
+use Illuminate\Support\Facades\Cache;
 
 class ManageBrand extends Page implements HasForms
 {
@@ -28,12 +27,11 @@ class ManageBrand extends Page implements HasForms
         HasActiveLocaleSwitcher::getFilamentTranslatableContentDriver insteadof InteractsWithForms;
     }
 
-
     protected static ?string $navigationIcon = 'heroicon-o-book-open';
     protected static ?string $navigationGroup = 'Paramètres du Site';
-    protected static ?string $navigationLabel = 'La Marque (À Propos)';
-    protected static ?string $title = 'Gérer la page La Marque';
-    protected static ?int $navigationSort = 7;
+    protected static ?string $navigationLabel = 'Page Savoir-Faire & Maison';
+    protected static ?string $title = 'Gestion de la Page Savoir-Faire & La Maison (/la-marque)';
+    protected static ?int $navigationSort = 4;
 
     protected static string $view = 'filament.pages.manage-settings';
 
@@ -51,14 +49,23 @@ class ManageBrand extends Page implements HasForms
         $this->mount();
     }
 
-        public function mount(): void
+    public function mount(): void
     {
         $settings = BrandSetting::first() ?? new BrandSetting();
-        $data = $settings->attributesToArray();
-        foreach ($settings->getTranslatableAttributes() as $attr) {
-            $data[$attr] = $settings->getTranslation($attr, ($this->activeLocale ?: 'fr'), false);
+        $locale = $this->activeLocale ?: 'fr';
+        $blocks = $settings->getTranslation('content_blocks', $locale, false) ?: [];
+        
+        // Fallback images from FR if viewing in EN and EN image is null
+        if ($locale !== 'fr' && is_array($blocks)) {
+            $frBlocks = $settings->getTranslation('content_blocks', 'fr', false) ?: [];
+            foreach ($blocks as $i => &$block) {
+                if (empty($block['data']['image_url']) && !empty($frBlocks[$i]['data']['image_url'])) {
+                    $block['data']['image_url'] = $frBlocks[$i]['data']['image_url'];
+                }
+            }
         }
-        $this->form->fill($data);
+
+        $this->form->fill(['content_blocks' => $blocks]);
     }
 
     public function form(Form $form): Form
@@ -66,75 +73,111 @@ class ManageBrand extends Page implements HasForms
         return $form
             ->schema([
                 Repeater::make('content_blocks')
-                    ->label('Blocs de contenu')
+                    ->label('Sections et blocs de contenu')
                     ->schema([
                         Select::make('type')
+                            ->label('Type de section')
                             ->options([
-                                'hero' => 'En-tête (Hero)',
-                                'text_image' => 'Texte & Image',
-                                'values' => 'Valeurs (Boîtes)',
+                                'hero' => 'En-tête Hero (Image Plein Écran)',
+                                'text_image' => 'Section Texte & Image d\'artisanat',
+                                'values' => 'Section Nos Valeurs (Cartes d\'engagement)',
                             ])
                             ->required()
                             ->reactive(),
                             
                         Forms\Components\Group::make()
                             ->schema([
-                                TextInput::make('data.subtitle')->label('Sous-titre / Sur-titre'),
-                                RichEditor::make('data.title')->label('Titre (utilisez les balises HTML si besoin)')->required(),
-                                FileUpload::make('data.image_url')->label('Image de fond')->image()->directory('brand'),
+                                TextInput::make('data.subtitle')->label('Sur-titre (ex: La Maison)'),
+                                RichEditor::make('data.title')->label('Grand Titre')->required(),
+                                FileUpload::make('data.image_url')
+                                    ->label('Image de fond (Hero couverture)')
+                                    ->helperText('Photo plein écran d\'artisanat ou de souliers')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->directory('brand'),
                             ])
                             ->visible(fn (\Filament\Forms\Get $get) => $get('type') === 'hero'),
                             
                         Forms\Components\Group::make()
                             ->schema([
                                 Select::make('data.image_position')
+                                    ->label('Position de l\'image')
                                     ->options([
-                                        'left' => 'Gauche',
-                                        'right' => 'Droite',
+                                        'left' => 'Image à gauche / Texte à droite',
+                                        'right' => 'Texte à gauche / Image à droite',
                                     ])
                                     ->default('right')
                                     ->required(),
-                                TextInput::make('data.subtitle')->label('Sur-titre'),
+                                TextInput::make('data.subtitle')->label('Sur-titre (ex: Notre Philosophie, Notre Histoire...)'),
                                 RichEditor::make('data.title')->label('Titre')->required(),
-                                RichEditor::make('data.content')->label('Contenu (Texte)')->required(),
-                                TextInput::make('data.quote')->label('Citation (Optionnel)'),
-                                FileUpload::make('data.image_url')->label('Image d\'illustration')->image()->directory('brand'),
+                                RichEditor::make('data.content')->label('Texte descriptif')->required(),
+                                TextInput::make('data.quote')->label('Citation marquante (Optionnel)'),
+                                FileUpload::make('data.image_url')
+                                    ->label('Image d\'illustration de la section')
+                                    ->helperText('Photo du geste artisanal, cuir ou création')
+                                    ->image()
+                                    ->imageEditor()
+                                    ->directory('brand'),
                             ])
                             ->visible(fn (\Filament\Forms\Get $get) => $get('type') === 'text_image'),
                             
                         Forms\Components\Group::make()
                             ->schema([
                                 Repeater::make('data.items')
-                                    ->label('Boîtes de valeurs')
+                                    ->label('Cartes de valeurs et savoir-faire')
                                     ->schema([
-                                        Textarea::make('text')->required()->label('Texte de la valeur'),
+                                        Textarea::make('text')->required()->label('Texte de la valeur / engagement'),
                                     ])
-                                    ->defaultItems(4)
+                                    ->defaultItems(3)
                             ])
                             ->visible(fn (\Filament\Forms\Get $get) => $get('type') === 'values'),
                     ])
                     ->collapsible()
-                    ->itemLabel(fn (array $state): ?string => $state['type'] ?? null)
+                    ->itemLabel(function (array $state): ?string {
+                        $type = $state['type'] ?? '';
+                        $title = strip_tags($state['data']['title'] ?? '');
+                        $sub = $state['data']['subtitle'] ?? '';
+                        if ($type === 'hero') return "Hero : " . ($title ?: 'En-tête');
+                        if ($type === 'text_image') return "Section : " . ($sub ? "$sub - $title" : ($title ?: 'Texte & Image'));
+                        if ($type === 'values') return "Section : Nos Valeurs";
+                        return $type;
+                    })
                     ->columnSpanFull(),
             ])
             ->statePath('data');
     }
 
-        public function submit(): void
+    public function submit(): void
     {
         $settings = BrandSetting::first() ?? new BrandSetting();
         $state = $this->form->getState();
-        foreach ($settings->getTranslatableAttributes() as $attr) {
-            if (array_key_exists($attr, $state)) {
-                $settings->setTranslation($attr, ($this->activeLocale ?: 'fr'), $state[$attr]);
-                unset($state[$attr]);
+        $locale = $this->activeLocale ?: 'fr';
+
+        $contentBlocks = $state['content_blocks'] ?? [];
+
+        $settings->setTranslation('content_blocks', $locale, $contentBlocks);
+
+        // Also ensure images are shared to other locale if that locale has no image specified
+        $otherLocale = $locale === 'fr' ? 'en' : 'fr';
+        $otherBlocks = $settings->getTranslation('content_blocks', $otherLocale, false) ?: [];
+        
+        if (is_array($otherBlocks) && is_array($contentBlocks)) {
+            foreach ($contentBlocks as $i => $block) {
+                if (!empty($block['data']['image_url']) && isset($otherBlocks[$i]['data']) && empty($otherBlocks[$i]['data']['image_url'])) {
+                    $otherBlocks[$i]['data']['image_url'] = $block['data']['image_url'];
+                }
             }
+            $settings->setTranslation('content_blocks', $otherLocale, $otherBlocks);
         }
-        $settings->fill($state);
+
         $settings->save();
 
+        Cache::forget('site_brand_settings_fr');
+        Cache::forget('site_brand_settings_en');
+        Cache::forget('site_brand_settings');
+
         Notification::make()
-            ->title('Sauvegardé avec succès')
+            ->title('Page Savoir-Faire & Maison sauvegardée avec succès')
             ->success()
             ->send();
     }
@@ -144,4 +187,3 @@ class ManageBrand extends Page implements HasForms
         return filament('spatie-laravel-translatable')->getDefaultLocales();
     }
 }
-
