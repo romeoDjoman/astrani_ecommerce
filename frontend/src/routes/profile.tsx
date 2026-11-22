@@ -1,4 +1,5 @@
 import { Outlet, createFileRoute, Link, redirect } from '@tanstack/react-router'
+import { useEffect } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { User, Lock, MapPin, Package } from 'lucide-react'
 
@@ -16,6 +17,10 @@ export const Route = createFileRoute('/profile')({
 
 function ProfileLayout() {
   const { user } = useAuthStore()
+
+  useEffect(() => {
+    document.title = "Astrani | Mon Compte";
+  }, []);
 
   return (
     <div className="min-h-screen pt-32 pb-24 px-6 md:px-10 bg-cream">

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
@@ -42,6 +43,14 @@ function PromotionDetail() {
       return res.json();
     },
   });
+
+  useEffect(() => {
+    if (promo?.title) {
+      document.title = `Astrani | ${getLocalizedText(promo.title, language)}`;
+    } else {
+      document.title = language === 'en' ? "Astrani | Special Offer" : "Astrani | Offre Privilège";
+    }
+  }, [promo?.title, language]);
 
   if (isLoading) return <div className="min-h-screen bg-cream pt-32 flex justify-center text-espresso"><div className="animate-spin rounded-none h-8 w-8 border-b-2 border-espresso"></div></div>;
   if (error || !promo) return <div className="min-h-screen bg-cream pt-32 text-center text-espresso"><p className="text-2xl font-serif mb-6">Promotion introuvable.</p><Link to="/promotions" className="mt-8 inline-block bg-espresso text-cream px-8 py-4 text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-cognac transition-colors rounded-none">Retour aux promotions</Link></div>;

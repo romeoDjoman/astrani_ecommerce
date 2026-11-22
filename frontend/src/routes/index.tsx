@@ -20,8 +20,8 @@ function Index() {
   return (
     <div className="bg-background text-foreground">
       <Helmet>
-        <title>ASTRANI | Le Luxe Ivoirien à l'État Pur</title>
-        <meta name="description" content="Découvrez ASTRANI, la maison de luxe qui réinvente l'élégance ivoirienne. Collections exclusives de chaussures et accessoires." />
+        <title>Astrani | Chaussures &amp; Mocassins en Cuir Artisanal de Côte d'Ivoire</title>
+        <meta name="description" content="Découvrez Astrani : mocassins, tennis et souliers d'exception en cuir véritable, fabriqués artisanalement en Côte d'Ivoire." />
       </Helmet>
       <Hero />
       <Marquee />

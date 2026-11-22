@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
@@ -32,6 +33,11 @@ const getLocalizedText = (text: any, lang: string) => {
 
 function PromotionsIndex() {
   const { language } = useConfigStore();
+
+  useEffect(() => {
+    document.title = language === 'en' ? "Astrani | Special Offers" : "Astrani | Offres & Privilèges";
+  }, [language]);
+
   const { data: promotions, isLoading } = useQuery<Promotion[]>({
     queryKey: ['promotions', language],
     queryFn: async () => {

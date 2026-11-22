@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { Loader2 } from 'lucide-react'
 import 'react-phone-number-input/style.css'
@@ -13,6 +13,10 @@ export const Route = createFileRoute('/profile/')({
 
 function ProfileInfo() {
   const { user, setUser } = useAuthStore()
+
+  useEffect(() => {
+    document.title = "Astrani | Mes Informations";
+  }, []);
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState('')
   const [error, setError] = useState('')

@@ -56,8 +56,8 @@ function CollectionPage() {
   const navigate = useNavigate();
   const { category: navCategory } = Route.useSearch();
   
-  const title = `ASTRANI | Collection ${navCategory ? navCategory : ''}`;
-  const description = `Découvrez notre collection ${navCategory ? navCategory : ''} de chaussures de luxe ASTRANI.`;
+  const title = navCategory ? `Astrani | Collection ${navCategory}` : "Astrani | La Collection";
+  const description = `Découvrez notre collection ${navCategory ? navCategory : ''} de mocassins, tennis et souliers en cuir artisanal Astrani, façonnés en Côte d'Ivoire.`;
 
   const { products } = Route.useLoaderData();
   const { formatPrice, currency, rates } = useConfigStore();

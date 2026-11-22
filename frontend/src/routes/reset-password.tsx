@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate, Link } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { SiteNav } from '@/components/site-nav'
 import { API_URL } from '../lib/api';
 
@@ -17,6 +17,10 @@ function ResetPassword() {
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    document.title = "Astrani | Réinitialiser le mot de passe";
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

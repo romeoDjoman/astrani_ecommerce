@@ -22,6 +22,10 @@ function ProfileOrders() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    document.title = "Astrani | Mes Commandes";
+  }, []);
+
+  useEffect(() => {
     const fetchOrders = async () => {
       try {
         const token = useAuthStore.getState().token

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useEffect } from 'react'
 import { SiteNav } from '@/components/site-nav'
 
 export const Route = createFileRoute('/verify-email-notice')({
@@ -6,6 +7,9 @@ export const Route = createFileRoute('/verify-email-notice')({
 })
 
 function VerifyEmailNotice() {
+  useEffect(() => {
+    document.title = "Astrani | Vérifiez votre email";
+  }, []);
   return (
     <div className="min-h-screen bg-cream flex flex-col text-espresso">
       <SiteNav />

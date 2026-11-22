@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { Loader2 } from 'lucide-react'
 import { API_URL } from '../../lib/api';
@@ -13,6 +13,10 @@ function ProfileSecurity() {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState('')
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    document.title = "Astrani | Sécurité";
+  }, []);
 
   const [formData, setFormData] = useState({
     current_password: '',

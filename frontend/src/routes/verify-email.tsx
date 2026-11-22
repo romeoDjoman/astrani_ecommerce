@@ -14,6 +14,10 @@ function VerifyEmail() {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
+    document.title = "Astrani | Vérification de l'adresse email";
+  }, []);
+
+  useEffect(() => {
     const verify = async () => {
       if (!search.token) {
         setStatus('error')

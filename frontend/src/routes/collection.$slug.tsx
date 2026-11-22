@@ -23,14 +23,14 @@ export const Route = createFileRoute("/collection/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Modèle introuvable — ASTRANI" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Modèle introuvable | Astrani" }, { name: "robots", content: "noindex" }] };
     }
     const p = loaderData.product;
     return {
       meta: [
-        { title: `${p.name} — Mocassin · ASTRANI` },
+        { title: `${p.name} | Astrani` },
         { name: "description", content: p.description },
-        { property: "og:title", content: `${p.name} — ASTRANI` },
+        { property: "og:title", content: `${p.name} | Astrani` },
         { property: "og:description", content: p.description },
         { property: "og:image", content: p.packshot_url ?? "" },
         { name: "twitter:image", content: p.packshot_url ?? "" },
@@ -60,7 +60,7 @@ function ProductPage() {
   const { t } = useTranslation();
   const { product } = Route.useLoaderData() as { product: Product };
   
-  const title = `${product.name} — Mocassin · ASTRANI`;
+  const title = `${product.name} | Astrani`;
   const description = product.description;
 
   const { formatPrice } = useConfigStore();
@@ -121,7 +121,7 @@ function ProductPage() {
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta property="og:title" content={`${product.name} — ASTRANI`} />
+        <meta property="og:title" content={`${product.name} | Astrani`} />
         <meta property="og:description" content={description} />
         {product.packshot_url && <meta property="og:image" content={product.packshot_url} />}
         {product.packshot_url && <meta name="twitter:image" content={product.packshot_url} />}

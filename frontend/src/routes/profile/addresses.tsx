@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuthStore } from '@/store/auth'
 import { Loader2 } from 'lucide-react'
 import { API_URL } from '../../lib/api';
@@ -14,6 +14,10 @@ function ProfileAddresses() {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState('')
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    document.title = "Astrani | Mes Adresses";
+  }, []);
 
   // Default structure for addresses
   const defaultAddresses = user?.addresses || {

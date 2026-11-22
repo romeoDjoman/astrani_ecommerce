@@ -23,6 +23,10 @@ function OrderDetails() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    document.title = `Astrani | Commande #${id}`;
+  }, [id]);
+
+  useEffect(() => {
     const fetchOrder = async () => {
       try {
         const token = useAuthStore.getState().token
