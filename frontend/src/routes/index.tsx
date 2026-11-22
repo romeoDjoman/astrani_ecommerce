@@ -94,51 +94,51 @@ function Hero() {
   const prevSlide = () => setCurrentSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
 
   return (
-    <section className="relative min-h-[92vh] md:min-h-screen w-full overflow-hidden bg-background flex flex-col justify-end md:justify-center">
-      {slides.map((slide: any, index: number) => {
-        const isActive = index === currentSlideIndex;
-        const defaultHeroList = [heroImg, heroImg2];
-        const rawMedia = slide.media_url;
-        const isOldOrEmpty = !rawMedia || rawMedia === '' || rawMedia.includes('hero-moccasin') || rawMedia.includes('hero-moccasin2');
-        const mediaSrc = isOldOrEmpty
-          ? (defaultSlides[index]?.media_url || defaultHeroList[index % defaultHeroList.length] || heroImg)
-          : (rawMedia.startsWith('hero/') ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${rawMedia}` : rawMedia);
+    <section className="relative w-full overflow-hidden bg-background flex flex-col md:min-h-screen md:justify-center">
+      {/* Visual Slider: on mobile, generous natural height so moccasins are fully visible; on desktop, right side full height */}
+      <div className="relative w-full h-[54vh] sm:h-[58vh] md:absolute md:inset-y-0 md:right-0 md:w-[62%] lg:w-[60%] xl:w-[58%] md:h-full overflow-hidden">
+        {slides.map((slide: any, index: number) => {
+          const isActive = index === currentSlideIndex;
+          const defaultHeroList = [heroImg, heroImg2];
+          const rawMedia = slide.media_url;
+          const isOldOrEmpty = !rawMedia || rawMedia === '' || rawMedia.includes('hero-moccasin') || rawMedia.includes('hero-moccasin2');
+          const mediaSrc = isOldOrEmpty
+            ? (defaultSlides[index]?.media_url || defaultHeroList[index % defaultHeroList.length] || heroImg)
+            : (rawMedia.startsWith('hero/') ? `${import.meta.env.VITE_STORAGE_URL || 'http://localhost:8000/storage'}/${rawMedia}` : rawMedia);
 
-        return (
-          <div 
-            key={`media-${index}`} 
-            className={`absolute inset-x-0 top-0 h-[48vh] sm:h-[50vh] md:h-full md:left-auto md:right-0 md:w-[62%] lg:w-[60%] xl:w-[58%] transition-opacity duration-1000 ease-in-out ${isActive ? "opacity-100 z-0" : "opacity-0 -z-10"}`}
-          >
-            {slide.type === 'video' ? (
-              <video 
-                src={mediaSrc} 
-                autoPlay 
-                loop 
-                muted 
-                playsInline 
-                className="w-full h-full object-cover object-bottom md:object-[center_70%]" 
-              />
-            ) : (
-              <img
-                src={mediaSrc}
-                alt={`Astrani Hero ${index + 1}`}
-                className="w-full h-full object-cover object-bottom md:object-[center_70%]"
-              />
-            )}
+          return (
+            <div 
+              key={`media-${index}`} 
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${isActive ? "opacity-100 z-0" : "opacity-0 -z-10"}`}
+            >
+              {slide.type === 'video' ? (
+                <video 
+                  src={mediaSrc} 
+                  autoPlay 
+                  loop 
+                  muted 
+                  playsInline 
+                  className="w-full h-full object-cover object-bottom md:object-[center_70%]" 
+                />
+              ) : (
+                <img
+                  src={mediaSrc}
+                  alt={`Astrani Hero ${index + 1}`}
+                  className="w-full h-full object-cover object-bottom md:object-[center_70%]"
+                />
+              )}
 
-            {/* Subtle bottom fade on mobile into the cream background */}
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background to-transparent md:hidden pointer-events-none" />
+              {/* Soft feather blend on mobile bottom edge into cream background */}
+              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent md:hidden pointer-events-none" />
 
-            {/* Elegant feather blend on the left edge of the image on desktop */}
-            <div className="hidden md:block absolute inset-y-0 left-0 w-24 lg:w-40 bg-gradient-to-r from-background via-background/60 to-transparent pointer-events-none" />
-          </div>
-        );
-      })}
-
-      {/* Mobile-only background fill */}
-      <div className="absolute inset-x-0 bottom-0 h-[56vh] bg-background md:hidden -z-10" />
+              {/* Elegant feather blend on the left edge of the image on desktop */}
+              <div className="hidden md:block absolute inset-y-0 left-0 w-24 lg:w-40 bg-gradient-to-r from-background via-background/60 to-transparent pointer-events-none" />
+            </div>
+          );
+        })}
+      </div>
       
-      {/* Navigation Arrows */}
+      {/* Navigation Arrows (Desktop / Tablet) */}
       <div 
         className="absolute z-20 top-1/2 left-2 md:left-6 -translate-y-1/2 cursor-pointer p-2 hover:bg-black/10 rounded-full transition-colors hidden sm:block"
         onClick={prevSlide}
@@ -154,16 +154,17 @@ function Hero() {
         <ChevronRight size={36} strokeWidth={1.5} className="text-espresso/70 hover:text-espresso transition-colors" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-12 lg:px-16 py-6 sm:py-12 md:py-28">
+      {/* Content Section: below image on mobile, left column on desktop */}
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 sm:px-8 md:px-12 lg:px-16 pt-5 pb-8 md:py-28">
         <div className="relative grid">
           {slides.map((slide: any, index: number) => (
             <div
               key={`content-${index}`}
               className={`col-start-1 row-start-1 max-w-lg lg:max-w-xl transition-all duration-1000 ease-in-out ${
                 index === currentSlideIndex ? "opacity-100 translate-y-0 z-10 pointer-events-auto" : "opacity-0 translate-y-4 -z-10 pointer-events-none"
-              } bg-cream/92 backdrop-blur-md p-6 sm:p-8 md:p-0 md:bg-transparent md:backdrop-blur-none border border-espresso/10 md:border-none shadow-sm md:shadow-none`}
+              }`}
             >
-              <div className="flex items-center gap-3 mb-4">
+              <div className="flex items-center gap-3 mb-3 md:mb-4">
                 <span className="w-8 h-px bg-accent"></span>
                 <p className="text-[11px] uppercase tracking-[0.3em] text-espresso/80 font-medium">
                   {slide.subtitle}
@@ -171,19 +172,19 @@ function Hero() {
               </div>
 
               <h1 
-                className="font-serif text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-[4.25rem] leading-[1.08] text-espresso [&>em]:text-accent drop-shadow-sm"
+                className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[4.25rem] leading-[1.1] text-espresso [&>em]:text-accent drop-shadow-sm"
                 dangerouslySetInnerHTML={{ __html: slide.title || '' }}
               />
 
-              <p className="mt-5 text-sm md:text-base text-espresso/85 leading-relaxed max-w-md font-light">
+              <p className="mt-4 md:mt-5 text-sm md:text-base text-espresso/85 leading-relaxed max-w-md font-light">
                 {slide.description}
               </p>
 
               {/* Full button CTA + Secondary CTA */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-6 md:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <Link 
                   to={slide.cta_url || "/collection"} 
-                  className="bg-espresso text-cream hover:bg-cognac px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-md hover:shadow-lg inline-flex items-center gap-3 group"
+                  className="bg-espresso text-cream hover:bg-cognac px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 shadow-md hover:shadow-lg inline-flex items-center justify-center gap-3 group text-center"
                 >
                   <span>{slide.cta_label || t('home.hero.cta', 'Découvrir la collection')}</span>
                   <span className="transition-transform group-hover:translate-x-1">→</span>
@@ -191,33 +192,33 @@ function Hero() {
 
                 <Link 
                   to="/la-marque" 
-                  className="border border-espresso/40 text-espresso hover:border-espresso hover:bg-espresso/5 px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-colors"
+                  className="border border-espresso/40 text-espresso hover:border-espresso hover:bg-espresso/5 px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-colors text-center"
                 >
                   {t('home.hero.cta_secondary', 'Notre histoire')}
                 </Link>
               </div>
+
+              {/* Position Indicators (Mobile in flow, Desktop absolute) */}
+              <div className="mt-6 md:mt-0 md:absolute md:bottom-8 md:left-12 lg:left-16 z-20 flex items-center gap-2.5">
+                {slides.map((_: any, idx: number) => (
+                  <button
+                    key={idx}
+                    onClick={() => setCurrentSlideIndex(idx)}
+                    aria-label={`Aller à la diapositive ${idx + 1}`}
+                    className={`h-1 transition-all duration-500 ${
+                      idx === currentSlideIndex 
+                        ? "w-8 bg-accent" 
+                        : "w-3 bg-espresso/25 hover:bg-espresso/50"
+                    }`}
+                  />
+                ))}
+                <span className="text-[10px] tracking-widest text-espresso/70 ml-2 font-mono font-medium">
+                  0{currentSlideIndex + 1} / 0{slides.length}
+                </span>
+              </div>
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Position Indicators */}
-      <div className="absolute bottom-8 left-6 md:left-20 z-20 flex items-center gap-2.5">
-        {slides.map((_: any, idx: number) => (
-          <button
-            key={idx}
-            onClick={() => setCurrentSlideIndex(idx)}
-            aria-label={`Aller à la diapositive ${idx + 1}`}
-            className={`h-1 transition-all duration-500 ${
-              idx === currentSlideIndex 
-                ? "w-8 bg-accent" 
-                : "w-3 bg-espresso/25 hover:bg-espresso/50"
-            }`}
-          />
-        ))}
-        <span className="text-[10px] tracking-widest text-espresso/70 ml-2 font-mono font-medium">
-          0{currentSlideIndex + 1} / 0{slides.length}
-        </span>
       </div>
     </section>
   );

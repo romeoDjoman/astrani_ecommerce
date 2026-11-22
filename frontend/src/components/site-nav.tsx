@@ -36,6 +36,39 @@ export function SiteNav() {
   const [collectionOpen, setCollectionOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  // Smart mobile scroll: hide on scroll down, reveal on scroll up
+  useEffect(() => {
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY;
+
+          // Always visible near top of page (or iOS rubber-band)
+          if (currentScrollY <= 50) {
+            setNavVisible(true);
+          } else if (currentScrollY > lastScrollY && currentScrollY - lastScrollY > 6) {
+            // Scrolling down -> hide navbar on mobile
+            setNavVisible(false);
+          } else if (currentScrollY < lastScrollY && lastScrollY - currentScrollY > 6) {
+            // Scrolling up -> reveal navbar on mobile
+            setNavVisible(true);
+          }
+
+          setLastScrollY(currentScrollY);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
 
   // Close mobile menu on Escape key
   useEffect(() => {
@@ -60,9 +93,13 @@ export function SiteNav() {
     };
   }, [mobileMenuOpen]);
 
+  const isVisibleOnMobile = navVisible || mobileMenuOpen;
+
   return (
     <>
-      <header className="fixed top-0 z-50 w-full backdrop-blur-xl bg-cream/80 border-b border-espresso/10 transition-all duration-300">
+      <header className={`fixed top-0 z-50 w-full backdrop-blur-xl bg-cream/80 border-b border-espresso/10 transition-transform duration-300 ease-in-out ${
+        isVisibleOnMobile ? "translate-y-0" : "-translate-y-full md:translate-y-0"
+      }`}>
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 md:px-12 py-3.5 md:py-4">
           <div className="flex items-center gap-6">
             <button
