@@ -88,7 +88,6 @@ export function Footer() {
     { title: "Boutique", links: [
       { label: t('footer.all_collection', 'All Collection'), url: "/collection" }, 
       { label: t('footer.men_loafers', 'Men Loafers'), url: "/collection?category=homme" }, 
-      { label: t('footer.women_loafers', 'Women Loafers'), url: "/collection?category=femme" }, 
       { label: t('footer.my_cart', 'My Cart'), action: toggleCart }, 
     ]},
     { title: "The House", links: [
@@ -105,15 +104,14 @@ export function Footer() {
     { title: "Boutique", links: [
       { label: t('footer.all_collection', 'Toute la collection'), url: "/collection" }, 
       { label: t('footer.men_loafers', 'Mocassins Homme'), url: "/collection?category=homme" }, 
-      { label: t('footer.women_loafers', 'Mocassins Femme'), url: "/collection?category=femme" }, 
-      { label: t('footer.my_cart', 'Mon Panier'), action: toggleCart }, 
+      { label: t('footer.my_cart', 'Suivre mon panier'), action: toggleCart }, 
     ]},
     { title: "La Maison", links: [
       { label: t('footer.our_story', 'Notre histoire'), url: "/la-marque" }, 
       { label: t('footer.craftsmanship', 'Le Savoir-Faire'), url: "/la-marque" }, 
-      { label: t('footer.contact_us', 'Contact'), url: "/contact" }
+      { label: t('footer.contact_us', 'Nous contacter'), url: "/contact" }
     ]},
-    { title: "Aide & Service", links: [
+    { title: "Aide & Services", links: [
       { label: t('footer.suivi_commande', 'Suivi de commande'), url: "/suivi-commande" },
       { label: t('footer.size_guide', 'Guide des tailles'), url: "/guide-des-tailles" },
       { label: t('footer.shipping_returns', 'Livraison & Retours'), url: "/cgv" },
@@ -138,11 +136,21 @@ export function Footer() {
     { label: t('footer.terms', 'Conditions Générales de Vente'), url: "/cgv" },
   ];
 
-  const description = settings?.brand_description || defaultDescription;
-  const copyright = settings?.copyright_text || defaultCopyright;
-  const columns = settings?.columns_data || defaultColumns;
-  const socials = settings?.social_links || defaultSocials;
-  const bottomLinks = settings?.bottom_links || defaultBottomLinks;
+  // Detect if remote API returned the obsolete 2024 initial mockup seed (Pages utiles / 2024)
+  const isLegacyColumns = settings?.columns_data?.some((col: any) => 
+    col.title === 'Pages utiles' || col.title === 'Maison' || col.title === 'Service'
+  );
+  const isLegacyCopyright = settings?.copyright_text?.includes('2024');
+  const isLegacyDescription = settings?.brand_description?.includes('du Black Excellence');
+  const isLegacyBottomLinks = settings?.bottom_links?.some((bl: any) => 
+    bl.label === 'Confidentialité' || bl.label === 'Cookies' || bl.label === 'CGV'
+  );
+
+  const description = (!isLegacyDescription && settings?.brand_description) ? settings.brand_description : defaultDescription;
+  const copyright = (!isLegacyCopyright && settings?.copyright_text) ? settings.copyright_text : defaultCopyright;
+  const columns = (!isLegacyColumns && settings?.columns_data && settings.columns_data.length > 0) ? settings.columns_data : defaultColumns;
+  const socials = (settings?.social_links && settings.social_links.length > 0) ? settings.social_links : defaultSocials;
+  const bottomLinks = (!isLegacyBottomLinks && settings?.bottom_links && settings.bottom_links.length > 0) ? settings.bottom_links : defaultBottomLinks;
 
   const getSocialIcon = (platform: string) => {
     const name = platform.toLowerCase();
@@ -228,13 +236,15 @@ export function Footer() {
               </a>
             ))}
           </div>
-          <div className="flex flex-wrap justify-center gap-6">
-            {bottomLinks.map((bl: any) => (
-              <Link key={bl.label} to={bl.url} className="hover:text-cognac transition-colors">
-                {bl.label}
-              </Link>
-            ))}
-            <a href="https://api.group-astrani.com/admin" target="_blank" rel="noopener noreferrer" className="hover:text-cognac transition-colors">
+          <div className="flex flex-col items-center md:items-end gap-2">
+            <div className="flex flex-wrap justify-center gap-6">
+              {bottomLinks.map((bl: any) => (
+                <Link key={bl.label} to={bl.url} className="hover:text-cognac transition-colors">
+                  {bl.label}
+                </Link>
+              ))}
+            </div>
+            <a href="https://api.group-astrani.com/admin" target="_blank" rel="noopener noreferrer" className="hover:text-cognac transition-colors opacity-60 text-[9px]">
               {t('footer.admin', 'Administration')}
             </a>
           </div>
