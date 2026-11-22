@@ -21,7 +21,17 @@ function Login() {
   const setToken = useAuthStore((state) => state.setToken);
   const setUser = useAuthStore((state) => state.setUser);
   const navigate = useNavigate();
-  const search = Route.useSearch<{ redirect?: string }>();
+  const search = Route.useSearch<{ redirect?: string; error?: string; verified?: string }>();
+
+  const [notification, setNotification] = useState<string | null>(() => {
+    if (search.error === 'google_login_failed') {
+      return "L'authentification avec Google a échoué. Veuillez réessayer.";
+    }
+    if (search.verified === '1') {
+      return "Votre compte a été activé avec succès. Vous pouvez vous connecter.";
+    }
+    return null;
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,6 +71,13 @@ function Login() {
       <main className="flex-grow flex items-center justify-center pt-32 pb-24 px-6 md:px-10">
         <div className="w-full max-w-md bg-cream p-10 md:p-14 border border-espresso/10">
           <h1 className="text-3xl md:text-4xl font-serif text-center mb-10 text-espresso">Connexion</h1>
+          {notification && (
+            <div className={`p-4 mb-6 text-xs text-center border ${
+              search.error ? 'bg-red-50/50 text-red-600 border-red-200' : 'bg-emerald-50/80 text-emerald-800 border-emerald-300'
+            }`}>
+              {notification}
+            </div>
+          )}
           {error && <div className="bg-red-50/50 text-red-500 border border-red-200 p-4 mb-6 text-sm text-center">{error}</div>}
           <form onSubmit={handleSubmit} className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">

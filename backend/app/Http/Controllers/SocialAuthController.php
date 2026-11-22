@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use App\Mail\WelcomeEmail;
 
 class SocialAuthController extends Controller
 {
@@ -22,37 +23,54 @@ class SocialAuthController extends Controller
         try {
             $googleUser = Socialite::driver('google')->stateless()->user();
             
-            $user = User::where('email', $googleUser->email)->first();
+            $email = strtolower(trim($googleUser->email ?? ''));
+            if (empty($email)) {
+                $email = $googleUser->id . '@google.com';
+            }
+
+            // If a soft-deleted account exists with this email, restore it
+            User::onlyTrashed()->where('email', $email)->restore();
+            $user = User::where('email', $email)->first();
+
+            $isNewUser = false;
 
             if ($user) {
-                // Update google_id if not set
-                if (!$user->google_id) {
-                    $user->update(['google_id' => $googleUser->id]);
-                }
+                // Link Google account and ensure email is marked verified
+                $user->update([
+                    'google_id' => $googleUser->id,
+                    'email_verified_at' => $user->email_verified_at ?? now(),
+                ]);
             } else {
-                // Create new user
-                $nameParts = explode(' ', $googleUser->name, 2);
-                $firstname = $nameParts[0] ?? 'Unknown';
-                $lastname = $nameParts[1] ?? 'Unknown';
+                $isNewUser = true;
+                $nameParts = explode(' ', $googleUser->name ?? '', 2);
+                $firstname = !empty($nameParts[0]) ? $nameParts[0] : 'Client';
+                $lastname = !empty($nameParts[1]) ? $nameParts[1] : 'Astrani';
                 
                 $user = User::create([
                     'firstname' => $firstname,
                     'lastname' => $lastname,
-                    'email' => $googleUser->email ?? $googleUser->id . '@google.com',
+                    'email' => $email,
                     'google_id' => $googleUser->id,
-                    'password' => null, // Password can be null for social login
-                    // 'profile_picture' => $googleUser->avatar
+                    'email_verified_at' => now(), // Google identity is pre-verified by Google
+                    'password' => null,
                 ]);
+
+                // Send official welcome email on first registration via Google
+                try {
+                    Mail::to($user)->send(new WelcomeEmail($user));
+                } catch (\Throwable $e) {
+                    Log::error('Error sending Google welcome email: ' . $e->getMessage());
+                }
             }
 
             $token = $user->createToken('auth_token')->plainTextToken;
 
-            $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000');
-            return redirect($frontendUrl . '/auth/callback?token=' . $token);
+            $frontendUrl = env('FRONTEND_URL', 'https://group-astrani.com');
+            return redirect($frontendUrl . '/auth/callback?token=' . $token . '&is_new=' . ($isNewUser ? '1' : '0'));
 
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error('Google Login Error: ' . $e->getMessage());
-            $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000');
+            Log::error('Google Login Error: ' . $e->getMessage());
+            $frontendUrl = env('FRONTEND_URL', 'https://group-astrani.com');
             return redirect($frontendUrl . '/login?error=google_login_failed');
         }
     }

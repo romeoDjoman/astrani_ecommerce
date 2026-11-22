@@ -2,10 +2,9 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -15,15 +14,13 @@ class WelcomeEmail extends Mailable
     use Queueable, SerializesModels;
 
     public $user;
-    public $verificationUrl;
 
     /**
      * Create a new message instance.
      */
-    public function __construct(\App\Models\User $user, string $verificationUrl = null)
+    public function __construct(User $user)
     {
         $this->user = $user;
-        $this->verificationUrl = $verificationUrl;
     }
 
     /**
@@ -32,7 +29,7 @@ class WelcomeEmail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Bienvenue chez Astrani !',
+            subject: 'Bienvenue chez Astrani — L\'Excellence du Cuir Artisanal',
         );
     }
 
@@ -43,13 +40,15 @@ class WelcomeEmail extends Mailable
     {
         return new Content(
             view: 'emails.welcome',
+            with: [
+                'user' => $this->user,
+                'shopUrl' => env('FRONTEND_URL', 'https://group-astrani.com') . '/collection',
+            ],
         );
     }
 
     /**
      * Get the attachments for the message.
-     *
-     * @return array<int, Attachment>
      */
     public function attachments(): array
     {

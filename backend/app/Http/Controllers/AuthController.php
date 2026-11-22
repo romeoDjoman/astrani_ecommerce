@@ -41,6 +41,7 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
+            'message' => 'Votre compte a été créé avec succès. Un email de confirmation vous a été envoyé.',
             'user' => $user,
             'access_token' => $token,
             'token_type' => 'Bearer',

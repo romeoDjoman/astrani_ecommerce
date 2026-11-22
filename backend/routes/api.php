@@ -28,12 +28,13 @@ Route::get('/auth/google/callback', [\App\Http\Controllers\SocialAuthController:
 
 Route::get('/email/verify/{id}/{hash}', [\App\Http\Controllers\VerificationController::class, 'verify'])->name('verification.verify');
 
+Route::middleware('throttle:6,1')->group(function () {
+    Route::post('/email/verification-notification', [\App\Http\Controllers\VerificationController::class, 'resend']);
+});
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'me']);
-
-    // Email Verification Resend
-    Route::post('/email/verification-notification', [\App\Http\Controllers\VerificationController::class, 'resend']);
 
     // Profile Management
     Route::put('/user/profile', [\App\Http\Controllers\UserController::class, 'updateProfile']);

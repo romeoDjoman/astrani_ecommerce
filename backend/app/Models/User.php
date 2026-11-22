@@ -82,8 +82,15 @@ class User extends Authenticatable implements HasName, MustVerifyEmail, Filament
             ]
         );
 
-        $frontendUrl = env('FRONTEND_URL', 'http://localhost:3000') . '/verify-email?token=' . urlencode($verifyUrl);
+        $frontendUrl = env('FRONTEND_URL', 'https://group-astrani.com') . '/verify-email?token=' . urlencode($verifyUrl);
 
-        \Illuminate\Support\Facades\Mail::to($this)->send(new \App\Mail\WelcomeEmail($this, $frontendUrl));
+        \Illuminate\Support\Facades\Mail::to($this)->send(new \App\Mail\VerifyEmailMail($this, $frontendUrl));
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $resetUrl = env('FRONTEND_URL', 'https://group-astrani.com') . '/reset-password?token=' . $token . '&email=' . urlencode($this->getEmailForPasswordReset());
+
+        \Illuminate\Support\Facades\Mail::to($this)->send(new \App\Mail\ResetPasswordMail($this, $resetUrl));
     }
 }
