@@ -15,6 +15,15 @@ if (!rootElement.innerHTML) {
   
   const checkMaintenance = async () => {
     let isMaintenance = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
+    if (!isMaintenance) {
+      root.render(
+        <HelmetProvider>
+          <RouterProvider router={router} />
+        </HelmetProvider>
+      )
+      return
+    }
+
     const allowedIps = [
       '85.171.86.29',   // User / client IP
       '176.173.33.249', // User current public IP
