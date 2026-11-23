@@ -77,25 +77,25 @@
     "craft": {
       "subtitle": "The House",
       "title": "The excellence of <br/><em class=\"text-accent\">heritage.</em>",
-      "desc": "ASTRANI values African craftsmanship and know-how, through authentic creations that blend timeless elegance with our cultural heritage.",
+      "desc": "Astrani celebrates African craftsmanship through authentic creations blending timeless elegance with rich cultural heritage.",
       "discover": "Discover the Brand"
     },
     "heritage": {
-      "subtitle": "The ASTRANI Promise",
-      "quote": "« We offer more than refined products: a history, an emotion, and the opportunity to embody excellence. »",
+      "subtitle": "The Astrani Promise",
+      "quote": "« We offer more than refined creations: a story, an emotion, and the opportunity to embody excellence. »",
       "author": "— Paul & André, founders"
     },
     "hero": {
       "subtitle": "The Astrani Heritage",
       "title": "The embodiment of <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
-      "desc": "Authentic creations that blend timeless elegance with African cultural heritage, crafted to sublimate your journey.",
+      "desc": "Exceptional loafers, sneakers, and leather footwear crafted by master artisans in Côte d'Ivoire, uniting contemporary elegance and African heritage.",
       "cta": "Discover the collection",
       "cta_secondary": "Our story"
     },
     "hero2": {
       "subtitle": "Unique Know-How",
       "title": "The art of <br class='hidden md:block'/><em class='text-accent'>Material</em>.",
-      "desc": "Leather rigorously selected and handcrafted by our master artisans to ensure absolute comfort and durability.",
+      "desc": "Rigorously selected full-grain leathers, hand-shaped by master artisans to ensure flexibility, distinction, and absolute durability.",
       "cta": "See craftsmanship",
       "cta_secondary": "Craftsmanship"
     }
@@ -175,7 +175,7 @@
   },
   "cookie_banner": {
     "title": "Respecting Your Privacy",
-    "desc": "Maison ASTRANI uses essential cookies for shopping functionality (cart, security) and anonymous audience analytics to refine your experience. You can accept or decline non-essential cookies.",
+    "desc": "Maison Astrani uses essential cookies for shopping functionality (cart, security) and anonymous audience analytics to refine your experience. You can accept or decline non-essential cookies.",
     "accept_all": "Accept All",
     "decline": "Decline",
     "learn_more": "Learn more",

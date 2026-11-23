@@ -62,7 +62,7 @@ class PartnerPageSeeder extends Seeder
                             'data' => [
                                 'subtitle' => 'RÉSEAU & COLLABORATIONS',
                                 'title' => 'L\'histoire de nos partenariats',
-                                'content' => '<p>ASTRANI collabore avec des organisations et des institutions d\'excellence qui partagent nos valeurs d\'élégance, d\'artisanat haut de gamme et d\'impact. Notre réseau constitue le pilier de nos initiatives stratégiques et culturelles.</p><p>Le <strong>African Business Club</strong> est notre partenaire principal pour la promotion du savoir-faire africain et du luxe émergent à l\'international.</p>',
+                                'content' => '<p>Astrani collabore avec des organisations et des institutions d\'excellence qui partagent nos valeurs d\'élégance, d\'artisanat haut de gamme et d\'impact. Notre réseau constitue le pilier de nos initiatives stratégiques et culturelles.</p><p>Le <strong>African Business Club</strong> est notre partenaire principal pour la promotion du savoir-faire africain et de nos créations artisanales à l\'international.</p>',
                                 'image_position' => 'right',
                             ]
                         ],

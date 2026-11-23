@@ -12,12 +12,12 @@ class FooterSettingSeeder extends Seeder
         FooterSetting::truncate();
         FooterSetting::create([
             'brand_description' => [
-                'fr' => "L'incarnation de la Black Excellence. Maison de souliers d'exception alliant cuirs nobles et héritage culturel africain.",
-                'en' => "The embodiment of Black Excellence. Exceptional footwear house combining noble leathers and African cultural heritage.",
+                'fr' => "Maison de souliers d'exception : mocassins, tennis et souliers en cuir façonnés artisanalement en Côte d'Ivoire.",
+                'en' => "Exceptional footwear house: handmade leather loafers, sneakers, and shoes crafted in Côte d'Ivoire.",
             ],
             'copyright_text' => [
-                'fr' => '© ' . date('Y') . ' ASTRANI SARL. Tous droits réservés.',
-                'en' => '© ' . date('Y') . ' ASTRANI LLC. All rights reserved.',
+                'fr' => '© ' . date('Y') . ' Astrani SARL. Tous droits réservés.',
+                'en' => '© ' . date('Y') . ' Astrani LLC. All rights reserved.',
             ],
             'columns_data' => [
                 'fr' => [

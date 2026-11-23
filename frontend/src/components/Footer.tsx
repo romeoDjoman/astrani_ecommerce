@@ -78,11 +78,11 @@ export function Footer() {
   };
 
   const defaultDescription = i18n.language === 'en'
-    ? "The embodiment of Black Excellence. Exceptional footwear house combining noble leathers and African cultural heritage."
-    : "L'incarnation de la Black Excellence. Maison de souliers d'exception alliant cuirs nobles et héritage culturel africain.";
+    ? "The embodiment of Black Excellence. Exceptional footwear house: handmade leather loafers, sneakers, and shoes crafted in Côte d'Ivoire."
+    : "L'incarnation de la Black Excellence. Maison de souliers d'exception : mocassins, tennis et souliers en cuir façonnés artisanalement en Côte d'Ivoire.";
   const defaultCopyright = i18n.language === 'en'
-    ? `© ${new Date().getFullYear()} ASTRANI LLC. All rights reserved.`
-    : `© ${new Date().getFullYear()} ASTRANI SARL. Tous droits réservés.`;
+    ? `© ${new Date().getFullYear()} Astrani LLC. All rights reserved.`
+    : `© ${new Date().getFullYear()} Astrani SARL. Tous droits réservés.`;
   
   const defaultColumns = i18n.language === 'en' ? [
     { title: "Boutique", links: [

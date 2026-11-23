@@ -77,25 +77,25 @@
     "craft": {
       "subtitle": "La Maison",
       "title": "L'excellence de <br/><em class=\"text-accent\">l'héritage.</em>",
-      "desc": "ASTRANI valorise l'artisanat et le savoir-faire africain, à travers des créations authentiques qui marient l'élégance intemporelle à notre héritage culturel.",
+      "desc": "Astrani valorise l'artisanat et le savoir-faire africain à travers des créations authentiques qui marient l'élégance intemporelle à notre héritage culturel.",
       "discover": "Découvrir la Marque"
     },
     "heritage": {
-      "subtitle": "La Promesse ASTRANI",
-      "quote": "« Nous offrons plus que des produits raffinés : une histoire, une émotion et l’occasion d’incarner l'excellence. »",
+      "subtitle": "La Promesse Astrani",
+      "quote": "« Nous offrons plus que des créations raffinées : une histoire, une émotion et l'occasion d'incarner l'excellence. »",
       "author": "— Paul & André, fondateurs"
     },
     "hero": {
       "subtitle": "L'Héritage Astrani",
       "title": "L'incarnation de la <br class='hidden md:block'/><em class='text-accent'>Black Excellence</em>.",
-      "desc": "Mocassins et souliers d'exception façonnés dans des cuirs nobles italiens par nos maîtres artisans, célébrant l'élégance contemporaine et l'héritage culturel africain.",
+      "desc": "Mocassins, tennis et souliers d'exception en cuir véritable, façonnés artisanalement en Côte d'Ivoire par nos maîtres artisans, célébrant l'élégance contemporaine et l'artisanat d'art africain.",
       "cta": "Découvrir la collection",
       "cta_secondary": "Notre histoire"
     },
     "hero2": {
       "subtitle": "Savoir-Faire Unique",
       "title": "L'art de la <br class='hidden md:block'/><em class='text-accent'>Matière</em>.",
-      "desc": "Des cuirs pleine fleur rigoureusement sélectionnés et travaillés à la main pour garantir souplesse, distinction et durabilité absolue.",
+      "desc": "Des cuirs pleine fleur rigoureusement sélectionnés et façonnés à la main pour garantir souplesse, distinction et durabilité absolue.",
       "cta": "Découvrir la collection",
       "cta_secondary": "L'artisanat"
     }
@@ -175,7 +175,7 @@
   },
   "cookie_banner": {
     "title": "Respect de votre vie privée",
-    "desc": "La Maison ASTRANI utilise des cookies indispensables au fonctionnement de la boutique (panier, sécurité) et des traceurs anonymisés de mesure d'audience pour parfaire votre expérience. Vous pouvez accepter ou refuser les cookies facultatifs.",
+    "desc": "La Maison Astrani utilise des cookies indispensables au fonctionnement de la boutique (panier, sécurité) et des traceurs anonymisés de mesure d'audience pour parfaire votre expérience. Vous pouvez accepter ou refuser les cookies facultatifs.",
     "accept_all": "Tout accepter",
     "decline": "Refuser",
     "learn_more": "En savoir plus",

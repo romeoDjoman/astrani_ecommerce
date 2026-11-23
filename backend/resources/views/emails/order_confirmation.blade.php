@@ -33,7 +33,7 @@
 
     <div style="text-align: center; margin-bottom: 30px;">
         <h1 style="font-family: serif; letter-spacing: 2px; margin: 0;">ASTRANI</h1>
-        <p style="color: #777; margin: 5px 0;">Maison de Maroquinerie</p>
+        <p style="color: #777; margin: 5px 0;">Maison de Souliers &bull; Côte d'Ivoire</p>
     </div>
 
     <p>{{ $trans['hello'] }} <strong>{{ $order->billing_prenom }}</strong>,</p>
@@ -63,7 +63,7 @@
 
     <div style="text-align: center; margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px; font-size: 12px; color: #777;">
         <p>{{ $trans['team'] }}</p>
-        <p>Contact: contact@astrani.com</p>
+        <p>Contact: contact@group-astrani.com</p>
     </div>
 
 </body>

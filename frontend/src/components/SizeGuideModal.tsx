@@ -118,14 +118,14 @@ export function SizeGuideModal({
                     <li>Place your bare foot on a blank sheet of paper.</li>
                     <li>Draw a mark at your heel and another at the tip of your longest toe.</li>
                     <li>Measure the exact distance between the two lines in centimeters.</li>
-                    <li>Refer to the chart above to select your perfect ASTRANI size.</li>
+                    <li>Refer to the chart above to select your perfect Astrani size.</li>
                   </>
                 ) : (
                   <>
                     <li>Placez votre pied nu sur une feuille de papier vierge.</li>
                     <li>Tracez un trait au niveau de votre talon et un autre au bout de votre orteil le plus long.</li>
                     <li>Mesurez la distance entre les deux traits en centimètres.</li>
-                    <li>Référez-vous au tableau ci-dessus pour trouver votre pointure ASTRANI.</li>
+                    <li>Référez-vous au tableau ci-dessus pour trouver votre pointure Astrani.</li>
                   </>
                 )}
               </ol>

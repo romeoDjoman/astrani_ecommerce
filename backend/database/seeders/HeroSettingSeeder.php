@@ -18,7 +18,7 @@ class HeroSettingSeeder extends Seeder
                         'media_url' => '',
                         'subtitle' => 'SAVOIR-FAIRE UNIQUE',
                         'title' => "L'art de la <br/><em class=\"text-accent\">Matière</em>.",
-                        'description' => 'Des cuirs pleine fleur rigoureusement sélectionnés et travaillés à la main par nos maîtres artisans pour garantir souplesse, distinction et durabilité absolue.',
+                        'description' => 'Des cuirs pleine fleur rigoureusement sélectionnés et façonnés à la main par nos maîtres artisans en Côte d\'Ivoire, pour garantir souplesse, distinction et durabilité absolue.',
                         'cta_label' => 'Découvrir la collection',
                         'cta_url' => '/collection',
                     ],
@@ -27,7 +27,7 @@ class HeroSettingSeeder extends Seeder
                         'media_url' => '',
                         'subtitle' => 'L\'Héritage Astrani',
                         'title' => "L'incarnation de la <br/><em class=\"text-accent\">Black Excellence</em>.",
-                        'description' => 'Mocassins et souliers d\'exception façonnés dans des cuirs nobles italiens par nos maîtres artisans, célébrant l\'élégance contemporaine et l\'héritage culturel africain.',
+                        'description' => 'Mocassins, tennis et souliers d\'exception en cuir véritable, façonnés artisanalement en Côte d\'Ivoire par nos maîtres artisans, célébrant l\'élégance contemporaine et l\'artisanat d\'art africain.',
                         'cta_label' => 'Découvrir la collection',
                         'cta_url' => '/collection',
                     ]
@@ -47,7 +47,7 @@ class HeroSettingSeeder extends Seeder
                         'media_url' => '',
                         'subtitle' => 'The Astrani Heritage',
                         'title' => "The embodiment of <br/><em class=\"text-accent\">Black Excellence</em>.",
-                        'description' => 'Exceptional loafers and footwear hand-crafted in noble Italian leathers by master artisans, bridging contemporary elegance with African cultural heritage.',
+                        'description' => 'Exceptional loafers, sneakers, and leather footwear crafted by master artisans in Côte d\'Ivoire, uniting contemporary elegance and African heritage.',
                         'cta_label' => 'Explore the collection',
                         'cta_url' => '/collection',
                     ]

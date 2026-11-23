@@ -401,7 +401,7 @@ function Craft() {
         <FadeIn direction="up" className="order-1 md:order-2">
           <img 
             src={imageUrl} 
-            alt={savoirFaire?.title ? savoirFaire.title.replace(/(<([^>]+)>)/gi, "") : "L'artisanat ASTRANI"} 
+            alt={savoirFaire?.title ? savoirFaire.title.replace(/(<([^>]+)>)/gi, "") : "L'artisanat Astrani"} 
             width={1400} 
             height={1600} 
             loading="lazy" 

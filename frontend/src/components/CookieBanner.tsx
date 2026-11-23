@@ -50,7 +50,7 @@ export function CookieBanner() {
       </div>
 
       <p className="text-xs text-cream/75 leading-relaxed font-light mb-6">
-        {t('cookie_banner.desc', "La Maison ASTRANI utilise des cookies indispensables au fonctionnement de la boutique (panier, sécurité) et des traceurs anonymisés de mesure d'audience pour parfaire votre expérience. Vous pouvez accepter ou refuser les cookies facultatifs.")}
+        {t('cookie_banner.desc', "La Maison Astrani utilise des cookies indispensables au fonctionnement de la boutique (panier, sécurité) et des traceurs anonymisés de mesure d'audience pour parfaire votre expérience. Vous pouvez accepter ou refuser les cookies facultatifs.")}
       </p>
 
       <div className="flex flex-col sm:flex-row gap-3">

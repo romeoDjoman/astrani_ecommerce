@@ -11,11 +11,11 @@ class BrandSettingSeeder extends Seeder
     {
         BrandSetting::truncate();
 
-        $frHeroContent = 'Nous croyons que l\'excellence réside dans l\'authenticité et l\'originalité. Pour nos clients, que nous appelons nos « Astres » car ils rayonnent par leur élégance et leur singularité, nous concevons des pièces qui transcendent les tendances éphémères et offrent un morceau d\'Afrique dans chaque création. Notre promesse : des souliers d\'une qualité supérieure, une histoire inspirante et l\'occasion d\'incarner la « Black Excellence ».';
+        $frHeroContent = 'Nous croyons que l\'excellence réside dans l\'authenticité et l\'originalité. Pour nos clients, que nous appelons nos « Astres » car ils rayonnent par leur élégance et leur singularité, nous concevons des créations qui transcendent les tendances éphémères et offrent un morceau d\'Afrique dans chaque confection. Notre promesse : des souliers d\'une qualité supérieure, une histoire inspirante et l\'occasion d\'incarner la « Black Excellence ».';
 
-        $frVisionContent = 'ASTRANI est le résultat d\'une volonté profonde de promouvoir la « Black Excellence », afin de rendre hommage à la Terre Mère, notre chère Afrique, en valorisant son savoir-faire d\'exception sur la scène internationale. Nous aspirons à devenir une référence majeure du soulier haut de gamme et un modèle entrepreneurial de « success-story made by Africa ».';
+        $frVisionContent = 'Astrani est le résultat d\'une volonté profonde de promouvoir la « Black Excellence », afin de rendre hommage à la Terre Mère, notre chère Afrique, en valorisant son savoir-faire d\'exception sur la scène internationale. Nous aspirons à devenir une référence majeure du soulier haut de gamme et un modèle entrepreneurial de « success-story made by Africa ».';
 
-        $frHistoireContent = 'ASTRANI est l\'histoire de deux juristes africains, Paul et André, qui, animés par leur passion pour l\'élégance et leur désir de valoriser l\'artisanat africain, ont créé une maison de souliers mêlant tradition et modernité. De leur parcours académique à Paris est née une amitié solide et une vision partagée.';
+        $frHistoireContent = 'Astrani est l\'histoire de deux juristes africains, Paul et André, qui, animés par leur passion pour l\'élégance et leur désir de valoriser l\'artisanat africain, ont fondé une maison de souliers mêlant tradition et modernité. De leur parcours académique à Paris est née une amitié solide et une vision partagée.';
 
         $enHeroContent = 'We believe that true excellence lies in authenticity and originality. For our clients, whom we proudly call our "Stars" as they radiate elegance and distinction, we craft pieces that transcend ephemeral trends and offer a piece of Africa in every creation. Our promise: superior quality footwear, an inspiring story, and the opportunity to embody "Black Excellence".';
 
@@ -37,7 +37,7 @@ class BrandSettingSeeder extends Seeder
                 'data' => [
                     'image_position' => 'right',
                     'subtitle' => 'Notre Philosophie',
-                    'title' => 'Chez ASTRANI',
+                    'title' => 'Chez Astrani',
                     'content' => '<p>' . $frHeroContent . '</p>',
                     'quote' => null,
                     'image_url' => 'brand/philosophie-craft.jpg',
