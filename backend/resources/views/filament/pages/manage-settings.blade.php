@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <form wire:submit="submit">
+    <form wire:submit="save">
         {{ $this->form }}
 
         <div class="mt-6">

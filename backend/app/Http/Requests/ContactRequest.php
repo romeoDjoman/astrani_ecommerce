@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\SiteSetting;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ContactRequest extends FormRequest
 {
@@ -16,7 +18,7 @@ class ContactRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'subject' => 'required|string|max:255',
+            'subject' => ['required', 'string', 'max:255', Rule::in(data_get(SiteSetting::current(), 'contact.subjects', []))],
             'message' => 'required|string|max:5000',
         ];
     }

@@ -22,13 +22,19 @@ class CheckoutRequest extends FormRequest
             'currency' => 'nullable|string|in:FCFA,EUR,USD,GBP,XOF',
             'locale' => 'nullable|string|in:fr,en',
             'promo_code' => 'nullable|string|max:50',
-            'billing_address' => 'nullable|array',
-            'billing_address.line1' => 'nullable|string|max:255',
-            'billing_address.city' => 'nullable|string|max:255',
+            'payment_provider' => 'nullable|string|in:cinetpay,jeko',
+            'jeko_payment_method' => 'nullable|string|in:wave,orange,mtn,moov,djamo,jeko',
+            'billing_address' => 'required|array',
+            'billing_address.line1' => 'required|string|max:255',
+            'billing_address.city' => 'required|string|max:255',
             'billing_address.postal_code' => 'nullable|string|max:20',
-            'billing_address.country' => 'nullable|string|max:100',
-            'billing_address.phone' => 'nullable|string|max:20',
-            'shipping_address' => 'nullable|array',
+            'billing_address.country' => 'required|string|max:100',
+            'billing_address.phone' => 'required|string|max:30',
+            'shipping_address' => 'required|array',
+            'shipping_address.line1' => 'required|string|max:255',
+            'shipping_address.city' => 'required|string|max:255',
+            'shipping_address.country' => 'required|string|max:100',
+            'shipping_address.postal_code' => 'nullable|string|max:20',
         ];
     }
 
@@ -41,6 +47,8 @@ class CheckoutRequest extends FormRequest
             'items.*.product_id.exists' => 'Un produit n\'existe plus dans notre catalogue.',
             'items.*.quantity.min' => 'La quantité minimale est de 1.',
             'items.*.quantity.max' => 'La quantité maximale par article est de 10.',
+            'shipping_address.line1.required' => 'L’adresse de livraison est obligatoire.',
+            'billing_address.line1.required' => 'L’adresse de facturation est obligatoire.',
         ];
     }
 }

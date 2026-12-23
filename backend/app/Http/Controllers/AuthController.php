@@ -34,6 +34,7 @@ class AuthController extends Controller
 
         try {
             event(new \Illuminate\Auth\Events\Registered($user));
+            Mail::to($user)->send(new WelcomeEmail($user));
         } catch (\Exception $e) {
             \Illuminate\Support\Facades\Log::error('Error sending emails: ' . $e->getMessage());
         }

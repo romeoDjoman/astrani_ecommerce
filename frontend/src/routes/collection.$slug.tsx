@@ -84,6 +84,17 @@ function ProductPage() {
   };
 
   const { language } = useConfigStore();
+  const { data: siteSettings } = useQuery({
+    queryKey: ["siteSettings"],
+    queryFn: async () => {
+      const { apiFetch } = await import("@/lib/api");
+      const response = await apiFetch("/settings/site");
+      if (!response.ok) throw new Error("Unable to load site settings");
+      return response.json();
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+  const productSettings = siteSettings?.product;
 
   const perks = product.perks_data && product.perks_data.length > 0 ? product.perks_data : [
     { title: language === 'en' ? "Complimentary Delivery" : "Livraison offerte", description: language === 'en' ? "On all orders" : "Dès 300 000 FCFA", icon: "truck" },
@@ -205,10 +216,6 @@ function ProductPage() {
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description) }} 
               />
               
-              <p className="text-sm text-espresso/80 leading-relaxed mt-4">
-                {product.story}
-              </p>
-
               {/* Color selector */}
               {product.couleurs && product.couleurs.length > 0 && (
                 <div className="mt-12">
@@ -240,12 +247,12 @@ function ProductPage() {
                 <div className="mt-12">
                   <div className="flex items-baseline justify-between mb-5">
                     <p className="text-[10px] uppercase tracking-[0.3em] text-espresso/50 font-medium">{t('product.size')}</p>
-                    <button 
+                    {productSettings?.show_size_guide && <button
                       onClick={(e) => { e.preventDefault(); setShowSizeGuide(true); }}
                       className="text-[10px] uppercase tracking-[0.25em] text-cognac hover:text-espresso transition-colors"
                     >
                       {t('product.size_guide')}
-                    </button>
+                    </button>}
                   </div>
                   <div className="grid grid-cols-4 md:grid-cols-6 gap-2">
                     {product.tailles.map((s) => (
@@ -282,20 +289,27 @@ function ProductPage() {
                       ? t('product.add_to_cart_price', { price: formatPrice(product.price) })
                       : t('product.add_to_cart_no_size')}
                 </button>
-                <a
-                  href={product.whatsapp_link || `https://wa.me/22500000000?text=${encodeURIComponent(
-                    t('product.whatsapp_message', { name: product.name, size: size || t('product.size_unspecified'), price: formatPrice(product.price) })
-                  )}`}
+                {productSettings?.whatsapp_enabled !== false && <a
+                  href={(() => {
+                    const template = productSettings?.whatsapp_message || 'Bonjour ASTRANI, je souhaite commander le produit suivant : {product}, référence {reference}, taille {size}, couleur {color}, au prix de {price}. Pourriez-vous me renseigner sur sa disponibilité ? {url}';
+                    const message = template.replaceAll('{product}', product.name).replaceAll('{reference}', product.reference || String(product.id)).replaceAll('{size}', size || t('product.size_unspecified')).replaceAll('{color}', selectedColor || '—').replaceAll('{price}', formatPrice(product.price)).replaceAll('{url}', window.location.href);
+                    const number = String(productSettings?.whatsapp_number || '+33627048985').replace(/\D/g, '');
+                    return product.whatsapp_link || `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+                  })()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-4 border border-espresso/20 text-espresso text-xs font-medium uppercase tracking-[0.3em] flex items-center justify-center gap-3 hover:bg-espresso/5 transition-colors rounded-none"
                 >
                   <MessageCircle size={16} strokeWidth={1} />
                   {t('product.order_whatsapp')}
-                </a>
+                </a>}
               </div>
 
               <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-espresso/10 pt-10 text-[10px] uppercase tracking-[0.2em] text-espresso/50">
+                {productSettings?.show_free_delivery && <div className="flex flex-col items-start">
+                  <Icons.Truck size={20} className="mb-3 text-espresso/70" strokeWidth={1} />
+                  <div>{productSettings?.free_delivery_text || t('product.free_delivery', 'Livraison offerte')}</div>
+                </div>}
                 {perks.map((perk, i) => {
                   const pascalName = perk.icon ? perk.icon.split('-').map((p: string) => p.charAt(0).toUpperCase() + p.slice(1)).join('') : '';
                   const IconComponent = (Icons as any)[pascalName] || Icons.CheckCircle;
