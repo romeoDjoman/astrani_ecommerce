@@ -172,6 +172,14 @@ export function SiteNav() {
                     </span>
                   </Link>
                   <Link
+                    to="/collection"
+                    search={{ category: "mixte" }}
+                    onClick={() => setCollectionOpen(false)}
+                    className="py-3 px-4 hover:bg-bone hover:text-cognac text-espresso transition-colors relative group"
+                  >
+                    <span className="relative inline-block">Mixte<span className="absolute bottom-0 left-0 w-0 h-[1px] bg-cognac transition-all duration-300 group-hover:w-full"></span></span>
+                  </Link>
+                  <Link
                     to="/promotions"
                     onClick={() => setCollectionOpen(false)}
                     className="py-3 px-4 hover:bg-bone hover:text-cognac text-espresso transition-colors relative group"
@@ -357,6 +365,14 @@ export function SiteNav() {
                 activeProps={{ className: "text-cognac" }}
               >
                 {t('nav.femme')}
+              </Link>
+              <Link
+                to="/collection"
+                search={{ category: "mixte" }}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-lg font-serif tracking-widest text-espresso hover:text-cognac transition-colors"
+              >
+                Mixte
               </Link>
               <Link
                 to="/promotions"

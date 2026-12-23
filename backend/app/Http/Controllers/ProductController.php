@@ -88,9 +88,7 @@ class ProductController extends Controller
                 'name' => $article->nom ?: $article->getTranslation('nom', 'fr', false),
                 'tagline' => $article->marque,
                 'desc' => $article->description ?: $article->getTranslation('description', 'fr', false),
-                'story' => app()->getLocale() === 'en' 
-                    ? "Added on " . $article->date_ajout?->format('m/d/Y')
-                    : "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
+                'reference' => (string) $article->id,
                 'price' => $article->prix,
                 'stock' => $article->stock,
                 'mainImage' => $packshotUrl,
@@ -168,9 +166,7 @@ class ProductController extends Controller
             'name' => $article->nom ?: $article->getTranslation('nom', 'fr', false),
             'tagline' => $article->marque,
             'desc' => $article->description ?: $article->getTranslation('description', 'fr', false),
-            'story' => app()->getLocale() === 'en' 
-                ? "Added on " . $article->date_ajout?->format('m/d/Y')
-                : "Produit ajouté le " . $article->date_ajout?->format('d/m/Y'),
+            'reference' => (string) $article->id,
             'price' => $article->prix,
             'stock' => $article->stock,
             'mainImage' => $packshotUrl,

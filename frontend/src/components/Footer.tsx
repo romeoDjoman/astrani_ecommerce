@@ -5,23 +5,23 @@ import { useQuery } from "@tanstack/react-query";
 
 const Linkedin = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-    <rect width="4" height="12" x="2" y="9"/>
-    <circle cx="4" cy="4" r="2"/>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect width="4" height="12" x="2" y="9" />
+    <circle cx="4" cy="4" r="2" />
   </svg>
 );
 
 const Facebook = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
   </svg>
 );
 
 const Instagram = (props: React.SVGProps<SVGSVGElement>) => (
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
   </svg>
 );
 
@@ -83,39 +83,51 @@ export function Footer() {
   const defaultCopyright = i18n.language === 'en'
     ? `© ${new Date().getFullYear()} Astrani LLC. All rights reserved.`
     : `© ${new Date().getFullYear()} Astrani SARL. Tous droits réservés.`;
-  
+
   const defaultColumns = i18n.language === 'en' ? [
-    { title: "Boutique", links: [
-      { label: t('footer.all_collection', 'All Collection'), url: "/collection" }, 
-      { label: t('footer.men_loafers', 'Men Loafers'), url: "/collection?category=homme" }, 
-      { label: t('footer.my_cart', 'My Cart'), action: toggleCart }, 
-    ]},
-    { title: "The House", links: [
-      { label: t('footer.our_story', 'Our Story'), url: "/la-marque" }, 
-      { label: t('footer.craftsmanship', 'Craftsmanship'), url: "/la-marque" }, 
-      { label: t('footer.contact_us', 'Contact Us'), url: "/contact" }
-    ]},
-    { title: "Help & Services", links: [
-      { label: t('footer.suivi_commande', 'Order Tracking'), url: "/suivi-commande" },
-      { label: t('footer.size_guide', 'Size Guide'), url: "/guide-des-tailles" },
-      { label: t('footer.shipping_returns', 'Shipping & Returns'), url: "/cgv" },
-    ]},
+    {
+      title: "Boutique", links: [
+        { label: t('footer.all_collection', 'All Collection'), url: "/collection" },
+        { label: t('footer.men_loafers', 'Men Loafers'), url: "/collection?category=homme" },
+        { label: t('footer.my_cart', 'My Cart'), action: toggleCart },
+      ]
+    },
+    {
+      title: "The House", links: [
+        { label: t('footer.our_story', 'Our Story'), url: "/la-marque" },
+        { label: t('footer.craftsmanship', 'Craftsmanship'), url: "/la-marque" },
+        { label: t('footer.contact_us', 'Contact Us'), url: "/contact" }
+      ]
+    },
+    {
+      title: "Help & Services", links: [
+        { label: t('footer.suivi_commande', 'Order Tracking'), url: "/suivi-commande" },
+        { label: t('footer.size_guide', 'Size Guide'), url: "/guide-des-tailles" },
+        { label: t('footer.shipping_returns', 'Shipping & Returns'), url: "/cgv" },
+      ]
+    },
   ] : [
-    { title: "Boutique", links: [
-      { label: t('footer.all_collection', 'Toute la collection'), url: "/collection" }, 
-      { label: t('footer.men_loafers', 'Mocassins Homme'), url: "/collection?category=homme" }, 
-      { label: t('footer.my_cart', 'Suivre mon panier'), action: toggleCart }, 
-    ]},
-    { title: "La Maison", links: [
-      { label: t('footer.our_story', 'Notre histoire'), url: "/la-marque" }, 
-      { label: t('footer.craftsmanship', 'Le Savoir-Faire'), url: "/la-marque" }, 
-      { label: t('footer.contact_us', 'Nous contacter'), url: "/contact" }
-    ]},
-    { title: "Aide & Services", links: [
-      { label: t('footer.suivi_commande', 'Suivi de commande'), url: "/suivi-commande" },
-      { label: t('footer.size_guide', 'Guide des tailles'), url: "/guide-des-tailles" },
-      { label: t('footer.shipping_returns', 'Livraison & Retours'), url: "/cgv" },
-    ]},
+    {
+      title: "Boutique", links: [
+        { label: t('footer.all_collection', 'Toute la collection'), url: "/collection" },
+        { label: t('footer.men_loafers', 'Mocassins Homme'), url: "/collection?category=homme" },
+        { label: t('footer.my_cart', 'Suivre mon panier'), action: toggleCart },
+      ]
+    },
+    {
+      title: "La Maison", links: [
+        { label: t('footer.our_story', 'Notre histoire'), url: "/la-marque" },
+        { label: t('footer.craftsmanship', 'Le Savoir-Faire'), url: "/la-marque" },
+        { label: t('footer.contact_us', 'Nous contacter'), url: "/contact" }
+      ]
+    },
+    {
+      title: "Aide & Services", links: [
+        { label: t('footer.suivi_commande', 'Suivi de commande'), url: "/suivi-commande" },
+        { label: t('footer.size_guide', 'Guide des tailles'), url: "/guide-des-tailles" },
+        { label: t('footer.shipping_returns', 'Livraison & Retours'), url: "/cgv" },
+      ]
+    },
   ];
 
   const defaultSocials = [
@@ -137,12 +149,12 @@ export function Footer() {
   ];
 
   // Detect if remote API returned the obsolete 2024 initial mockup seed (Pages utiles / 2024)
-  const isLegacyColumns = settings?.columns_data?.some((col: any) => 
+  const isLegacyColumns = settings?.columns_data?.some((col: any) =>
     col.title === 'Pages utiles' || col.title === 'Maison' || col.title === 'Service'
   );
   const isLegacyCopyright = settings?.copyright_text?.includes('2024');
   const isLegacyDescription = settings?.brand_description?.includes('du Black Excellence');
-  const isLegacyBottomLinks = settings?.bottom_links?.some((bl: any) => 
+  const isLegacyBottomLinks = settings?.bottom_links?.some((bl: any) =>
     bl.label === 'Confidentialité' || bl.label === 'Cookies' || bl.label === 'CGV'
   );
 
@@ -184,16 +196,16 @@ export function Footer() {
                 {t('footer.discount_desc', 'Inscrivez-vous pour découvrir en avant-première nos créations artisanales et éditions limitées.')}
               </p>
               <form onSubmit={handleNewsletterSubmit} className="flex border-b border-cream/30 relative transition-colors focus-within:border-cognac">
-                <input 
-                  type="email" 
-                  placeholder={t('footer.newsletter_placeholder')} 
+                <input
+                  type="email"
+                  placeholder={t('footer.newsletter_placeholder')}
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="flex-1 bg-transparent py-3 text-sm placeholder:text-cream/40 focus:outline-none text-cream" 
+                  className="flex-1 bg-transparent py-3 text-sm placeholder:text-cream/40 focus:outline-none text-cream"
                 />
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   disabled={isSubmitting}
                   className="text-xs uppercase tracking-[0.2em] px-4 hover:text-[#d4af37] transition-colors disabled:opacity-50 font-medium"
                 >

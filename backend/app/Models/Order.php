@@ -14,6 +14,7 @@ class Order extends Model
         'tracking_number', 'session_id', 'user_id', 'order_date',
         'billing_name', 'billing_prenom', 'billing_email', 'billing_phone',
         'shipping_address', 'delivery_point_id', 'payment_method', 'payment_details',
+        'payment_provider', 'transaction_reference', 'amount_paid',
         'mobile_number', 'order_subtotal', 'order_discount', 'discount_amount',
         'shipping_cost', 'order_total', 'promo_code', 'status',
         'currency', 'exchange_rate', 'locale',

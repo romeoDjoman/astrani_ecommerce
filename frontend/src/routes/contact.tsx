@@ -56,6 +56,10 @@ interface ContactSettings {
   };
 }
 
+interface SiteSettings {
+  contact?: { subjects?: string[]; privacy_notice?: string; privacy_url?: string };
+}
+
 function ContactPage() {
   const { t, i18n } = useTranslation();
 
@@ -68,6 +72,15 @@ function ContactPage() {
     queryFn: async () => {
       const res = await apiFetch(`/settings/contact`);
       if (!res.ok) throw new Error('Failed to fetch contact settings');
+      return res.json();
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+  const { data: siteSettings } = useQuery<SiteSettings>({
+    queryKey: ['site-settings'],
+    queryFn: async () => {
+      const res = await apiFetch('/settings/site');
+      if (!res.ok) throw new Error('Failed to fetch site settings');
       return res.json();
     },
     staleTime: 5 * 60 * 1000,
@@ -108,7 +121,7 @@ function ContactPage() {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData(prev => ({
       ...prev,
       [e.target.id]: e.target.value
@@ -159,15 +172,23 @@ function ContactPage() {
               </div>
               <div className="flex flex-col gap-2">
                 <label htmlFor="subject" className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">{settings.form_data.subject_label}</label>
-                <input 
-                  type="text" 
+                <select
                   id="subject" 
                   required 
                   value={formData.subject}
                   onChange={handleChange}
                   className="border-b border-espresso/20 bg-transparent py-4 text-espresso focus:outline-none focus:border-espresso transition-colors rounded-none"
-                />
+                >
+                  <option value="">Sélectionnez un sujet</option>
+                  {(siteSettings?.contact?.subjects || []).map((subject) => <option key={subject} value={subject}>{subject}</option>)}
+                </select>
               </div>
+              {siteSettings?.contact?.privacy_notice && (
+                <p className="text-xs leading-relaxed text-espresso/60">
+                  {siteSettings.contact.privacy_notice}{' '}
+                  <a className="underline underline-offset-2 hover:text-cognac" href={siteSettings.contact.privacy_url || '/politique-confidentialite'}>En savoir plus</a>
+                </p>
+              )}
               <div className="flex flex-col gap-2">
                 <label htmlFor="message" className="text-[10px] uppercase tracking-[0.2em] text-espresso/60">{settings.form_data.message_label}</label>
                 <textarea 

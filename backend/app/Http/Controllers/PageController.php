@@ -11,7 +11,7 @@ class PageController extends Controller
 {
     public function show($slug)
     {
-        $page = Page::where('slug', $slug)->firstOrFail();
+        $page = Page::where('slug', $slug)->where('is_published', true)->firstOrFail();
         
         $locale = app()->getLocale() ?: 'fr';
         $title = $page->getTranslation('title', $locale, false);

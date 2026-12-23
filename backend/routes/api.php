@@ -58,6 +58,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/checkout', [CheckoutController::class, 'createSession']);
     Route::post('/checkout/verify', [CheckoutController::class, 'verifyPayment']);
+    Route::get('/checkout/status/{trackingNumber}', [CheckoutController::class, 'status']);
 });
 
 Route::get('/products', [ProductController::class, 'index']);
@@ -85,11 +86,13 @@ Route::get('/settings/promo', [PromoSettingsController::class, 'index']);
 Route::get('/settings/reassurance', [ReassuranceSettingsController::class, 'index']);
 Route::get('/settings/footer', [FooterSettingsController::class, 'index']);
 Route::get('/settings/contact', [ContactSettingsController::class, 'index']);
+Route::get('/settings/site', [\App\Http\Controllers\Api\SiteSettingsController::class, 'index']);
 Route::get('/settings/home-collection', [App\Http\Controllers\Api\HomeCollectionSettingController::class, 'index']);
 Route::get('/settings/partners', [App\Http\Controllers\Api\PartnerSettingController::class, 'index']);
 Route::get('/settings/brand', [\App\Http\Controllers\Api\BrandSettingsController::class, 'index']);
 Route::get('/settings/home-savoir-faire', [\App\Http\Controllers\Api\HomeSavoirFaireSettingController::class, 'index']);
 Route::post('/webhooks/cinetpay', [CheckoutController::class, 'webhook']);
+Route::post('/webhooks/jeko', [CheckoutController::class, 'jekoWebhook']);
 
 Route::get('/config', function () {
     return response()->json([

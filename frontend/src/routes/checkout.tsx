@@ -6,6 +6,8 @@ import { useCartStore } from "@/store/cart";
 import { useConfigStore } from "@/store/config";
 import { useTranslation } from "react-i18next";
 import { FadeIn } from "@/components/FadeIn";
+import { useQuery } from "@tanstack/react-query";
+import { apiFetch } from "@/lib/api";
 
 export const Route = createFileRoute("/checkout")({
   component: Checkout,
@@ -54,6 +56,15 @@ function Checkout() {
   const { currency, formatPrice, language } = useConfigStore();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { data: siteSettings } = useQuery({
+    queryKey: ['site-settings'],
+    queryFn: async () => {
+      const response = await apiFetch('/settings/site');
+      if (!response.ok) throw new Error('Unable to load site settings');
+      return response.json();
+    },
+    staleTime: 5 * 60 * 1000,
+  });
 
   useEffect(() => {
     if (!user || !token) {
@@ -67,6 +78,9 @@ function Checkout() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [step, setStep] = useState(1);
+  const [paymentProvider, setPaymentProvider] = useState<'jeko' | 'cinetpay'>('cinetpay');
+  const [jekoPaymentMethod, setJekoPaymentMethod] = useState('wave');
 
   // Billing
   const [billingAddress, setBillingAddress] = useState(user?.address || "");
@@ -77,10 +91,10 @@ function Checkout() {
 
   // Shipping
   const [sameAsBilling, setSameAsBilling] = useState(true);
-  const [shippingAddress, setShippingAddress] = useState("");
-  const [shippingCity, setShippingCity] = useState("");
-  const [shippingPostalCode, setShippingPostalCode] = useState("");
-  const [shippingCountry, setShippingCountry] = useState("FR");
+  const [shippingAddress, setShippingAddress] = useState(user?.address || "");
+  const [shippingCity, setShippingCity] = useState(user?.city || "");
+  const [shippingPostalCode, setShippingPostalCode] = useState(user?.postal_code || "");
+  const [shippingCountry, setShippingCountry] = useState(user?.country || "FR");
 
   // Promo
   const [promoCode, setPromoCode] = useState("");
@@ -134,16 +148,18 @@ function Checkout() {
         items,
         currency,
         locale: language,
-        billing_address: {
+        payment_provider: paymentProvider,
+        jeko_payment_method: paymentProvider === 'jeko' ? jekoPaymentMethod : undefined,
+        shipping_address: {
           line1: billingAddress,
           city: billingCity,
           postal_code: billingPostalCode,
           country: billingCountry,
           phone: billingPhone,
         },
-        shipping_address: sameAsBilling
-          ? { line1: billingAddress, city: billingCity, postal_code: billingPostalCode, country: billingCountry }
-          : { line1: shippingAddress, city: shippingCity, postal_code: shippingPostalCode, country: shippingCountry },
+        billing_address: sameAsBilling
+          ? { line1: billingAddress, city: billingCity, postal_code: billingPostalCode, country: billingCountry, phone: billingPhone }
+          : { line1: shippingAddress, city: shippingCity, postal_code: shippingPostalCode, country: shippingCountry, phone: billingPhone },
         promo_code: validPromoCode,
       };
       const response = await apiFetch(`/checkout`, {
@@ -161,6 +177,12 @@ function Checkout() {
       setError("Impossible de contacter le serveur de paiement.");
       setLoading(false);
     }
+  };
+
+  const goToNextStep = () => {
+    const form = document.getElementById('checkout-form') as HTMLFormElement | null;
+    if (form && !form.reportValidity()) return;
+    setStep((current) => Math.min(4, current + 1));
   };
 
   if (!user || items.length === 0) return null;
@@ -194,16 +216,20 @@ function Checkout() {
 
           {/* ── Page header ────────────────────────────────────────── */}
           <div className="px-6 md:px-10 max-w-7xl mx-auto mb-10">
-            <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground mb-3">
-              Étape finale
-            </p>
+            <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground mb-3">Commande sécurisée</p>
             <h1 className="font-serif text-3xl md:text-5xl tracking-wide">
               {t("checkout.title", "Finaliser la commande")}
             </h1>
           </div>
 
-          {/* ── Progress bar (decorative) ───────────────────────────── */}
-          <div className="w-full h-px bg-espresso/10 mb-0" />
+          <div className="max-w-7xl mx-auto px-6 md:px-10 mb-8 grid grid-cols-4 gap-2">
+            {['Informations', 'Livraison', 'Facturation', 'Paiement'].map((label, index) => {
+              const number = index + 1;
+              return <button key={label} type="button" onClick={() => number < step && setStep(number)} className={`border-t pt-3 text-left text-[9px] uppercase tracking-[0.18em] transition-colors ${number === step ? 'border-cognac text-espresso' : number < step ? 'border-espresso/50 text-espresso/70' : 'border-espresso/10 text-espresso/35'}`}>
+                <span className="mr-2">0{number}</span>{label}
+              </button>;
+            })}
+          </div>
 
           {/* ── Two-column layout ───────────────────────────────────── */}
           <div className="flex flex-col lg:flex-row min-h-[calc(100vh-14rem)]">
@@ -217,11 +243,20 @@ function Checkout() {
 
               <form id="checkout-form" onSubmit={handleSubmit} className="space-y-12">
 
-                {/* Billing section */}
-                <section>
+                {step === 1 && <section>
+                  <div className="checkout-section-header"><span className="checkout-section-number">01</span><h2 className="checkout-section-title">Vos informations</h2></div>
+                  <div className="checkout-fields">
+                    <Field label="Prénom et nom"><CheckoutInput type="text" value={`${user.firstname ?? ''} ${user.lastname ?? ''}`.trim()} disabled className="opacity-60 cursor-not-allowed" /></Field>
+                    <Field label="E-mail"><CheckoutInput type="email" value={user.email ?? ''} disabled className="opacity-60 cursor-not-allowed" /></Field>
+                    <p className="text-xs leading-relaxed text-espresso/60">Vos informations de compte sont utilisées pour le suivi de votre commande.</p>
+                  </div>
+                </section>}
+
+                {/* Delivery section */}
+                {step === 2 && <section>
                   <div className="checkout-section-header">
-                    <span className="checkout-section-number">01</span>
-                    <h2 className="checkout-section-title">{language === 'en' ? 'Billing Address' : 'Adresse de facturation'}</h2>
+                    <span className="checkout-section-number">02</span>
+                    <h2 className="checkout-section-title">{language === 'en' ? 'Delivery address' : 'Adresse de livraison'}</h2>
                   </div>
 
                   <div className="checkout-fields">
@@ -288,13 +323,13 @@ function Checkout() {
                       </Field>
                     </div>
                   </div>
-                </section>
+                </section>}
 
-                {/* Shipping section */}
-                <section>
+                {/* Billing section */}
+                {step === 3 && <section>
                   <div className="checkout-section-header">
-                    <span className="checkout-section-number">02</span>
-                    <h2 className="checkout-section-title">{language === 'en' ? 'Shipping Address' : 'Adresse de livraison'}</h2>
+                    <span className="checkout-section-number">03</span>
+                    <h2 className="checkout-section-title">{language === 'en' ? 'Billing address' : 'Adresse de facturation'}</h2>
                     <label className="checkout-same-toggle">
                       <span
                         className={`checkout-toggle-track ${sameAsBilling ? "checkout-toggle-active" : ""}`}
@@ -303,7 +338,7 @@ function Checkout() {
                         <span className="checkout-toggle-thumb" />
                       </span>
                       <span className="checkout-same-label">
-                        {language === 'en' ? 'Same as billing' : 'Identique à la facturation'}
+                        {language === 'en' ? 'Same as delivery address' : 'Utiliser mon adresse de livraison'}
                       </span>
                     </label>
                   </div>
@@ -352,13 +387,31 @@ function Checkout() {
                       </div>
                     </FadeIn>
                   )}
-                </section>
+                </section>}
+
+                {step === 4 && <section>
+                  <div className="checkout-section-header"><span className="checkout-section-number">04</span><h2 className="checkout-section-title">Paiement</h2></div>
+                  <div className="space-y-4">
+                    <button type="button" disabled={currency !== 'FCFA'} onClick={() => setPaymentProvider('jeko')} className={`w-full border p-5 text-left transition-colors ${paymentProvider === 'jeko' ? 'border-cognac bg-cognac/5' : 'border-espresso/15'} disabled:cursor-not-allowed disabled:opacity-40`}>
+                      <span className="block font-serif text-lg">Mobile Money avec Jèko</span>
+                      <span className="mt-1 block text-xs text-espresso/60">Wave, Orange Money, MTN, Moov, Djamo ou Jèko · FCFA</span>
+                    </button>
+                    {paymentProvider === 'jeko' && <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {['wave', 'orange', 'mtn', 'moov', 'djamo', 'jeko'].map((method) => <button key={method} type="button" onClick={() => setJekoPaymentMethod(method)} className={`border px-3 py-3 text-xs uppercase tracking-wider transition-colors ${jekoPaymentMethod === method ? 'border-espresso bg-espresso text-cream' : 'border-espresso/20 hover:border-espresso'}`}>{method}</button>)}
+                    </div>}
+                    <button type="button" onClick={() => setPaymentProvider('cinetpay')} className={`w-full border p-5 text-left transition-colors ${paymentProvider === 'cinetpay' ? 'border-cognac bg-cognac/5' : 'border-espresso/15'}`}>
+                      <span className="block font-serif text-lg">CinetPay</span>
+                      <span className="mt-1 block text-xs text-espresso/60">Paiement par Mobile Money ou carte via CinetPay.</span>
+                    </button>
+                    <p className="text-sm leading-relaxed text-espresso/70">Après confirmation, vous serez redirigé vers le prestataire sélectionné pour finaliser votre commande.</p>
+                  </div>
+                </section>}
 
                 {/* Info / Reassurance strip */}
                 <div className="checkout-reassurance">
                   <div className="checkout-reassurance-item">
                     <svg className="w-4 h-4 text-cognac" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" /></svg>
-                    <span>{language === 'en' ? 'Complimentary delivery from €150' : 'Livraison offerte dès 150 €'}</span>
+                    <span>{language === 'en' ? 'Delivery costs shown before payment' : 'Frais de livraison indiqués avant paiement'}</span>
                   </div>
                   <div className="checkout-reassurance-item">
                     <svg className="w-4 h-4 text-cognac" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg>
@@ -369,6 +422,14 @@ function Checkout() {
                     <span>{language === 'en' ? '100% secure payment' : 'Paiement 100% sécurisé'}</span>
                   </div>
                 </div>
+                {siteSettings?.checkout?.privacy_notice && (
+                  <p className="text-xs leading-relaxed text-espresso/60 -mt-6">
+                    {siteSettings.checkout.privacy_notice}{' '}
+                    <a href={siteSettings.checkout.privacy_url || '/politique-confidentialite'} className="underline underline-offset-2 hover:text-cognac">
+                      {language === 'en' ? 'Privacy policy' : 'Politique de confidentialité'}
+                    </a>
+                  </p>
+                )}
 
               </form>
             </div>
@@ -462,8 +523,9 @@ function Checkout() {
 
                 {/* CTA */}
                 <button
-                  type="submit"
+                  type={step === 4 ? "submit" : "button"}
                   form="checkout-form"
+                  onClick={step === 4 ? undefined : goToNextStep}
                   disabled={loading}
                   className="mt-8 w-full bg-cream text-espresso py-5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-cognac hover:text-cream transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed relative overflow-hidden group rounded-none"
                 >
@@ -476,8 +538,10 @@ function Checkout() {
                         </svg>
                         {language === 'en' ? 'Redirecting…' : 'Redirection en cours…'}
                       </span>
-                    ) : (
+                    ) : step === 4 ? (
                       language === 'en' ? "Proceed to payment →" : "Continuer vers le paiement →"
+                    ) : (
+                      language === 'en' ? "Continue →" : "Continuer →"
                     )}
                   </span>
                 </button>

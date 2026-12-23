@@ -307,7 +307,6 @@ function Collection() {
               <h2 className="font-serif text-5xl md:text-7xl max-w-3xl leading-[1]">{t('home.collection.title')}</h2>
             </div>
             <p className="max-w-md text-foreground/70">{setting.description}</p>
-            <Link to="/collection" className="text-xs uppercase tracking-[0.25em] border-b border-foreground/40 pb-1 hover:text-accent hover:border-accent">{t('home.collection.see_all')} →</Link>
           </div>
         </FadeIn>
 
@@ -315,6 +314,7 @@ function Collection() {
         {isError && <p>{t('home.collection.error')}</p>}
 
         {products && (
+          <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20">
             {products.slice(0, 4).map((p, i) => (
               <FadeIn key={p.id} delay={i * 150} className={i % 2 === 1 ? "md:mt-24" : ""}>
@@ -345,6 +345,12 @@ function Collection() {
               </FadeIn>
             ))}
           </div>
+          <div className="mt-16 flex justify-center">
+            <Link to="/collection" className="border border-espresso px-8 py-4 text-xs uppercase tracking-[0.25em] text-espresso transition-colors hover:bg-espresso hover:text-cream">
+              {t('home.collection.see_all')} →
+            </Link>
+          </div>
+          </>
         )}
       </div>
     </section>

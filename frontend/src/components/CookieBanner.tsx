@@ -29,7 +29,7 @@ export function CookieBanner() {
   if (!isOpen) return null;
 
   return (
-    <div 
+    <div
       role="dialog"
       aria-live="polite"
       aria-label={t('cookie_banner.aria_label', 'Gestion des cookies et confidentialité')}
@@ -40,7 +40,7 @@ export function CookieBanner() {
           <ShieldCheck className="w-5 h-5 text-accent shrink-0" />
           <h3 className="font-serif text-lg tracking-wide text-cream">{t('cookie_banner.title', 'Respect de votre vie privée')}</h3>
         </div>
-        <button 
+        <button
           onClick={handleDecline}
           aria-label={t('cookie_banner.decline', 'Refuser')}
           className="text-cream/50 hover:text-cream transition-colors"
@@ -69,8 +69,8 @@ export function CookieBanner() {
       </div>
 
       <div className="mt-4 pt-3 border-t border-cream/10 text-center sm:text-left">
-        <Link 
-          to="/cookies" 
+        <Link
+          to="/cookies"
           onClick={() => setIsOpen(false)}
           className="text-[10px] text-cream/60 hover:text-accent underline transition-colors"
         >

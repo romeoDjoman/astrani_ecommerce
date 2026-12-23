@@ -123,12 +123,25 @@ import { Toaster } from "@/components/ui/sonner";
 
 import { useConfigStore } from "@/store/config";
 import { apiFetch } from "@/lib/api";
+import { useAuthStore } from "@/store/auth";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const setRates = useConfigStore(state => state.setRates);
   const { autoDetected, setCurrency, setAutoDetected, language } = useConfigStore();
+  const { token, setUser, logout } = useAuthStore();
+
+  useEffect(() => {
+    if (!token) return;
+    apiFetch('/user')
+      .then(async (res) => {
+        if (!res.ok) throw new Error('Session expired');
+        return res.json();
+      })
+      .then(setUser)
+      .catch(() => logout());
+  }, [token, setUser, logout]);
 
   useEffect(() => {
     queryClient.invalidateQueries();
