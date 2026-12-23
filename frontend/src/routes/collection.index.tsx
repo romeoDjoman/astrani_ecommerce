@@ -48,6 +48,7 @@ const resolveGenderFromCategory = (cat?: string): string => {
   const lower = cat.toLowerCase().trim();
   if (lower === "homme" || lower === "men" || lower === "man") return "Homme";
   if (lower === "femme" || lower === "women" || lower === "woman") return "Femme";
+  if (lower === "mixte" || lower === "unisex") return "Mixte";
   return "Tous";
 };
 
@@ -166,7 +167,12 @@ function CollectionPage() {
           
           <div className="flex flex-col items-center gap-8">
             <div className="flex bg-cream/50 p-1 rounded-none border border-espresso/10">
-              {[{ key: "Tous", label: t('collection_index.all') }, { key: "Femme", label: t('collection_index.women') }, { key: "Homme", label: t('collection_index.men') }].map((gender) => (
+              {[
+                { key: "Tous", label: t('collection_index.all') },
+                { key: "Femme", label: t('collection_index.women') },
+                { key: "Homme", label: t('collection_index.men') },
+                { key: "Mixte", label: "Mixte" },
+              ].map((gender) => (
                 <button
                   key={gender.key}
                   onClick={() => {

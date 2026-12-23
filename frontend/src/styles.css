@@ -600,7 +600,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid oklch(from var(--foreground) l c h / 0.08);
 }
@@ -613,8 +613,8 @@
   min-width: 2rem;
 }
 .checkout-section-title {
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   font-weight: 500;
   flex: 1;
@@ -664,13 +664,13 @@
 .checkout-fields {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.25rem;
 }
 
 .checkout-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 @media (max-width: 500px) {
   .checkout-row {
@@ -693,20 +693,20 @@
 
 /* Input base */
 .checkout-input {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid oklch(from var(--foreground) l c h / 0.15);
-  padding: 0.65rem 0;
+  background: oklch(from var(--cream) l c h / 0.45);
+  border: 1px solid oklch(from var(--foreground) l c h / 0.12);
+  padding: 0.8rem 0.9rem;
   font-size: 0.875rem;
   font-family: var(--font-sans);
   color: var(--foreground);
   width: 100%;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s;
   outline: none;
   border-radius: 0;
 }
 .checkout-input:focus {
-  border-bottom-color: var(--foreground);
+  border-color: var(--cognac);
+  background: white;
 }
 .checkout-input::placeholder {
   color: oklch(from var(--foreground) l c h / 0.25);
@@ -714,7 +714,7 @@
 }
 .checkout-input:disabled {
   color: oklch(from var(--foreground) l c h / 0.35);
-  border-bottom-style: dashed;
+  border-style: dashed;
 }
 
 /* Select */

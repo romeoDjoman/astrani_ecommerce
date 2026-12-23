@@ -107,9 +107,10 @@ class CheckoutController extends Controller
             $total = $subtotal - $discountAmount;
             
             $user = $request->user();
+            $customer = $request->input('customer');
             $billingData = $request->input('billing_address', []);
             $shippingData = $request->input('shipping_address', []);
-            $billingPhone = $billingData['phone'] ?? ($user->phone ?? '0000000000');
+            $billingPhone = $billingData['phone'] ?? ($user?->phone ?? '0000000000');
             $trackingNumber = 'ASTR-' . strtoupper(\Illuminate\Support\Str::random(10)); // Used as CinetPay transaction_id
 
             // Update user addresses
@@ -132,10 +133,10 @@ class CheckoutController extends Controller
             $order = Order::create([
                 'tracking_number' => $trackingNumber,
                 'session_id' => session()->getId() ?? uniqid('guest_'),
-                'user_id' => $user->id,
-                'billing_name' => $user->firstname . ' ' . $user->lastname,
-                'billing_prenom' => $user->firstname ?? 'Pending',
-                'billing_email' => $user->email ?? 'pending@example.com',
+                'user_id' => $user?->id,
+                'billing_name' => trim($customer['firstname'] . ' ' . $customer['lastname']),
+                'billing_prenom' => $customer['firstname'],
+                'billing_email' => $customer['email'],
                 'billing_phone' => $billingPhone,
                 'shipping_address' => json_encode($shippingData),
                 'payment_method' => $paymentProvider,
@@ -201,9 +202,9 @@ class CheckoutController extends Controller
                 notifyUrl: url('/api/webhooks/cinetpay'),
                 language: Language::French,
                 designation: 'Achat sur ASTRANI',
-                clientFirstName: $user->firstname ?? 'Client',
-                clientLastName: $user->lastname ?? 'ASTRANI',
-                clientEmail: $user->email ?? null,
+                clientFirstName: $customer['firstname'],
+                clientLastName: $customer['lastname'],
+                clientEmail: $customer['email'],
                 clientPhoneNumber: ($billingPhone && str_starts_with($billingPhone, '+225')) ? $billingPhone : null,
                 extra: $isEur ? ['alternative_currency' => 'EUR'] : [],
             );

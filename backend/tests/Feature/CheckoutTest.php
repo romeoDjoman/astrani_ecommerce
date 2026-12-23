@@ -29,6 +29,11 @@ class CheckoutTest extends TestCase
         ]);
 
         $payload = [
+            'customer' => [
+                'firstname' => 'Test',
+                'lastname' => 'User',
+                'email' => 'test@example.com',
+            ],
             'billing_address' => [
                 'firstName' => 'Test',
                 'lastName' => 'User',
@@ -54,8 +59,7 @@ class CheckoutTest extends TestCase
             ]
         ];
 
-        $user = User::factory()->create();
-        $response = $this->actingAs($user)->postJson('/api/checkout', $payload);
+        $response = $this->postJson('/api/checkout', $payload);
 
         $response->assertStatus(422)
                  ->assertJson(['error' => "Stock insuffisant pour \"{$article->nom}\". Disponible : 1, demandé : 2"]);
@@ -74,6 +78,11 @@ class CheckoutTest extends TestCase
         ]);
 
         $payload = [
+            'customer' => [
+                'firstname' => 'Test',
+                'lastname' => 'User',
+                'email' => 'test@example.com',
+            ],
             'billing_address' => [
                 'firstName' => 'Test',
                 'lastName' => 'User',
@@ -102,8 +111,7 @@ class CheckoutTest extends TestCase
         // Mock Stripe API if possible, or just expect a 200 with session_id
         // Since Stripe PHP sdk is used, it will attempt a real API call if keys are present.
         // We will assert the response has a session_id or an expected error structure.
-        $user = User::factory()->create();
-        $response = $this->actingAs($user)->postJson('/api/checkout', $payload);
+        $response = $this->postJson('/api/checkout', $payload);
         
         // Since we don't have stripe keys in the testing env, it might fail with 500,
         // but we just check the route is accessible and the controller executes.

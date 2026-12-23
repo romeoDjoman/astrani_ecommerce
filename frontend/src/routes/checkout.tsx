@@ -67,9 +67,6 @@ function Checkout() {
   });
 
   useEffect(() => {
-    if (!user || !token) {
-      navigate({ to: "/login", search: { redirect: "checkout" } });
-    }
     if (items.length === 0) {
       navigate({ to: "/cart" });
     }
@@ -81,6 +78,9 @@ function Checkout() {
   const [step, setStep] = useState(1);
   const [paymentProvider, setPaymentProvider] = useState<'jeko' | 'cinetpay'>('cinetpay');
   const [jekoPaymentMethod, setJekoPaymentMethod] = useState('wave');
+  const [customerFirstname, setCustomerFirstname] = useState(user?.firstname || '');
+  const [customerLastname, setCustomerLastname] = useState(user?.lastname || '');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || '');
 
   // Billing
   const [billingAddress, setBillingAddress] = useState(user?.address || "");
@@ -148,6 +148,11 @@ function Checkout() {
         items,
         currency,
         locale: language,
+        customer: {
+          firstname: customerFirstname,
+          lastname: customerLastname,
+          email: customerEmail,
+        },
         payment_provider: paymentProvider,
         jeko_payment_method: paymentProvider === 'jeko' ? jekoPaymentMethod : undefined,
         shipping_address: {
@@ -167,10 +172,10 @@ function Checkout() {
         body: JSON.stringify(payload),
       });
       const data = await response.json();
-      if (data.url) {
+      if (response.ok && data.url) {
         window.location.href = data.url;
       } else {
-        setError("Erreur lors de l'initialisation du paiement.");
+        setError(data.error || data.message || "Erreur lors de l'initialisation du paiement.");
         setLoading(false);
       }
     } catch {
@@ -185,7 +190,7 @@ function Checkout() {
     setStep((current) => Math.min(4, current + 1));
   };
 
-  if (!user || items.length === 0) return null;
+  if (items.length === 0) return null;
 
   /* ──────────────── Common country list ──────────────── */
   const countries = [
@@ -210,45 +215,48 @@ function Checkout() {
   ];
 
   return (
-    <div className="min-h-screen bg-cream text-espresso flex flex-col font-sans">
-      <div className="pt-8 md:pt-12 pb-0 w-full">
+    <div className="min-h-screen bg-[#f7f4ef] text-espresso flex flex-col font-sans">
+      <div className="pt-8 md:pt-12 pb-16 w-full">
         <FadeIn direction="up">
 
           {/* ── Page header ────────────────────────────────────────── */}
-          <div className="px-6 md:px-10 max-w-7xl mx-auto mb-10">
-            <p className="text-[10px] uppercase tracking-[0.35em] text-muted-foreground mb-3">Commande sécurisée</p>
-            <h1 className="font-serif text-3xl md:text-5xl tracking-wide">
+          <div className="px-6 max-w-6xl mx-auto mb-8 text-center">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-cognac mb-3">Commande sécurisée</p>
+            <h1 className="font-serif text-3xl md:text-4xl tracking-wide">
               {t("checkout.title", "Finaliser la commande")}
             </h1>
           </div>
 
-          <div className="max-w-7xl mx-auto px-6 md:px-10 mb-8 grid grid-cols-4 gap-2">
+          <div className="max-w-3xl mx-auto px-6 mb-10 grid grid-cols-4 gap-2">
             {['Informations', 'Livraison', 'Facturation', 'Paiement'].map((label, index) => {
               const number = index + 1;
-              return <button key={label} type="button" onClick={() => number < step && setStep(number)} className={`border-t pt-3 text-left text-[9px] uppercase tracking-[0.18em] transition-colors ${number === step ? 'border-cognac text-espresso' : number < step ? 'border-espresso/50 text-espresso/70' : 'border-espresso/10 text-espresso/35'}`}>
-                <span className="mr-2">0{number}</span>{label}
+              return <button key={label} type="button" onClick={() => number < step && setStep(number)} aria-current={number === step ? 'step' : undefined} className={`rounded-full border px-2 py-2 text-center text-[8px] sm:text-[9px] uppercase tracking-[0.12em] transition-colors ${number === step ? 'border-espresso bg-espresso text-cream' : number < step ? 'border-cognac/30 bg-white text-espresso' : 'border-transparent text-espresso/35'}`}>
+                <span className="mr-1 opacity-70">0{number}</span><span className="hidden sm:inline">{label}</span>
               </button>;
             })}
           </div>
 
           {/* ── Two-column layout ───────────────────────────────────── */}
-          <div className="flex flex-col lg:flex-row min-h-[calc(100vh-14rem)]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[minmax(0,1fr)_360px] gap-5 lg:gap-8 items-start">
 
             {/* ── LEFT — Form ─────────────────────────────────────── */}
-            <div className="flex-1 px-6 md:px-10 py-12 lg:py-16 max-w-3xl">
+            <div className="bg-white/70 border border-espresso/10 px-6 sm:px-10 py-8 sm:py-10">
 
               {error && (
                 <div className="checkout-error mb-8">{error}</div>
               )}
 
-              <form id="checkout-form" onSubmit={handleSubmit} className="space-y-12">
+              <form id="checkout-form" onSubmit={handleSubmit} className="space-y-8">
 
                 {step === 1 && <section>
                   <div className="checkout-section-header"><span className="checkout-section-number">01</span><h2 className="checkout-section-title">Vos informations</h2></div>
                   <div className="checkout-fields">
-                    <Field label="Prénom et nom"><CheckoutInput type="text" value={`${user.firstname ?? ''} ${user.lastname ?? ''}`.trim()} disabled className="opacity-60 cursor-not-allowed" /></Field>
-                    <Field label="E-mail"><CheckoutInput type="email" value={user.email ?? ''} disabled className="opacity-60 cursor-not-allowed" /></Field>
-                    <p className="text-xs leading-relaxed text-espresso/60">Vos informations de compte sont utilisées pour le suivi de votre commande.</p>
+                    <div className="checkout-row">
+                      <Field label="Prénom"><CheckoutInput type="text" required value={customerFirstname} onChange={(event) => setCustomerFirstname(event.target.value)} autoComplete="given-name" /></Field>
+                      <Field label="Nom"><CheckoutInput type="text" required value={customerLastname} onChange={(event) => setCustomerLastname(event.target.value)} autoComplete="family-name" /></Field>
+                    </div>
+                    <Field label="E-mail"><CheckoutInput type="email" required value={customerEmail} onChange={(event) => setCustomerEmail(event.target.value)} autoComplete="email" /></Field>
+                    <p className="text-xs leading-relaxed text-espresso/60">Vous pouvez finaliser votre commande sans créer de compte. Un e-mail de suivi vous sera envoyé.</p>
                   </div>
                 </section>}
 
@@ -263,8 +271,8 @@ function Checkout() {
                     <Field label={language === 'en' ? 'Full Name' : 'Prénom et Nom'}>
                       <CheckoutInput
                         type="text"
-                        defaultValue={`${user.firstname ?? ""} ${user.lastname ?? ""}`.trim()}
-                        disabled
+                      value={`${customerFirstname} ${customerLastname}`.trim()}
+                        readOnly
                         className="opacity-50 cursor-not-allowed"
                       />
                     </Field>
@@ -435,19 +443,19 @@ function Checkout() {
             </div>
 
             {/* ── RIGHT — Summary panel ──────────────────────────── */}
-            <div className="lg:w-[440px] xl:w-[480px] bg-espresso text-cream flex flex-col">
-              <div className="sticky top-20 p-8 md:p-10 flex flex-col h-full">
+            <aside className="bg-[#eee6da] border border-espresso/10 text-espresso lg:sticky lg:top-24">
+              <div className="p-6 sm:p-8 flex flex-col">
 
                 {/* Header */}
-                <h2 className="text-[10px] uppercase tracking-[0.3em] opacity-60 mb-8 pb-6 border-b border-cream/10">
-                  {t("cart.title", "Votre Sélection")}
+                <h2 className="font-serif text-2xl mb-6 pb-5 border-b border-espresso/10">
+                  Votre sélection
                 </h2>
 
                 {/* Items list */}
                 <div className="flex flex-col gap-6 mb-8 overflow-y-auto max-h-[35vh] pr-1 custom-scrollbar">
                   {items.map((item) => (
                     <div key={item.id} className="flex gap-4 group">
-                      <div className="w-16 h-20 bg-cream/5 overflow-hidden flex-shrink-0 relative">
+                      <div className="w-16 h-20 bg-white/70 overflow-hidden flex-shrink-0 relative">
                         {item.image && (
                           <img
                             src={item.image}
@@ -455,13 +463,13 @@ function Checkout() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                           />
                         )}
-                        <span className="absolute top-1 right-1 bg-cream/20 backdrop-blur-sm text-[9px] font-bold w-5 h-5 flex items-center justify-center rounded-none text-espresso">
+                        <span className="absolute top-1 right-1 bg-espresso text-[9px] font-bold w-5 h-5 flex items-center justify-center text-cream">
                           {item.quantity}
                         </span>
                       </div>
                       <div className="flex flex-col flex-1 justify-center gap-1">
                         <h3 className="font-serif text-base leading-tight">{item.name}</h3>
-                        <div className="text-[9px] uppercase tracking-[0.15em] opacity-50">
+                        <div className="text-[9px] uppercase tracking-[0.15em] text-espresso/50">
                           {item.size && `P. ${item.size}`}
                           {item.size && item.color && " · "}
                           {item.color && item.color}
@@ -475,15 +483,15 @@ function Checkout() {
                 </div>
 
                 {/* Promo code */}
-                <div className="border-t border-cream/10 pt-6 mb-6">
-                  <label className="text-[9px] uppercase tracking-[0.3em] opacity-50 mb-3 block">
+                <div className="border-t border-espresso/10 pt-6 mb-6">
+                  <label className="text-[9px] uppercase tracking-[0.2em] text-espresso/50 mb-3 block">
                     {language === 'en' ? 'Promo code' : 'Code promotionnel'}
                   </label>
                   <div className="flex gap-0">
                     <input
                       type="text"
                       placeholder="ASTRANI10"
-                      className="flex-1 bg-cream/5 border border-cream/15 border-r-0 py-4 px-4 text-xs uppercase tracking-widest focus:outline-none focus:border-cognac transition-colors placeholder:text-cream/25 rounded-none"
+                      className="flex-1 bg-white/60 border border-espresso/15 border-r-0 py-3 px-3 text-xs uppercase tracking-widest focus:outline-none focus:border-cognac transition-colors placeholder:text-espresso/30 rounded-none"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                       onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), handleApplyPromo())}
@@ -492,7 +500,7 @@ function Checkout() {
                       type="button"
                       onClick={handleApplyPromo}
                       disabled={isApplyingPromo || !promoCode}
-                      className="bg-cream/10 hover:bg-cream/20 border border-cream/15 px-6 text-[9px] uppercase tracking-[0.2em] font-medium transition-colors disabled:opacity-30 hover:border-cognac rounded-none"
+                      className="bg-espresso text-cream hover:bg-cognac border border-espresso px-4 text-[9px] uppercase tracking-[0.16em] font-medium transition-colors disabled:opacity-30 rounded-none"
                     >
                       {isApplyingPromo ? "…" : t('checkout.promo_apply', 'Appliquer')}
                     </button>
@@ -502,9 +510,9 @@ function Checkout() {
                 </div>
 
                 {/* Totals */}
-                <div className="space-y-4 border-t border-cream/10 pt-6">
+                <div className="space-y-3 border-t border-espresso/10 pt-6">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] uppercase tracking-[0.2em] opacity-50">{t('checkout.subtotal', 'Sous-total')}</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-espresso/55">{t('checkout.subtotal', 'Sous-total')}</span>
                     <span className="text-sm tracking-wide">{formatPrice(totalPrice())}</span>
                   </div>
                   {discountAmount > 0 && (
@@ -515,7 +523,7 @@ function Checkout() {
                       <span className="text-sm tracking-wide">− {formatPrice(discountAmount)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between items-end pt-4 border-t border-cream/10 mt-4">
+                  <div className="flex justify-between items-end pt-4 border-t border-espresso/10 mt-4">
                     <span className="text-[10px] uppercase tracking-[0.2em] font-medium">{t('checkout.total', 'Total à payer')}</span>
                     <span className="font-serif text-3xl tracking-wide">{formatPrice(finalTotal)}</span>
                   </div>
@@ -527,7 +535,7 @@ function Checkout() {
                   form="checkout-form"
                   onClick={step === 4 ? undefined : goToNextStep}
                   disabled={loading}
-                  className="mt-8 w-full bg-cream text-espresso py-5 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-cognac hover:text-cream transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed relative overflow-hidden group rounded-none"
+                  className="mt-7 w-full bg-espresso text-cream py-4 text-[10px] uppercase tracking-[0.25em] font-medium hover:bg-cognac transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
                     {loading ? (
@@ -547,15 +555,15 @@ function Checkout() {
                 </button>
 
                 {/* Security badge */}
-                <div className="flex items-center justify-center gap-2 mt-5 opacity-35">
+                <div className="flex items-center justify-center gap-2 mt-5 text-espresso/45">
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
-                  <p className="text-[9px] uppercase tracking-[0.2em]">{language === 'en' ? 'Secure payment via Stripe' : 'Paiement sécurisé via Stripe'}</p>
+                  <p className="text-[9px] uppercase tracking-[0.16em]">{language === 'en' ? 'Secure payment via CinetPay' : 'Paiement sécurisé via CinetPay'}</p>
                 </div>
 
               </div>
-            </div>
+            </aside>
 
           </div>
         </FadeIn>
