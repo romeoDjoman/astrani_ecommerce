@@ -118,5 +118,16 @@ class CheckoutTest extends TestCase
         // Wait, the controller handles empty stripe key by returning a bypass URL and 200.
         $response->assertStatus(200)
                  ->assertJsonStructure(['url']);
+
+        $url = $response->json('url');
+        $this->assertStringContainsString('checkout_token=', $url);
+
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $this->getJson('/api/checkout/status/' . $query['session_id'] . '?checkout_token=' . $query['checkout_token'])
+            ->assertOk()
+            ->assertJson(['status' => 'paid']);
+
+        $this->getJson('/api/checkout/status/' . $query['session_id'] . '?checkout_token=invalid')
+            ->assertForbidden();
     }
 }

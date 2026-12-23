@@ -21,6 +21,7 @@ class CheckoutController extends Controller
 {
     public function createSession(CheckoutRequest $request)
     {
+        $order = null;
         $items = $request->input('items', []);
         $paymentProvider = $request->input('payment_provider', 'cinetpay');
         
@@ -111,7 +112,15 @@ class CheckoutController extends Controller
             $billingData = $request->input('billing_address', []);
             $shippingData = $request->input('shipping_address', []);
             $billingPhone = $billingData['phone'] ?? ($user?->phone ?? '0000000000');
-            $trackingNumber = 'ASTR-' . strtoupper(\Illuminate\Support\Str::random(10)); // Used as CinetPay transaction_id
+            $trackingNumber = 'ASTR-' . strtoupper(\Illuminate\Support\Str::random(10));
+            $checkoutToken = \Illuminate\Support\Str::random(64);
+            $frontendUrl = rtrim((string) config('services.astrani.frontend_url'), '/');
+            $returnQuery = http_build_query([
+                'session_id' => $trackingNumber,
+                'checkout_token' => $checkoutToken,
+            ]);
+            $successUrl = $frontendUrl . '/success?' . $returnQuery;
+            $failedUrl = $frontendUrl . '/cancel?' . $returnQuery;
 
             // Update user addresses
             if ($user && !empty($billingData)) {
@@ -133,6 +142,7 @@ class CheckoutController extends Controller
             $order = Order::create([
                 'tracking_number' => $trackingNumber,
                 'session_id' => session()->getId() ?? uniqid('guest_'),
+                'checkout_access_token' => $checkoutToken,
                 'user_id' => $user?->id,
                 'billing_name' => trim($customer['firstname'] . ' ' . $customer['lastname']),
                 'billing_prenom' => $customer['firstname'],
@@ -161,8 +171,8 @@ class CheckoutController extends Controller
                     reference: $trackingNumber,
                     amountCents: (int) round($total * 100),
                     method: $request->input('jeko_payment_method', 'wave'),
-                    successUrl: config('services.astrani.frontend_url') . '/success?session_id=' . $trackingNumber,
-                    errorUrl: config('services.astrani.frontend_url') . '/cancel?session_id=' . $trackingNumber,
+                    successUrl: $successUrl,
+                    errorUrl: $failedUrl,
                 );
 
                 $order->update([
@@ -181,7 +191,7 @@ class CheckoutController extends Controller
             if (app()->environment('testing') || empty($cinetpayApiKey) || str_contains($cinetpayApiKey, 'YOUR_API_KEY') || empty($cinetpayApiPassword)) {
                 $order->status = \App\Enums\OrderStatus::Paid->value;
                 $order->save();
-                return response()->json(['url' => config('services.astrani.frontend_url') . '/success?session_id=' . $order->tracking_number]);
+                return response()->json(['url' => $successUrl]);
             }
 
             $isEur = $currency === 'EUR';
@@ -197,8 +207,8 @@ class CheckoutController extends Controller
                 currency: $cinetpayCurrency,
                 merchantTransactionId: $trackingNumber,
                 amount: $unitAmount,
-                successUrl: config('services.astrani.frontend_url') . '/success?session_id=' . $trackingNumber,
-                failedUrl: config('services.astrani.frontend_url') . '/cancel?session_id=' . $trackingNumber,
+                successUrl: $successUrl,
+                failedUrl: $failedUrl,
                 notifyUrl: url('/api/webhooks/cinetpay'),
                 language: Language::French,
                 designation: 'Achat sur ASTRANI',
@@ -211,11 +221,26 @@ class CheckoutController extends Controller
 
             $payment = $cinetpay->payments()->create($paymentRequest);
 
+            $order->update([
+                'transaction_reference' => $payment->transactionId,
+                'payment_details' => json_encode([
+                    'cinetpay_notify_token' => $payment->notifyToken,
+                    'cinetpay_payment_token' => $payment->paymentToken,
+                ]),
+            ]);
+
             return response()->json(['url' => $payment->paymentUrl]);
 
         } catch (\Exception $e) {
-            Log::error('Checkout Session Error: ' . $e->getMessage());
-            return response()->json(['error' => 'Erreur lors de la création de la session: ' . $e->getMessage()], 500);
+            Log::error('Checkout Session Error: ' . $e->getMessage(), ['tracking_number' => $order?->tracking_number]);
+            $order?->update(['payment_error' => \Illuminate\Support\Str::limit($e->getMessage(), 255)]);
+
+            $message = 'Impossible d’initialiser le paiement. Réessayez dans quelques instants.';
+            if (str_contains(strtolower($e->getMessage()), 'withlisted') || str_contains(strtolower($e->getMessage()), 'whitelist')) {
+                $message = 'Le prestataire de paiement refuse temporairement l’accès du serveur. Notre équipe a été alertée.';
+            }
+
+            return response()->json(['error' => $message], 502);
         }
     }
 
@@ -227,6 +252,19 @@ class CheckoutController extends Controller
         
         if (!$merchantTransactionId) {
             return response()->json(['error' => 'Missing merchant_transaction_id'], 400);
+        }
+
+        $order = Order::where('tracking_number', $merchantTransactionId)
+            ->where('payment_provider', 'cinetpay')
+            ->first();
+        $details = json_decode($order?->payment_details ?? '[]', true) ?: [];
+        $expectedNotifyToken = $details['cinetpay_notify_token'] ?? null;
+        $receivedNotifyToken = $payload['notify_token'] ?? null;
+
+        if (!$order || !is_string($expectedNotifyToken) || !is_string($receivedNotifyToken)
+            || !hash_equals($expectedNotifyToken, $receivedNotifyToken)) {
+            Log::warning('Rejected CinetPay webhook: invalid notification token.', ['reference' => $merchantTransactionId]);
+            return response()->json(['error' => 'Invalid notification token'], 401);
         }
 
         $this->verifyCinetPayTransaction($merchantTransactionId);
@@ -315,8 +353,13 @@ class CheckoutController extends Controller
     public function status(Request $request, string $trackingNumber)
     {
         $order = Order::where('tracking_number', $trackingNumber)
-            ->where('user_id', $request->user()->id)
             ->firstOrFail();
+
+        $checkoutToken = $request->query('checkout_token');
+        if (!is_string($checkoutToken) || !is_string($order->checkout_access_token)
+            || !hash_equals($order->checkout_access_token, $checkoutToken)) {
+            abort(403);
+        }
 
         return response()->json([
             'status' => $order->status->value,

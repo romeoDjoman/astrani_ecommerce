@@ -2,7 +2,6 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { SiteNav } from '@/components/site-nav'
 import { useEffect, useState } from 'react'
 import { useCartStore } from '@/store/cart'
-import { useAuthStore } from '@/store/auth'
 import { API_URL } from '@/lib/api'
 
 export const Route = createFileRoute('/success')({
@@ -11,18 +10,17 @@ export const Route = createFileRoute('/success')({
 
 function SuccessPage() {
   const clearCart = useCartStore(state => state.clearCart)
-  const token = useAuthStore(state => state.token)
   const search: any = Route.useSearch()
   const sessionId = search.session_id
+  const checkoutToken = search.checkout_token
   const [paymentStatus, setPaymentStatus] = useState<'pending' | 'paid' | 'error'>('pending')
 
   useEffect(() => {
     document.title = "Astrani | Paiement Réussi";
-    if (sessionId && token) {
-      fetch(`${API_URL}/checkout/status/${encodeURIComponent(sessionId)}`, {
+    if (sessionId && checkoutToken) {
+      fetch(`${API_URL}/checkout/status/${encodeURIComponent(sessionId)}?checkout_token=${encodeURIComponent(checkoutToken)}`, {
         headers: {
           'Accept': 'application/json',
-          'Authorization': `Bearer ${token}`
         },
       })
         .then(async (response) => {
@@ -37,7 +35,7 @@ function SuccessPage() {
         })
         .catch(() => setPaymentStatus('error'));
     }
-  }, [clearCart, sessionId, token])
+  }, [checkoutToken, clearCart, sessionId])
 
   return (
     <div className="min-h-screen bg-cream text-espresso">

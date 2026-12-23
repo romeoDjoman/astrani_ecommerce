@@ -57,10 +57,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/articles/{articleId}/reviews', [\App\Http\Controllers\ReviewController::class, 'store']);
 
     Route::post('/checkout/verify', [CheckoutController::class, 'verifyPayment']);
-    Route::get('/checkout/status/{trackingNumber}', [CheckoutController::class, 'status']);
 });
 
 Route::middleware('throttle:10,1')->post('/checkout', [CheckoutController::class, 'createSession']);
+Route::middleware('throttle:30,1')->get('/checkout/status/{trackingNumber}', [CheckoutController::class, 'status']);
 
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{slug}', [ProductController::class, 'show']);

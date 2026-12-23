@@ -1,14 +1,12 @@
 import { useCartStore } from '../store/cart';
 import { X, Minus, Plus } from 'lucide-react';
 import { useConfigStore } from '@/store/config';
-import { useAuthStore } from '../store/auth';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export function CartDrawer() {
   const { items, isOpen, setIsOpen, removeItem, updateQuantity, totalPrice } = useCartStore();
-  const { user, token } = useAuthStore();
   const { currency, formatPrice, language } = useConfigStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -27,11 +25,6 @@ export function CartDrawer() {
 
   const handleCheckout = async () => {
     setIsOpen(false);
-    if (!user || !token) {
-      navigate({ to: '/login', search: { redirect: 'checkout' } });
-      return;
-    }
-
     navigate({ to: '/checkout' });
   };
 
